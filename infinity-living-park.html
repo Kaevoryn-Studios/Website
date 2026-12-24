@@ -52,6 +52,19 @@
 .living-page .feature{padding:18px;border:1px solid #ffffff22;border-radius:16px;background:#111a30aa}
 .living-page .feature strong{display:block;margin:7px 0;color:#e9f8ff}.living-page .feature p{color:var(--muted);font-size:13px;line-height:1.55}
 .living-page .status-line{min-height:24px;color:#a8edff;font-size:12px;margin-top:10px}
+.living-page .session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.living-page .session-field{padding:15px;border:1px solid #ffffff20;border-radius:14px;background:#0b1225aa}
+.living-page .session-field select{width:100%;margin-top:8px}
+.living-page .session-checks{display:grid;gap:9px;margin:12px 0}
+.living-page .session-checks label{display:flex;align-items:flex-start;gap:9px;letter-spacing:0;font-size:12px;font-weight:600;line-height:1.45}
+.living-page .session-checks input{accent-color:#8cecff;margin-top:2px}
+.living-page .session-preview{margin-top:16px;padding:16px;border:1px solid #b99aff55;border-radius:14px;background:linear-gradient(120deg,#19294a,#26183d);color:#eaf4ff;min-height:75px;font-size:13px;line-height:1.6}
+.living-page .roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.living-page .roadmap article{padding:15px;border:1px solid #ffffff20;border-radius:14px;background:#0b1225aa}
+.living-page .roadmap b{display:block;margin-bottom:6px;color:#b8efff}
+.living-page .roadmap p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:760px){.living-page .session-grid,.living-page .roadmap{grid-template-columns:1fr}}
+
 @media(max-width:760px){.living-page .stage{min-height:340px}.living-page .feature-grid{grid-template-columns:1fr}.living-page .controls-row{grid-template-columns:1fr}.living-page .stage-controls{margin-inline:auto}.living-page .castle{transform:translateX(-50%) scale(.82);transform-origin:top center}}
 @media(prefers-reduced-motion:reduce){.living-page .actor{transition:none}}
 </style>
@@ -78,6 +91,29 @@
 <div class="stage-controls" aria-label="Movement controls"><span></span><button type="button" data-move="up" aria-label="Move forward">↑</button><span></span><button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="down" aria-label="Move backward">↓</button><button type="button" data-move="right" aria-label="Move right">→</button></div></div>
 </section>
 <section class="panel" aria-labelledby="vrTitle"><p class="eyebrow">A WORLD THAT CAN SURROUND YOU</p><h2 id="vrTitle">VR & immersive play</h2><p class="control-copy">The experience is being designed for desktop, mobile, and VR headsets. This first prototype establishes the park layout and control concepts; full headset rendering, spatial audio, multiplayer presence, and body tracking are future build stages.</p><div class="actions"><button class="action primary" id="vrCheck" type="button">Check this browser for VR support</button><a class="action" href="interactive-maps.html">Explore park maps ↗</a></div><p class="status-line" id="vrStatus" aria-live="polite">VR support has not been checked yet.</p></section>
+<section class="panel" aria-labelledby="sharedTitle">
+<p class="eyebrow">MEET INSIDE THE SAME WORLD</p><h2 id="sharedTitle">Shared World Sessions</h2>
+<p class="control-copy">Plan the kind of gathering visitors will eventually be able to join together. This is a session-setup preview only; it does not create a network room or connect other people yet.</p>
+<div class="session-grid">
+<div class="session-field"><label for="sessionPark">PARK DESTINATION</label><select id="sessionPark"><option>Kaevoryn Kingdoms</option><option>Kaevoryn Beyond</option><option>Kaevoryn Afterdark</option><option>Kaevoryn Wilds</option></select></div>
+<div class="session-field"><label for="sessionActivity">WHAT ARE WE DOING?</label><select id="sessionActivity"><option>Explore together</option><option>Character meet-and-greet</option><option>Live concert or show</option><option>Parade viewing</option><option>Dance party</option><option>Park game or scavenger hunt</option></select></div>
+<div class="session-field"><label for="sessionPrivacy">WHO CAN JOIN?</label><select id="sessionPrivacy"><option value="open">Open public session</option><option value="friends">Friends only</option><option value="invite">Invite-only private session</option></select></div>
+<div class="session-field"><label for="sessionSize">SESSION SIZE</label><select id="sessionSize"><option>Up to 8 visitors</option><option>Up to 16 visitors</option><option>Up to 32 visitors</option><option>Large event (future capacity planning)</option></select></div>
+</div>
+<div class="session-checks" aria-label="Planned guest protections">
+<label><input type="checkbox" id="safeMute" checked> Visitors can mute or block another visitor.</label>
+<label><input type="checkbox" id="safeReport" checked> Visitors can report behavior and leave immediately.</label>
+<label><input type="checkbox" id="safePersonal" checked> Personal-space and interaction permissions are enabled.</label>
+<label><input type="checkbox" id="safeVoice"> Optional voice chat may be enabled later; it must be opt-in.</label>
+</div>
+<div class="actions"><button class="action primary" id="previewSession" type="button">Preview session setup</button><button class="action" id="resetSession" type="button">Reset choices</button></div>
+<div class="session-preview" id="sessionPreview" aria-live="polite">Choose a park gathering and preview its settings. No room will be created or broadcast.</div>
+<div class="roadmap" aria-label="Future technology required">
+<article><b>1 · Real-time world server</b><p>Synchronizes avatar position, gestures, park events, and shared room membership.</p></article>
+<article><b>2 · Identity & moderation</b><p>Accounts, trusted performer roles, reporting tools, privacy controls, and abuse response.</p></article>
+<article><b>3 · Voice & VR services</b><p>Opt-in spatial voice, headset rendering, comfort options, and accessible screen controls.</p></article>
+</div>
+</section>
 <section aria-labelledby="featuresTitle"><p class="eyebrow">ONE PARK · MANY WAYS TO BE THERE</p><h2 id="featuresTitle">The living experience</h2><div class="feature-grid">
 <article class="feature"><span>🧍</span><strong>Your own avatar</strong><p>Guests control their own character, choose a look, move through the park, and express themselves.</p></article>
 <article class="feature"><span>🎭</span><strong>Performer-operated characters</strong><p>Approved performers can eventually bring designated park characters to life, with clear role labels and moderated interactions.</p></article>
@@ -102,6 +138,19 @@ window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].
 document.getElementById('greetButton').addEventListener('click',()=>{bubble.textContent=mode==='guest'?parks[parkChoice.value].hello:'The character gives a cheerful wave to the guests!';bubble.hidden=false;status.textContent=mode==='guest'?'A scripted character greeting is playing.':'Greeting preview performed. No live audience is connected.';});
 document.getElementById('resetPosition').addEventListener('click',()=>{positions={guest:{x:50,y:16},performer:{x:67,y:16}};bubble.hidden=true;render();status.textContent='Both demo characters returned to their starting positions.';});
 document.getElementById('vrCheck').addEventListener('click',async()=>{const out=document.getElementById('vrStatus');if(!window.isSecureContext){out.textContent='A secure HTTPS connection is required before browser VR capabilities can be checked.';return;}if(!navigator.xr){out.textContent='This browser does not expose WebXR here. You can still explore the prototype on screen; headset support is a future integration.';return;}try{const ok=await navigator.xr.isSessionSupported('immersive-vr');out.textContent=ok?'This browser reports immersive-VR support. The full 3D headset renderer is not connected yet.':'No immersive-VR session is available in this browser right now. Screen controls remain available.';}catch(e){out.textContent='The browser could not confirm VR support. Screen controls remain available.';}});
+
+const sessionFields=['sessionPark','sessionActivity','sessionPrivacy','sessionSize'];
+document.getElementById('previewSession').addEventListener('click',()=>{
+ const value=id=>document.getElementById(id).value;
+ const privacy={open:'Anyone may request to join',friends:'Only approved friends may join',invite:'Only people with a direct invitation may join'}[value('sessionPrivacy')];
+ const safeguards=[['safeMute','Mute and block'],['safeReport','Report and leave'],['safePersonal','Personal-space controls'],['safeVoice','Opt-in voice chat']].filter(([id])=>document.getElementById(id).checked).map(([,label])=>label);
+ document.getElementById('sessionPreview').textContent='SESSION PLAN · '+value('sessionPark')+' · '+value('sessionActivity')+'. Access: '+privacy+'. Capacity: '+value('sessionSize')+'. Guest protections: '+(safeguards.join(', ')||'None selected')+'. This is a local preview only; no live room, invitation, microphone, or network connection has been created.';
+});
+document.getElementById('resetSession').addEventListener('click',()=>{
+ document.getElementById('sessionPark').selectedIndex=0;document.getElementById('sessionActivity').selectedIndex=0;document.getElementById('sessionPrivacy').value='open';document.getElementById('sessionSize').selectedIndex=0;
+ ['safeMute','safeReport','safePersonal'].forEach(id=>document.getElementById(id).checked=true);document.getElementById('safeVoice').checked=false;
+ document.getElementById('sessionPreview').textContent='Choose a park gathering and preview its settings. No room will be created or broadcast.';
+});
 render();
 })();
 </script></body></html>
