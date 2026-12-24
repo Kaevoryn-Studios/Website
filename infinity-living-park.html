@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b19">
+<meta name="description" content="Enter the Infinity Living Park: explore as your own avatar, preview performer-controlled characters, and discover the future of shared VR park experiences.">
+<title>Infinity Living Park — Kaevoryn Studios</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.living-page{--cyan:#8cecff;--violet:#c3a0ff;--pink:#ff9dc8;color:#f3f5ff}
+.living-page .hero{min-height:0;padding:58px 0 28px}.living-page .hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02}.living-page .hero p{max-width:780px;color:var(--muted)}
+.living-page .eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.7px}
+.living-page .notice{padding:14px 17px;border:1px solid #f0ce7a55;border-radius:14px;background:#f0ce7a0d;color:#f8e8bf;font-size:13px;margin:16px 0 24px}
+.living-page .panel{border:1px solid #8cecff35;border-radius:20px;background:linear-gradient(145deg,#111a30ee,#17122add);padding:clamp(16px,3vw,26px);margin:18px 0 28px;box-shadow:0 18px 60px #0005}
+.living-page .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.living-page label{display:grid;gap:6px;color:#cbd8ef;font-size:11px;font-weight:900;letter-spacing:.8px}
+.living-page select,.living-page button{font:inherit}
+.living-page select{min-height:42px;padding:9px 13px;border:1px solid #8cecff55;border-radius:11px;background:#0b1225;color:#fff}
+.living-page .mode-switch{display:flex;gap:8px;flex-wrap:wrap}
+.living-page .pill,.living-page .action{border:1px solid #8cecff66;border-radius:999px;padding:10px 15px;background:#101a30;color:#eafaff;font-size:12px;font-weight:900;cursor:pointer}
+.living-page .pill[aria-pressed=true]{background:linear-gradient(100deg,#176078,#49316d);border-color:#c3a0ff}
+.living-page .stage{position:relative;overflow:hidden;min-height:390px;border:1px solid #9beaff44;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#304c73 0%,#17243e 38%,#0a1021 76%);isolation:isolate}
+.living-page .sky-glow{position:absolute;inset:0;background:radial-gradient(circle at 15% 12%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 83% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 60% 9%,#fff8 0 1px,transparent 2px),linear-gradient(180deg,#5e6da522,transparent 50%);pointer-events:none}
+.living-page .mountains{position:absolute;left:-5%;right:-5%;bottom:28%;height:45%;background:linear-gradient(140deg,transparent 30%,#293d56 30.5% 45%,transparent 45.5%),linear-gradient(35deg,transparent 37%,#23354d 37.5% 57%,transparent 57.5%);opacity:.8}
+.living-page .park-ground{position:absolute;inset:55% -10% -22%;background:radial-gradient(ellipse at 50% 0%,#3b725c,#1b453f 48%,#102a30 75%);transform:perspective(400px) rotateX(8deg);border-top:3px solid #85e8c855}
+.living-page .pathway{position:absolute;left:32%;right:32%;top:49%;bottom:-15%;background:linear-gradient(90deg,#c6b99b,#e6d7b7 48%,#aa9d85);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.85}
+.living-page .castle{position:absolute;left:50%;top:14%;width:126px;height:140px;transform:translateX(-50%);filter:drop-shadow(0 10px 18px #0008)}
+.living-page .castle-core{position:absolute;bottom:0;left:27px;width:72px;height:83px;background:linear-gradient(90deg,#9aa8cb,#e4d8ef 50%,#8c9fc7);clip-path:polygon(12% 100%,12% 28%,0 28%,50% 0,100% 28%,88% 28%,88% 100%)}
+.living-page .tower{position:absolute;bottom:0;width:31px;height:104px;background:linear-gradient(90deg,#7c8fb7,#d8d7e9 55%,#8799bd);clip-path:polygon(0 100%,0 24%,50% 0,100% 24%,100% 100%)}
+.living-page .tower.left{left:9px}.living-page .tower.right{right:9px}
+.living-page .flag{position:absolute;top:3px;left:50%;width:19px;height:14px;background:#ff8fb9;clip-path:polygon(0 0,100% 20%,0 100%)}
+.living-page .landmark{position:absolute;bottom:26%;padding:7px 10px;border:1px solid #fff5;border-radius:9px;background:#101a30c9;color:#eafaff;font-size:10px;font-weight:900;letter-spacing:.7px;backdrop-filter:blur(8px)}
+.living-page .landmark.lake{left:7%}.living-page .landmark.garden{right:7%}
+.living-page .actor{position:absolute;z-index:3;bottom:16%;left:50%;width:42px;height:78px;transform:translateX(-50%);transition:left .13s linear,bottom .13s linear;filter:drop-shadow(0 5px 5px #0008)}
+.living-page .actor .head{position:absolute;top:0;left:12px;width:19px;height:19px;border-radius:50%;background:#f0c5a7;border:2px solid #fff8}
+.living-page .actor .body{position:absolute;top:20px;left:7px;width:29px;height:36px;border-radius:12px 12px 7px 7px;background:linear-gradient(120deg,#67dff2,#6455b7);border:1px solid #ffffff88}
+.living-page .actor .legs{position:absolute;top:53px;left:10px;width:8px;height:23px;border-radius:5px;background:#d8e1f2;box-shadow:14px 0 #d8e1f2}
+.living-page .actor.performer .body{background:linear-gradient(120deg,#ffb3d2,#9a4e99)}
+.living-page .actor .actor-tag{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 8px;border-radius:8px;background:#090e1fe8;border:1px solid #fff4;font-size:10px;font-weight:900}
+.living-page .bubble{position:absolute;z-index:5;left:50%;bottom:calc(16% + 104px);transform:translateX(-50%);max-width:min(88%,340px);padding:10px 13px;border-radius:13px;background:#fff;color:#20223a;font-size:12px;font-weight:700;box-shadow:0 8px 25px #0006;text-align:center}
+.living-page .stage-caption{position:absolute;left:12px;right:12px;bottom:10px;z-index:4;display:flex;justify-content:space-between;gap:8px;color:#eff7ff;font-size:10px;font-weight:900;letter-spacing:.7px;text-shadow:0 2px 4px #000}
+.living-page .stage-controls{display:grid;grid-template-columns:repeat(3,46px);gap:6px;justify-content:center;margin-top:14px}
+.living-page .stage-controls button{height:42px;border:1px solid #8cecff55;border-radius:12px;background:#111a30;color:white;font-size:18px;cursor:pointer;touch-action:manipulation}
+.living-page .stage-controls button:active{background:#31506b}
+.living-page .controls-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:16px}
+.living-page .control-copy{color:var(--muted);font-size:13px;line-height:1.6}
+.living-page .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.living-page .action{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+.living-page .action.primary{background:linear-gradient(100deg,#16627a,#6546a0);border-color:#bba4ff}
+.living-page .action:disabled{opacity:.45;cursor:not-allowed}
+.living-page .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0 40px}
+.living-page .feature{padding:18px;border:1px solid #ffffff22;border-radius:16px;background:#111a30aa}
+.living-page .feature strong{display:block;margin:7px 0;color:#e9f8ff}.living-page .feature p{color:var(--muted);font-size:13px;line-height:1.55}
+.living-page .status-line{min-height:24px;color:#a8edff;font-size:12px;margin-top:10px}
+@media(max-width:760px){.living-page .stage{min-height:340px}.living-page .feature-grid{grid-template-columns:1fr}.living-page .controls-row{grid-template-columns:1fr}.living-page .stage-controls{margin-inline:auto}.living-page .castle{transform:translateX(-50%) scale(.82);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){.living-page .actor{transition:none}}
+</style>
+</head>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="interactive-maps.html">PARK MAPS</a><a href="character-encounters.html">CHARACTERS</a><a href="shows.html">SHOWS</a></nav></div></header>
+<main id="main-content" class="living-page">
+<section class="hero"><p class="eyebrow">KAEVORYN STUDIOS · THE NEXT GENERATION OF PLAY</p><h1>THE INFINITY<br>LIVING PARK</h1><p>Don't just visit the park. Step inside it. Move as your own avatar, explore shared worlds, and discover characters brought to life by performers. One connected experience across all four Kaevoryn destinations.</p><div class="actions"><a class="action primary" href="#experience">Enter the experience ↓</a><a class="action" href="parks.html">Explore the four parks ↗</a></div></section>
+<div class="notice"><strong>Early interactive prototype:</strong> This page demonstrates local avatar movement and a performer-character control preview on this device. It is not yet a connected multiplayer world, live performer network, or full VR simulation. No other visitors are being controlled.</div>
+<section id="experience" class="panel" aria-labelledby="experienceTitle">
+<div class="toolbar"><div><p class="eyebrow">YOUR PORTAL IS OPEN</p><h2 id="experienceTitle">Step into the park</h2><p class="control-copy">Choose a destination and who you're controlling.</p></div>
+<label>DESTINATION<select id="parkChoice"><option value="kingdoms">🏰 Kaevoryn Kingdoms</option><option value="beyond">🌀 Kaevoryn Beyond</option><option value="afterdark">🌙 Kaevoryn Afterdark</option><option value="wilds">🌿 Kaevoryn Wilds</option></select></label>
+<div class="mode-switch" role="group" aria-label="Control mode"><button class="pill" id="guestMode" type="button" aria-pressed="true">My avatar</button><button class="pill" id="performerMode" type="button" aria-pressed="false">Performer preview</button></div></div>
+<div class="stage" id="parkStage" aria-label="Interactive illustrated park preview. Use the arrow keys or movement controls to walk your selected character.">
+<div class="sky-glow"></div><div class="mountains"></div><div class="park-ground"></div><div class="pathway"></div>
+<div class="castle" id="castleLandmark"><div class="tower left"></div><div class="tower right"></div><div class="castle-core"></div><div class="flag"></div></div>
+<div class="landmark lake" id="leftLandmark">LANTERN LAKE</div><div class="landmark garden" id="rightLandmark">STARLIGHT GARDEN</div>
+<div class="actor visitor" id="visitorActor"><span class="head"></span><span class="body"></span><span class="legs"></span><span class="actor-tag">YOU</span></div>
+<div class="actor performer" id="performerActor" style="left:67%"><span class="head"></span><span class="body"></span><span class="legs"></span><span class="actor-tag">PARK CHARACTER</span></div>
+<div class="bubble" id="characterBubble" hidden aria-live="polite">Welcome, dreamer! The park is waiting for you.</div>
+<div class="stage-caption"><span id="stageParkName">KAEVORYN KINGDOMS</span><span id="stageControlName">CONTROLLING: YOUR AVATAR</span></div>
+</div>
+<div class="controls-row"><div><p class="control-copy" id="controlInstructions">Move with W A S D or the arrow keys. On a phone or tablet, use the directional pad. Your avatar stays within the park paths.</p><div class="actions"><button class="action primary" id="greetButton" type="button">✧ Greet the character</button><button class="action" id="resetPosition" type="button">Reset position</button></div><p class="status-line" id="livingStatus" aria-live="polite">Your avatar is ready to explore.</p></div>
+<div class="stage-controls" aria-label="Movement controls"><span></span><button type="button" data-move="up" aria-label="Move forward">↑</button><span></span><button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="down" aria-label="Move backward">↓</button><button type="button" data-move="right" aria-label="Move right">→</button></div></div>
+</section>
+<section class="panel" aria-labelledby="vrTitle"><p class="eyebrow">A WORLD THAT CAN SURROUND YOU</p><h2 id="vrTitle">VR & immersive play</h2><p class="control-copy">The experience is being designed for desktop, mobile, and VR headsets. This first prototype establishes the park layout and control concepts; full headset rendering, spatial audio, multiplayer presence, and body tracking are future build stages.</p><div class="actions"><button class="action primary" id="vrCheck" type="button">Check this browser for VR support</button><a class="action" href="interactive-maps.html">Explore park maps ↗</a></div><p class="status-line" id="vrStatus" aria-live="polite">VR support has not been checked yet.</p></section>
+<section aria-labelledby="featuresTitle"><p class="eyebrow">ONE PARK · MANY WAYS TO BE THERE</p><h2 id="featuresTitle">The living experience</h2><div class="feature-grid">
+<article class="feature"><span>🧍</span><strong>Your own avatar</strong><p>Guests control their own character, choose a look, move through the park, and express themselves.</p></article>
+<article class="feature"><span>🎭</span><strong>Performer-operated characters</strong><p>Approved performers can eventually bring designated park characters to life, with clear role labels and moderated interactions.</p></article>
+<article class="feature"><span>🎆</span><strong>Shared live moments</strong><p>Parades, meet-and-greets, concerts, dance parties, and special events can become synchronized experiences.</p></article>
+<article class="feature"><span>🥽</span><strong>VR or screen</strong><p>Visitors can join from a headset or use desktop and mobile controls, with comfort settings and a non-VR option.</p></article>
+<article class="feature"><span>🛡️</span><strong>Guest control & safety</strong><p>Future multiplayer features will include mute, block, report, personal-space controls, and clear performer permissions.</p></article>
+<article class="feature"><span>🌌</span><strong>Four connected destinations</strong><p>Kingdoms, Beyond, Afterdark, and Wilds each keep their own atmosphere while sharing the same living-park system.</p></article>
+</div></section>
+</main><footer class="site-footer"><p>KAEVORYN STUDIOS · IMAGINATION MADE POSSIBLE</p><p><a href="index.html">Home</a> · <a href="parks.html">Parks</a> · <a href="guest-services.html">Guest services</a></p></footer>
+<script>
+(()=>{
+const parkChoice=document.getElementById('parkChoice'),visitor=document.getElementById('visitorActor'),performer=document.getElementById('performerActor'),bubble=document.getElementById('characterBubble'),status=document.getElementById('livingStatus'),instructions=document.getElementById('controlInstructions'),stageName=document.getElementById('stageParkName'),controlName=document.getElementById('stageControlName'),guestBtn=document.getElementById('guestMode'),performerBtn=document.getElementById('performerMode');
+const parks={kingdoms:{name:'KAEVORYN KINGDOMS',left:'LANTERN LAKE',right:'STARLIGHT GARDEN',hello:'Welcome, dreamer! The lanterns are glowing just for you.'},beyond:{name:'KAEVORYN BEYOND',left:'WHISPERING RUINS',right:'WORLDS UNWRITTEN',hello:'A thousand worlds are waiting. Which portal calls to you?'},afterdark:{name:'KAEVORYN AFTERDARK',left:'FORGOTTEN REALM',right:'NIGHTMARE GATE',hello:'Keep your courage close, traveler. The night is listening.'},wilds:{name:'KAEVORYN WILDS',left:'EMERALD TRAIL',right:'WATERFALL LOOKOUT',hello:'The Wilds welcome you. Listen for the hidden paths.'}};
+let mode='guest',positions={guest:{x:50,y:16},performer:{x:67,y:16}};
+function render(){const p=parks[parkChoice.value];stageName.textContent=p.name;document.getElementById('leftLandmark').textContent=p.left;document.getElementById('rightLandmark').textContent=p.right;const a=positions.guest,b=positions.performer;visitor.style.left=a.x+'%';visitor.style.bottom=a.y+'%';performer.style.left=b.x+'%';performer.style.bottom=b.y+'%';visitor.style.display=mode==='guest'?'block':'block';performer.style.display='block';controlName.textContent='CONTROLLING: '+(mode==='guest'?'YOUR AVATAR':'PARK CHARACTER');guestBtn.setAttribute('aria-pressed',String(mode==='guest'));performerBtn.setAttribute('aria-pressed',String(mode==='performer'));instructions.textContent=mode==='guest'?'Move your own avatar with W A S D or the arrow keys. On a phone or tablet, use the directional pad.':'Performer preview: move the designated park character with W A S D or the arrow keys. This is a local demonstration, not a live operator connection.';document.getElementById('greetButton').textContent=mode==='guest'?'✧ Greet the character':'✧ Perform a greeting';}
+function move(dir){const p=positions[mode],step=3.2;if(dir==='up')p.y=Math.min(47,p.y+step);if(dir==='down')p.y=Math.max(7,p.y-step);if(dir==='left')p.x=Math.max(9,p.x-step);if(dir==='right')p.x=Math.min(91,p.x+step);render();status.textContent=(mode==='guest'?'Your avatar':'The park character')+' moved through '+parks[parkChoice.value].name.toLowerCase()+'.';}
+parkChoice.addEventListener('change',()=>{bubble.hidden=true;render();status.textContent='Destination changed. Welcome to '+parks[parkChoice.value].name+'.';});
+guestBtn.addEventListener('click',()=>{mode='guest';render();status.textContent='You are controlling your own avatar.';});
+performerBtn.addEventListener('click',()=>{mode='performer';render();status.textContent='Performer preview enabled. You are controlling the demo character only.';});
+document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.move)));
+window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;const k=e.key.toLowerCase(),map={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(map[k]){e.preventDefault();move(map[k]);}});
+document.getElementById('greetButton').addEventListener('click',()=>{bubble.textContent=mode==='guest'?parks[parkChoice.value].hello:'The character gives a cheerful wave to the guests!';bubble.hidden=false;status.textContent=mode==='guest'?'A scripted character greeting is playing.':'Greeting preview performed. No live audience is connected.';});
+document.getElementById('resetPosition').addEventListener('click',()=>{positions={guest:{x:50,y:16},performer:{x:67,y:16}};bubble.hidden=true;render();status.textContent='Both demo characters returned to their starting positions.';});
+document.getElementById('vrCheck').addEventListener('click',async()=>{const out=document.getElementById('vrStatus');if(!window.isSecureContext){out.textContent='A secure HTTPS connection is required before browser VR capabilities can be checked.';return;}if(!navigator.xr){out.textContent='This browser does not expose WebXR here. You can still explore the prototype on screen; headset support is a future integration.';return;}try{const ok=await navigator.xr.isSessionSupported('immersive-vr');out.textContent=ok?'This browser reports immersive-VR support. The full 3D headset renderer is not connected yet.':'No immersive-VR session is available in this browser right now. Screen controls remain available.';}catch(e){out.textContent='The browser could not confirm VR support. Screen controls remain available.';}});
+render();
+})();
+</script></body></html>
