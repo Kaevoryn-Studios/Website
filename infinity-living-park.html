@@ -97,10 +97,25 @@
 .living-page .invite-code{padding:13px;border:1px dashed #b99aff88;border-radius:12px;background:#21183a;color:#f2eaff;font-size:20px;font-weight:900;letter-spacing:2px;text-align:center;margin:10px 0}
 .living-page .social-status{min-height:22px;margin-top:10px;color:#a8edff;font-size:12px}
 @media(max-width:760px){.living-page .social-grid{grid-template-columns:1fr}}
+
+.living-page .plaza-hero{position:relative;overflow:hidden;padding:22px;border:1px solid #b99aff66;border-radius:18px;background:radial-gradient(circle at 82% 18%,#ffcf8a33,transparent 30%),linear-gradient(120deg,#182e51,#30204a 60%,#152d3d);margin:18px 0}
+.living-page .plaza-hero h3{font-size:clamp(23px,4vw,34px);margin:5px 0 8px;color:#fff}
+.living-page .plaza-hero p{max-width:720px;color:#d4dff4;font-size:13px;line-height:1.6}
+.living-page .plaza-lights{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.living-page .plaza-lights span{padding:7px 10px;border:1px solid #ffffff35;border-radius:999px;background:#07132666;font-size:10px;font-weight:900;letter-spacing:.7px}
+.living-page .event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.living-page .event-card{display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid #ffffff22;border-radius:15px;background:linear-gradient(145deg,#111a30,#211a38)}
+.living-page .event-card .event-icon{font-size:27px}
+.living-page .event-card h3{margin:0;color:#f4f6ff;font-size:15px}
+.living-page .event-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5;flex:1}
+.living-page .event-card button{align-self:flex-start;border:1px solid #8cecff66;border-radius:999px;padding:8px 12px;background:#172440;color:#eafaff;font-size:11px;font-weight:900;cursor:pointer}
+.living-page .event-card button[aria-pressed=true]{background:#235a51;border-color:#8ee0a7}
+.living-page .plaza-board{margin-top:15px;padding:15px;border:1px solid #8cecff44;border-radius:14px;background:#0b1225aa;color:#e8f5ff;font-size:13px;line-height:1.6}
+@media(max-width:760px){.living-page .event-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="interactive-maps.html">PARK MAPS</a><a href="character-encounters.html">CHARACTERS</a><a href="#social-plaza">FRIENDS</a><a href="shows.html">SHOWS</a></nav></div></header>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="interactive-maps.html">PARK MAPS</a><a href="character-encounters.html">CHARACTERS</a><a href="#park-plaza">PARK PLAZA</a><a href="#social-plaza">FRIENDS</a><a href="shows.html">SHOWS</a></nav></div></header>
 <main id="main-content" class="living-page">
 <section class="hero"><p class="eyebrow">KAEVORYN STUDIOS · THE NEXT GENERATION OF PLAY</p><h1>THE INFINITY<br>LIVING PARK</h1><p>Don't just visit the park. Step inside it. Move as your own avatar, explore shared worlds, and discover characters brought to life by performers. One connected experience across all four Kaevoryn destinations.</p><div class="actions"><a class="action primary" href="#experience">Enter the experience ↓</a><a class="action" href="parks.html">Explore the four parks ↗</a></div></section>
 <div class="notice"><strong>Early interactive prototype:</strong> This page demonstrates local avatar movement and a performer-character control preview on this device. It is not yet a connected multiplayer world, live performer network, or full VR simulation. No other visitors are being controlled.</div>
@@ -158,6 +173,22 @@
 </div>
 </section>
 
+
+<section class="panel" id="park-plaza" aria-labelledby="plazaTitle">
+<p class="eyebrow">THE HEARTBEAT OF THE FOUR PARKS</p><h2 id="plazaTitle">Infinity Park Plaza</h2>
+<div class="plaza-hero"><p class="eyebrow">WELCOME TO THE MEETING PLACE</p><h3>Every adventure begins together.</h3><p>Arrive at the central gathering place, see what's happening across the parks, meet up with friends, and head to a show or character moment. The Plaza is designed as a shared arrival hub—not a backstage area. Private backstage routes and staff spaces stay hidden from guests.</p><div class="plaza-lights"><span>✦ MEET FRIENDS</span><span>♪ FIND A SHOW</span><span>🎭 CHARACTER MOMENTS</span><span>🎆 SPECIAL EVENTS</span></div></div>
+<p class="control-copy">Choose an experience below to preview the visitor journey. These are concept activities, not confirmed live events or schedules.</p>
+<div class="event-grid">
+<article class="event-card"><span class="event-icon">🎆</span><h3>Opening Celebration</h3><p>A welcoming plaza moment with music, lights, and a park-wide invitation to explore.</p><button type="button" data-plaza-event="Opening Celebration" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">🎭</span><h3>Character Arrival</h3><p>Meet a featured character, share a greeting, and take a virtual keepsake moment.</p><button type="button" data-plaza-event="Character Arrival" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">🎶</span><h3>Live Show Gathering</h3><p>Meet your group before heading to a concert, stage show, or nighttime spectacular.</p><button type="button" data-plaza-event="Live Show Gathering" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">🎈</span><h3>Parade Meet-Up</h3><p>Gather with friends and choose a viewing zone before a future synchronized parade.</p><button type="button" data-plaza-event="Parade Meet-Up" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">💃</span><h3>Plaza Dance Party</h3><p>Join a social dance moment with avatar emotes and an optional music-stage experience.</p><button type="button" data-plaza-event="Plaza Dance Party" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">🧭</span><h3>Adventure Departure</h3><p>Form a group and set off toward attractions, park discoveries, or a scavenger hunt.</p><button type="button" data-plaza-event="Adventure Departure" aria-pressed="false">Explore this event</button></article>
+</div>
+<div class="plaza-board" id="plazaBoard" aria-live="polite">Choose an event to see how your visit could begin. Nothing is being scheduled or broadcast.</div>
+<div class="actions"><a class="action primary" href="#social-plaza">Meet up with friends ↓</a><a class="action" href="entertainment.html">Explore entertainment hub ↗</a><a class="action" href="interactive-maps.html">Find your way around ↗</a></div>
+</section>
 <section class="panel" id="social-plaza" aria-labelledby="socialTitle">
 <p class="eyebrow">YOUR PEOPLE · YOUR PARK</p><h2 id="socialTitle">Friends & Social Plaza</h2>
 <p class="control-copy">A future meeting place for park friends. Try the local preview: add sample friends, make an invitation code, and explore the privacy controls. Nothing here sends a real invitation or contacts another visitor.</p>
@@ -225,6 +256,8 @@ document.getElementById('resetSession').addEventListener('click',()=>{
  document.getElementById('sessionPreview').textContent='Choose a park gathering and preview its settings. No room will be created or broadcast.';
 });
 render();
+
+document.querySelectorAll('[data-plaza-event]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-plaza-event]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const event=button.dataset.plazaEvent;const copy={'Opening Celebration':'Your arrival journey: enter the central plaza, see the welcome lights, choose a park destination, and start exploring.','Character Arrival':'Your meet-up journey: check the character area, join the queue concept, and prepare a greeting or keepsake moment.','Live Show Gathering':'Your show journey: gather your group, review the show destination, and travel together to the performance area.','Parade Meet-Up':'Your parade journey: choose a viewing zone, meet your friends, and review accessibility and crowd-flow information before the event.','Plaza Dance Party':'Your dance journey: gather on the plaza floor, choose an avatar emote, and join the music-stage area.','Adventure Departure':'Your exploration journey: choose a park, form a group, and follow a guest-facing route to your first discovery.'};document.getElementById('plazaBoard').textContent=event.toUpperCase()+' · '+copy[event]+' This is a local concept preview; there is no live event, queue, performer, or scheduled time.';}));
 
 const friendList=document.getElementById('friendList'),friendInput=document.getElementById('friendName'),socialStatus=document.getElementById('socialStatus');
 document.getElementById('addFriend').addEventListener('click',()=>{const name=friendInput.value.trim().replace(/[<>]/g,'').slice(0,22);if(!name){socialStatus.textContent='Enter a display name first.';friendInput.focus();return;}const row=document.createElement('div');row.className='friend-row';const person=document.createElement('span');person.className='friend-person';const orb=document.createElement('span');orb.className='friend-orb';orb.textContent=name.charAt(0).toUpperCase();person.append(orb,document.createTextNode(name));const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+name+' from preview');remove.addEventListener('click',()=>{row.remove();socialStatus.textContent=name+' removed from this local preview.';});row.append(person,remove);friendList.append(row);friendInput.value='';socialStatus.textContent=name+' added to the local preview only. No request was sent.';});
