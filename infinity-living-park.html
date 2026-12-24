@@ -67,6 +67,22 @@
 
 @media(max-width:760px){.living-page .stage{min-height:340px}.living-page .feature-grid{grid-template-columns:1fr}.living-page .controls-row{grid-template-columns:1fr}.living-page .stage-controls{margin-inline:auto}.living-page .castle{transform:translateX(-50%) scale(.82);transform-origin:top center}}
 @media(prefers-reduced-motion:reduce){.living-page .actor{transition:none}}
+
+.living-page .avatar-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center;margin-top:16px}
+.living-page .avatar-preview{padding:18px;border:1px solid #8cecff35;border-radius:16px;background:linear-gradient(145deg,#172744,#211a3c);text-align:center}
+.living-page .avatar-preview .actor{position:relative;display:block;left:auto!important;bottom:auto!important;margin:8px auto 14px;transform:none;width:54px;height:92px}
+.living-page .avatar-fields{display:grid;gap:12px}
+.living-page .avatar-fields input,.living-page .avatar-fields select{width:100%;min-height:42px;padding:9px 12px;border:1px solid #8cecff55;border-radius:11px;background:#0b1225;color:#fff}
+.living-page .emote-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.living-page .emote-row button{border:1px solid #8cecff55;border-radius:999px;padding:9px 12px;background:#101a30;color:#eafaff;font-weight:800;cursor:pointer}
+.living-page .actor.emote-wave{animation:avatarWave .7s ease-in-out 2}
+.living-page .actor.emote-dance{animation:avatarDance .65s ease-in-out 3}
+.living-page .actor.emote-cheer{animation:avatarCheer .55s ease-in-out 2}
+@keyframes avatarWave{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(13deg)}}
+@keyframes avatarDance{0%,100%{transform:translateX(-50%) rotate(0) scale(1)}25%{transform:translateX(-50%) rotate(-12deg) scale(1.06)}75%{transform:translateX(-50%) rotate(12deg) scale(1.06)}}
+@keyframes avatarCheer{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-13px)}}
+@media(max-width:760px){.living-page .avatar-studio{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.living-page .actor.emote-wave,.living-page .actor.emote-dance,.living-page .actor.emote-cheer{animation:none}}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
@@ -89,6 +105,19 @@
 </div>
 <div class="controls-row"><div><p class="control-copy" id="controlInstructions">Move with W A S D or the arrow keys. On a phone or tablet, use the directional pad. Your avatar stays within the park paths.</p><div class="actions"><button class="action primary" id="greetButton" type="button">✧ Greet the character</button><button class="action" id="resetPosition" type="button">Reset position</button></div><p class="status-line" id="livingStatus" aria-live="polite">Your avatar is ready to explore.</p></div>
 <div class="stage-controls" aria-label="Movement controls"><span></span><button type="button" data-move="up" aria-label="Move forward">↑</button><span></span><button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="down" aria-label="Move backward">↓</button><button type="button" data-move="right" aria-label="Move right">→</button></div></div>
+</section>
+
+<section class="panel" aria-labelledby="avatarStudioTitle">
+<p class="eyebrow">MAKE YOURSELF AT HOME</p><h2 id="avatarStudioTitle">Avatar Studio</h2>
+<p class="control-copy">Give your park visitor a name, choose an outfit color, and try a few gestures. These choices change this on-screen preview only; a connected account and shared avatar system are future features.</p>
+<div class="avatar-studio">
+<div class="avatar-preview"><div class="actor visitor" id="avatarStudioActor"><span class="head"></span><span class="body"></span><span class="legs"></span></div><strong id="avatarPreviewName">Dreamer</strong><p class="control-copy">YOUR PARK AVATAR</p><div class="emote-row" aria-label="Avatar gestures"><button type="button" data-emote="wave">👋 Wave</button><button type="button" data-emote="dance">💃 Dance</button><button type="button" data-emote="cheer">🎉 Cheer</button></div></div>
+<div class="avatar-fields">
+<label for="avatarName">DISPLAY NAME<input id="avatarName" type="text" maxlength="18" value="Dreamer" autocomplete="nickname" placeholder="Choose a park name"></label>
+<label for="avatarColor">OUTFIT COLOR<select id="avatarColor"><option value="#67dff2">✨ Starlight cyan</option><option value="#b78cff">💜 Mystic violet</option><option value="#ff91bd">🌸 Dream pink</option><option value="#8ee0a7">🌿 Enchanted green</option><option value="#ffc66e">☀️ Golden glow</option></select></label>
+<label for="avatarStyle">AVATAR STYLE<select id="avatarStyle"><option value="visitor">Park explorer</option><option value="royal">Royal adventurer</option><option value="cosmic">Cosmic traveler</option></select></label>
+<p class="status-line" id="avatarStatus" aria-live="polite">Your avatar is ready. Make it yours!</p>
+</div></div>
 </section>
 <section class="panel" aria-labelledby="vrTitle"><p class="eyebrow">A WORLD THAT CAN SURROUND YOU</p><h2 id="vrTitle">VR & immersive play</h2><p class="control-copy">The experience is being designed for desktop, mobile, and VR headsets. This first prototype establishes the park layout and control concepts; full headset rendering, spatial audio, multiplayer presence, and body tracking are future build stages.</p><div class="actions"><button class="action primary" id="vrCheck" type="button">Check this browser for VR support</button><a class="action" href="interactive-maps.html">Explore park maps ↗</a></div><p class="status-line" id="vrStatus" aria-live="polite">VR support has not been checked yet.</p></section>
 <section class="panel" aria-labelledby="sharedTitle">
@@ -138,6 +167,12 @@ window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].
 document.getElementById('greetButton').addEventListener('click',()=>{bubble.textContent=mode==='guest'?parks[parkChoice.value].hello:'The character gives a cheerful wave to the guests!';bubble.hidden=false;status.textContent=mode==='guest'?'A scripted character greeting is playing.':'Greeting preview performed. No live audience is connected.';});
 document.getElementById('resetPosition').addEventListener('click',()=>{positions={guest:{x:50,y:16},performer:{x:67,y:16}};bubble.hidden=true;render();status.textContent='Both demo characters returned to their starting positions.';});
 document.getElementById('vrCheck').addEventListener('click',async()=>{const out=document.getElementById('vrStatus');if(!window.isSecureContext){out.textContent='A secure HTTPS connection is required before browser VR capabilities can be checked.';return;}if(!navigator.xr){out.textContent='This browser does not expose WebXR here. You can still explore the prototype on screen; headset support is a future integration.';return;}try{const ok=await navigator.xr.isSessionSupported('immersive-vr');out.textContent=ok?'This browser reports immersive-VR support. The full 3D headset renderer is not connected yet.':'No immersive-VR session is available in this browser right now. Screen controls remain available.';}catch(e){out.textContent='The browser could not confirm VR support. Screen controls remain available.';}});
+
+
+const avatarName=document.getElementById('avatarName'),avatarColor=document.getElementById('avatarColor'),avatarStyle=document.getElementById('avatarStyle'),avatarActor=document.getElementById('avatarStudioActor'),avatarStatus=document.getElementById('avatarStatus');
+function updateAvatar(){const name=avatarName.value.trim().slice(0,18)||'Dreamer';document.getElementById('avatarPreviewName').textContent=name;avatarActor.querySelector('.body').style.background='linear-gradient(120deg,'+avatarColor.value+',#6455b7)';avatarActor.classList.toggle('performer',avatarStyle.value==='royal');avatarActor.querySelector('.actor-tag')?.remove();const tag=document.createElement('span');tag.className='actor-tag';tag.textContent=avatarStyle.options[avatarStyle.selectedIndex].text.toUpperCase();avatarActor.appendChild(tag);avatarStatus.textContent=name+' is ready to explore as a '+avatarStyle.options[avatarStyle.selectedIndex].text.toLowerCase()+'.';}
+[avatarName,avatarColor,avatarStyle].forEach(el=>el.addEventListener('input',updateAvatar));
+document.querySelectorAll('[data-emote]').forEach(button=>button.addEventListener('click',()=>{avatarActor.classList.remove('emote-wave','emote-dance','emote-cheer');void avatarActor.offsetWidth;avatarActor.classList.add('emote-'+button.dataset.emote);avatarStatus.textContent=document.getElementById('avatarPreviewName').textContent+' is '+({wave:'waving hello',dance:'dancing',cheer:'cheering'}[button.dataset.emote])+'.';}));
 
 const sessionFields=['sessionPark','sessionActivity','sessionPrivacy','sessionSize'];
 document.getElementById('previewSession').addEventListener('click',()=>{
