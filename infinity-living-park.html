@@ -83,10 +83,24 @@
 @keyframes avatarCheer{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-13px)}}
 @media(max-width:760px){.living-page .avatar-studio{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.living-page .actor.emote-wave,.living-page .actor.emote-dance,.living-page .actor.emote-cheer{animation:none}}
+
+.living-page .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.living-page .social-card{padding:16px;border:1px solid #ffffff22;border-radius:15px;background:#0b1225aa}
+.living-page .social-card h3{margin:0 0 8px;color:#eaf8ff;font-size:16px}
+.living-page .social-card p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.55}
+.living-page .friend-list{display:grid;gap:9px;margin-top:12px}
+.living-page .friend-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #ffffff18;border-radius:12px;background:#131d34}
+.living-page .friend-person{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}
+.living-page .friend-orb{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8cecff,#a98cff);color:#101629;font-weight:900}
+.living-page .friend-row button,.living-page .social-card button{border:1px solid #8cecff66;border-radius:999px;padding:8px 11px;background:#172440;color:#eafaff;font-size:11px;font-weight:900;cursor:pointer}
+.living-page .social-card input{width:100%;min-height:42px;padding:9px 12px;border:1px solid #8cecff55;border-radius:11px;background:#0b1225;color:#fff;margin:5px 0 10px}
+.living-page .invite-code{padding:13px;border:1px dashed #b99aff88;border-radius:12px;background:#21183a;color:#f2eaff;font-size:20px;font-weight:900;letter-spacing:2px;text-align:center;margin:10px 0}
+.living-page .social-status{min-height:22px;margin-top:10px;color:#a8edff;font-size:12px}
+@media(max-width:760px){.living-page .social-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="interactive-maps.html">PARK MAPS</a><a href="character-encounters.html">CHARACTERS</a><a href="shows.html">SHOWS</a></nav></div></header>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="interactive-maps.html">PARK MAPS</a><a href="character-encounters.html">CHARACTERS</a><a href="#social-plaza">FRIENDS</a><a href="shows.html">SHOWS</a></nav></div></header>
 <main id="main-content" class="living-page">
 <section class="hero"><p class="eyebrow">KAEVORYN STUDIOS · THE NEXT GENERATION OF PLAY</p><h1>THE INFINITY<br>LIVING PARK</h1><p>Don't just visit the park. Step inside it. Move as your own avatar, explore shared worlds, and discover characters brought to life by performers. One connected experience across all four Kaevoryn destinations.</p><div class="actions"><a class="action primary" href="#experience">Enter the experience ↓</a><a class="action" href="parks.html">Explore the four parks ↗</a></div></section>
 <div class="notice"><strong>Early interactive prototype:</strong> This page demonstrates local avatar movement and a performer-character control preview on this device. It is not yet a connected multiplayer world, live performer network, or full VR simulation. No other visitors are being controlled.</div>
@@ -143,6 +157,30 @@
 <article><b>3 · Voice & VR services</b><p>Opt-in spatial voice, headset rendering, comfort options, and accessible screen controls.</p></article>
 </div>
 </section>
+
+<section class="panel" id="social-plaza" aria-labelledby="socialTitle">
+<p class="eyebrow">YOUR PEOPLE · YOUR PARK</p><h2 id="socialTitle">Friends & Social Plaza</h2>
+<p class="control-copy">A future meeting place for park friends. Try the local preview: add sample friends, make an invitation code, and explore the privacy controls. Nothing here sends a real invitation or contacts another visitor.</p>
+<div class="social-grid">
+<article class="social-card"><h3>✦ Your friends</h3><p>In the connected world, your approved friends list will help you find each other across all four parks.</p>
+<label for="friendName">ADD A FRIEND TO THIS PREVIEW</label><input id="friendName" maxlength="22" placeholder="Enter a display name" autocomplete="off"><button type="button" id="addFriend">＋ Add to preview</button>
+<div class="friend-list" id="friendList" aria-live="polite"><div class="friend-row"><span class="friend-person"><span class="friend-orb">L</span> LunaSkies</span><span>Sample friend</span></div><div class="friend-row"><span class="friend-person"><span class="friend-orb">S</span> StarPilot</span><span>Sample friend</span></div></div>
+</article>
+<article class="social-card"><h3>✉ Invite someone</h3><p>Generate a pretend invite code to preview how a guest could invite a friend to a park session.</p>
+<label for="invitePark">MEET UP AT</label><select id="invitePark"><option>Kaevoryn Kingdoms</option><option>Kaevoryn Beyond</option><option>Kaevoryn Afterdark</option><option>Kaevoryn Wilds</option></select>
+<div class="invite-code" id="inviteCode">INFINITY-••••</div><button type="button" id="makeInvite">Create preview code</button><button type="button" id="copyInvite">Copy code</button>
+</article>
+<article class="social-card"><h3>🛡️ Your social boundaries</h3><p>These controls demonstrate the choices a real social system should offer before visitors can interact.</p>
+<div class="session-checks"><label><input type="checkbox" id="socialRequests" checked> Only accept friend requests I approve.</label><label><input type="checkbox" id="socialMessages" checked> Only friends can send direct messages.</label><label><input type="checkbox" id="socialPresence"> Hide my online status from other visitors.</label><label><input type="checkbox" id="socialInvites" checked> Ask before joining my session.</label></div>
+<button type="button" id="saveSocial">Preview privacy settings</button>
+</article>
+<article class="social-card"><h3>🚦 Community safety</h3><p>Visitors should always be able to control who can approach them and quickly get help.</p>
+<ul class="control-copy"><li>Mute or block a visitor.</li><li>Report a profile or interaction.</li><li>Leave a gathering instantly.</li><li>Keep private details hidden by default.</li><li>Performer accounts clearly identified and permission-limited.</li></ul>
+<p><strong>Design rule:</strong> no public display of a visitor's real name, email, phone number, or precise location.</p>
+</article>
+</div><p class="social-status" id="socialStatus" aria-live="polite">Social Plaza preview is ready. Sample friends are not real accounts.</p>
+<div class="roadmap"><article><b>Friend graph & presence</b><p>Secure accounts, approved friend relationships, online status preferences, and cross-park presence.</p></article><article><b>Invites & group permissions</b><p>Expiring invitation tokens, private rooms, host controls, and age-appropriate access rules.</p></article><article><b>Trust & moderation</b><p>Block lists, report queues, trained moderators, audit trails, and clear escalation procedures.</p></article></div>
+</section>
 <section aria-labelledby="featuresTitle"><p class="eyebrow">ONE PARK · MANY WAYS TO BE THERE</p><h2 id="featuresTitle">The living experience</h2><div class="feature-grid">
 <article class="feature"><span>🧍</span><strong>Your own avatar</strong><p>Guests control their own character, choose a look, move through the park, and express themselves.</p></article>
 <article class="feature"><span>🎭</span><strong>Performer-operated characters</strong><p>Approved performers can eventually bring designated park characters to life, with clear role labels and moderated interactions.</p></article>
@@ -187,5 +225,12 @@ document.getElementById('resetSession').addEventListener('click',()=>{
  document.getElementById('sessionPreview').textContent='Choose a park gathering and preview its settings. No room will be created or broadcast.';
 });
 render();
+
+const friendList=document.getElementById('friendList'),friendInput=document.getElementById('friendName'),socialStatus=document.getElementById('socialStatus');
+document.getElementById('addFriend').addEventListener('click',()=>{const name=friendInput.value.trim().replace(/[<>]/g,'').slice(0,22);if(!name){socialStatus.textContent='Enter a display name first.';friendInput.focus();return;}const row=document.createElement('div');row.className='friend-row';const person=document.createElement('span');person.className='friend-person';const orb=document.createElement('span');orb.className='friend-orb';orb.textContent=name.charAt(0).toUpperCase();person.append(orb,document.createTextNode(name));const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+name+' from preview');remove.addEventListener('click',()=>{row.remove();socialStatus.textContent=name+' removed from this local preview.';});row.append(person,remove);friendList.append(row);friendInput.value='';socialStatus.textContent=name+' added to the local preview only. No request was sent.';});
+function makeCode(){const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<6;i++)code+=alphabet[Math.floor(Math.random()*alphabet.length)];document.getElementById('inviteCode').textContent='INFINITY-'+code;socialStatus.textContent='A sample invite code was created for '+document.getElementById('invitePark').value+'. It is not a real invitation.';}
+document.getElementById('makeInvite').addEventListener('click',makeCode);
+document.getElementById('copyInvite').addEventListener('click',async()=>{const code=document.getElementById('inviteCode').textContent;if(code.includes('•')){socialStatus.textContent='Create a preview code first.';return;}try{await navigator.clipboard.writeText(code);socialStatus.textContent='Preview code copied. It cannot be used to join a real room.';}catch(e){socialStatus.textContent='Copy is unavailable here. You can select the preview code manually.';}});
+document.getElementById('saveSocial').addEventListener('click',()=>{const selected=[['socialRequests','Approval required for friend requests'],['socialMessages','Friends-only messages'],['socialPresence','Hide online status'],['socialInvites','Ask before joining sessions']].filter(([id])=>document.getElementById(id).checked).map(([,label])=>label);socialStatus.textContent='Privacy preview: '+(selected.join(' · ')||'No optional protections selected')+'. These settings are not saved to an account.';});
 })();
 </script></body></html>
