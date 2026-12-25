@@ -73,6 +73,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Vacation Planner",
+      "short_name": "Vacation",
+      "description": "Open your Kaevoryn vacation draft",
+      "url": "./infinity-vacation-hub.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
