@@ -119,6 +119,17 @@ with local_site() as url, sync_playwright() as p:
     page_errors = []
     qa.on("pageerror", lambda error: page_errors.append(str(error)))
     qa.goto(url+"infinity-guest-app.html", wait_until="networkidle")
+    viewport_audit = qa.evaluate("""() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        main: Math.round(document.querySelector('main.infinity-app').getBoundingClientRect().width),
+        header: Math.round(document.querySelector('.site-header').getBoundingClientRect().width),
+        tabbar: Math.round(document.querySelector('.my-infinity-tabbar').getBoundingClientRect().width)
+    })""")
+    require(viewport_audit["document"] <= viewport_audit["viewport"] + 1,
+            f"MY INFINITY phone viewport has no horizontal page overflow ({viewport_audit})")
+    require(viewport_audit["main"] <= viewport_audit["viewport"] + 1,
+            f"MY INFINITY main canvas fits the phone width ({viewport_audit})")
     require(qa.locator("#welcomeTitle").inner_text() == "Welcome, Dreamer QA.", "MY INFINITY dashboard reads the saved guest profile")
     require("09:15" in qa.locator("#dayTimeline").inner_text() and "10:30" in qa.locator("#dayTimeline").inner_text(), "MY INFINITY timeline calculates itinerary and park-hop times")
     qa.locator("#guestName").fill("Christmas Dreamer")
