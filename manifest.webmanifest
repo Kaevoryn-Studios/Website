@@ -268,6 +268,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Guest Notifications",
+      "short_name": "Notices",
+      "description": "Open your MY INFINITY noticeboard and personal reminders",
+      "url": "./infinity-notifications.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
