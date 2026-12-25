@@ -1,96 +1,77 @@
-# MY INFINITY — Authentication & Family Service Architecture
+# MY INFINITY — Firebase Authentication Architecture
 
-Status: frontend integration client and API contract drafted. **No identity provider, database, email sender, or production auth API is connected.** Do not deploy as a live sign-in service until the requirements below are implemented and independently reviewed.
+Status: browser integration adapter added; Firebase project configuration is still missing. **Authentication is not live.** No Firebase project has been created or connected by this repository change.
 
-## Hosting boundary
+## Selected first release
 
-The current public prototype is a static GitHub Pages site. GitHub Pages cannot execute the required server-side authentication endpoints. The browser must never validate passwords, mint sessions, store password hashes, or treat localStorage as an account database.
+Use Firebase Authentication on the Spark no-cost plan for individual guest accounts:
+- Email/password registration.
+- Display name on the Firebase Auth profile.
+- Email verification before sign-in is accepted by the MY INFINITY UI.
+- Email/password sign-in.
+- Password-reset email.
+- Signed-in state and sign-out.
 
-Recommended deployment shape:
-- Keep the public guest UI static or move the app behind a supported edge host.
-- Deploy a separate HTTPS authentication API on a managed server/edge platform.
-- Use a managed OIDC identity provider or a mature authentication service rather than custom cryptography.
-- Use a server-side database for guest profiles, family relationships, invitation state, consent and audit events.
-- Configure exact production origins, secrets, email delivery and domain ownership before enabling forms.
+Do not attach a billing account, upgrade to Blaze, or enable paid services as part of this work. If a required capability requests billing, stop and leave that capability disabled.
 
 ## Browser integration
 
-Page: `infinity-auth.html`
+Files:
+- `infinity-auth.html`: guest-facing forms and account status.
+- `infinity-firebase-auth.js`: modular Firebase browser SDK adapter.
 
-The integration client has a deliberately empty `API_BASE`. Set it only to a production HTTPS API after deployment, CORS/CSRF review and end-to-end testing. If it is empty, every form refuses to transmit data. No credentials or sessions are written to localStorage, sessionStorage or IndexedDB.
+The adapter uses Firebase JavaScript SDK 13.5.1 through the official Firebase CDN and imports only Firebase App and Authentication modules. The current configuration values are deliberate placeholders. While placeholders remain, the adapter reports `configured: false` and all forms refuse to send user input.
 
-The client expects JSON over HTTPS and browser-managed secure cookies. The API must allow credentials only from the exact approved MY INFINITY origin; never use wildcard CORS with credentials.
+After the owner creates the Firebase project and registers the MY INFINITY web app, replace the four placeholder values in `infinity-firebase-auth.js` with the web configuration:
+- `apiKey`
+- `authDomain`
+- `projectId`
+- `appId`
 
-## API contract
+Firebase web configuration is public client configuration, not a service-account secret. Never put service-account JSON, Admin SDK credentials, private signing keys or privileged database keys in this file or any browser bundle.
 
-All endpoints are HTTPS and JSON. Use generic public errors where account existence could otherwise be disclosed.
+## Console setup
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/v1/auth/register` | Create pending guest account; verify email before activation |
-| POST | `/v1/auth/login` | Authenticate and issue server session cookie |
-| GET | `/v1/auth/session` | Return minimal current account profile or 401 |
-| POST | `/v1/auth/logout` | Revoke current session and clear cookie |
-| POST | `/v1/auth/password/forgot` | Send generic recovery response and one-time link |
-| POST | `/v1/auth/password/reset` | Consume one-time token and update password |
-| POST | `/v1/family/invitations` | Create expiring invitation for an authorized organizer |
-| POST | `/v1/family/invitations/accept` | Accept invitation after authentication and consent |
-| GET | `/v1/family` | Return only family members visible to current account |
-| DELETE | `/v1/family/members/{memberId}` | Revoke access/remove a member under policy |
+1. Create a separate Firebase project for MY INFINITY.
+2. Keep it on Spark; do not add a billing account.
+3. Enable only Email/Password in Authentication → Sign-in method.
+4. Add `kaevoryn-studios.github.io` to Authentication → Settings → Authorized domains.
+5. Register a Web App and copy its Firebase config into the adapter placeholders.
+6. Configure verification and password-reset email templates.
+7. Test the published origin before inviting users.
 
-### Request examples
+## Client behavior and security
 
-Registration:
-```json
-{"displayName":"Dreamer","email":"guest@example.com","password":"user-entered-secret","termsAccepted":true}
-```
+- Firebase Auth SDK owns authentication state and its token persistence; application code does not manually store passwords or copy ID tokens into localStorage.
+- Registration creates the Firebase user, sets the display name, and sends a verification email.
+- The UI refuses normal sign-in until `emailVerified` is true. An unverified sign-in attempt triggers another verification email and signs out.
+- Recovery uses Firebase's password-reset email flow and a generic public confirmation.
+- Provider error codes are mapped to safe user-facing messages.
+- The web API key is not an authorization boundary. Configure Firebase API-key restrictions where applicable, protect any future Firestore/Storage resources with strict Security Rules, and verify Firebase ID tokens server-side for privileged operations.
+- Never trust a browser-supplied user ID or profile role to authorize family, ticket, payment, or staff operations.
 
-Login:
-```json
-{"email":"guest@example.com","password":"user-entered-secret"}
-```
+## Family invitations: later phase
 
-Invitation:
-```json
-{"email":"family@example.com","role":"adult"}
-```
+Family invitations remain disabled. Do not create invitations by exposing an Admin SDK key or by sending email from browser code. A later phase needs a trusted backend or carefully constrained server-side workflow, invitation expiry/revocation, explicit acceptance, role enforcement, guardian controls, auditability and privacy review. Do not turn on a paid service to achieve this without a separate decision.
 
-The browser should receive only a minimal account projection (opaque internal ID, display name, verified state, role summary). Never return password hashes, reset tokens, invitation secrets, provider tokens or private audit details.
+## Release checks
 
-## Required security controls
+Before calling individual account access live:
+- Confirm the project is on Spark and no billing account was attached.
+- Confirm Email/Password is enabled and the GitHub Pages domain is authorized.
+- Test registration, verification email, verified sign-in, unverified sign-in, sign-out, password reset and error handling on the published site.
+- Confirm no service-account key or private credential appears in the repository.
+- Review email template links and account deletion/support policy.
+- Keep the UI in setup mode until all checks pass.
 
-- Prefer managed OIDC / passkeys and MFA. If passwords are supported, hash server-side with Argon2id using reviewed parameters and unique salts.
-- Set session cookies Secure, HttpOnly and SameSite=Lax or Strict as compatible with the chosen deployment; rotate session IDs after authentication and privilege changes.
-- Keep access/session tokens out of browser storage. Revoke sessions on logout, password reset, suspicious activity and account disablement.
-- Validate Origin/Host and CSRF protections for cookie-authenticated mutations. Use exact CORS allowlists.
-- Rate-limit login, registration, recovery, verification and invitation endpoints; add abuse detection and safe lockout/backoff.
-- Use generic login/recovery responses to limit account enumeration. Never log passwords, raw tokens or sensitive request bodies.
-- Email verification and password reset tokens must be random, single-use, short-lived, stored only as hashes and invalidated after use.
-- Use invitation tokens that are random, single-use, expiring, revocable and bound to the intended email and role.
-- Require explicit invitation acceptance; enforce organizer authority and least privilege on every API call.
-- Child profiles require verified parent/guardian authority, age-appropriate design and a privacy/legal review before launch.
-- Add audit events for sign-in, recovery, invitation, role changes, session revocation and account deletion without storing secrets.
-- Provide account export/deletion and retention policies; encrypt sensitive data at rest and in transit.
-- Add security testing, dependency scanning, monitoring, backup/restore and incident response before launch.
+## Official references
 
-## Family permission model
+- Firebase web setup: https://firebase.google.com/docs/web/setup
+- Firebase browser CDN setup: https://firebase.google.com/docs/web/alt-setup
+- Firebase Authentication web setup: https://firebase.google.com/docs/auth/web/start
+- Email/password authentication: https://firebase.google.com/docs/auth/web/password-auth
+- Manage users and verification: https://firebase.google.com/docs/auth/web/manage-users
 
-- Owner/organizer: manages their family group and issues/revokes invitations.
-- Adult member: accepts their own invitation and sees only explicitly shared trip information.
-- Child profile: managed by a verified parent/guardian; no independent invitation or public discoverability.
-- Limited guest: temporary, revocable access to selected visit details only.
+## Current state
 
-Never infer parent/guardian authority from a display name or a locally stored roster.
-
-## Data migration plan
-
-Existing browser data is not an authenticated identity:
-- `kaevorynInfinityGuestProfile.v1`: optional display name only.
-- `kaevorynInfinityParty.v1`: local trip-planning roster, not verified identities or consent.
-- Itinerary, passport, vacation and other drafts remain local until a separate, explicit import/migration flow is designed.
-
-Do not silently upload local data after sign-in. Show the user a preview, obtain explicit consent, validate fields server-side, and preserve a rollback path.
-
-## Launch gate
-
-Before calling account access live: select and configure the provider; establish the API host and database; configure verified email delivery and DNS; complete privacy/terms and child-safety review; test registration, email verification, login, logout, recovery, session revocation, invitation acceptance, access control and account deletion; perform independent security review. Until then, the UI must continue to say **IDENTITY PROVIDER NOT CONNECTED**.
+The integration code is prepared but configuration placeholders remain. No account can yet be registered or authenticated. No Firebase project, email template, provider setting, database, or production service has been connected by this change.
