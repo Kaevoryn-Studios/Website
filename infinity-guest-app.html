@@ -123,6 +123,21 @@ $('guestName').value=profile.name||'';
 function greet(){const name=(profile.name||'').trim();$('welcomeTitle').textContent=name?'Welcome, '+name+'.':'Welcome, Dreamer.';$('welcomeCopy').textContent=name?'Your Infinity journey is ready, '+name+'. Choose a destination and let the day unfold.':'Your next discovery is waiting. Choose a destination and let the day unfold.';}
 $('saveName').addEventListener('click',()=>{profile.name=$('guestName').value.trim().slice(0,28);try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));$('profileStatus').textContent='Your display name is saved in this browser.';}catch(e){$('profileStatus').textContent='Browser storage is unavailable; your name will not persist.';}greet();});
 $('resetName').addEventListener('click',()=>{profile.name='';$('guestName').value='';try{localStorage.removeItem(PROFILE_KEY);}catch(e){}$('profileStatus').textContent='Display name cleared.';greet();});
+function renderTimeline(stops,plan){
+const target=$('dayTimeline');if(!target)return;
+if(!stops.length){target.innerHTML='<p class="muted">Your timeline will appear here after you add stops to your day.</p>';return;}
+const start=(plan&&plan.startTime)||'09:00',parts=start.split(':').map(Number);let clock=(parts[0]||9)*60+(parts[1]||0),previous=null,rows='';
+const parks={kingdoms:'Kingdoms',beyond:'Beyond',afterdark:'Afterdark',wilds:'Wilds',all:'Shared'};
+stops.slice(0,8).forEach(s=>{
+if(previous&&s.park&&previous!==s.park&&s.park!=='all'&&previous!=='all')clock+=Math.max(0,Math.min(180,Number(plan.hopBuffer)||20));
+const time=String(Math.floor(clock/60)%24).padStart(2,'0')+':'+String(clock%60).padStart(2,'0');
+const duration=Math.max(5,Math.min(360,Number(s.duration)||20));
+const name=String(s.name||'Personal stop').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+rows+='<div class="timeline-row"><div class="timeline-time">'+time+'</div><div class="timeline-card"><strong>'+name+'</strong><small>'+(parks[s.park]||'Personal stop')+' · '+duration+' min</small></div></div>';
+clock+=duration;if(s.park&&s.park!=='all')previous=s.park;
+});
+target.innerHTML=rows+(stops.length>8?'<p class="muted">+'+(stops.length-8)+' more stops continue in your full itinerary.</p>':'');
+}
 function refresh(){
 let plan=null;try{plan=JSON.parse(localStorage.getItem(JOURNEY_KEY)||'null');}catch(e){}
 const stops=plan&&Array.isArray(plan.stops)?plan.stops:[];
