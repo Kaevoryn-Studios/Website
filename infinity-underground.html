@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b13">
+<meta name="description" content="Discover the conceptual hidden service network beneath the Kaevoryn Parks: a central operations hub and four discreet park transfer stations.">
+<title>Infinity Underground Network — Kaevoryn Studios</title>
+<link rel="stylesheet" href="parks/parks.css">
+<style>
+.underground{max-width:1120px;margin:auto;padding:35px 20px 75px;color:#f1f4fa}
+.underground .hero{padding:55px 0 28px}
+.underground .hero h1{font-size:clamp(38px,7vw,76px)}
+.underground .eyebrow{color:#9ee9dc;letter-spacing:.2em;font-size:10px;font-weight:900}
+.underground .intro{max-width:760px;color:#c4cfdf;line-height:1.7}
+.underground .notice{margin:16px 0 24px;padding:14px 16px;border:1px solid #e9c87966;border-radius:13px;background:#e9c8790d;color:#f4e5bd;font-size:12px;line-height:1.6}
+.network-panel{padding:clamp(16px,3vw,28px);border:1px solid #8edbcd44;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#245a4a55,transparent 65%),#0b1219}
+.network-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.network-top h2{margin:0;font-size:clamp(21px,4vw,30px)}
+.network-top p{margin:5px 0 0;color:#9eb4b4;font-size:12px}
+.network-toggle{min-height:43px;padding:10px 15px;border:1px solid #9ee9dc;border-radius:12px;background:#123c37;color:#e9fffb;font-weight:900;cursor:pointer}
+.network-map{position:relative;min-height:400px;margin:22px 0 10px;overflow:hidden;border:1px solid #ffffff1b;border-radius:18px;background:linear-gradient(135deg,#0b1719,#101522)}
+.network-map:before,.network-map:after{content:"";position:absolute;border:1px solid #7cae9a22;border-radius:50%;inset:10% 20%;pointer-events:none}
+.network-map:after{inset:22% 33%}
+.network-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tunnel-line{fill:none;stroke:#6c9f8d;stroke-width:5;stroke-linecap:round;stroke-dasharray:8 10;opacity:.16;transition:opacity .25s,stroke .25s}
+.network-map.revealed .tunnel-line{opacity:.9;stroke:#83e3c5;animation:flow 8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-72}}
+.station{position:absolute;z-index:1;transform:translate(-50%,-50%);width:min(31%,170px);min-height:75px;padding:10px 8px;border:1px solid #91a89d66;border-radius:13px;background:#111e22;color:#edf8f2;text-align:center;cursor:pointer;box-shadow:0 10px 30px #0006}
+.station:hover,.station[aria-pressed=true]{border-color:#a4f3dd;background:#183b35;outline:2px solid #83e3c544}
+.station strong{display:block;font-size:11px;letter-spacing:.04em}
+.station small{display:block;margin-top:5px;color:#a9c2b7;font-size:9px}
+.station .glyph{display:block;font-size:21px;margin-bottom:3px}
+.station[data-id="hub"]{left:50%;top:50%;width:min(36%,190px);border-color:#e6cb83;background:#30291b}
+.station[data-id="kingdoms"]{left:50%;top:15%}
+.station[data-id="beyond"]{left:82%;top:50%}
+.station[data-id="afterdark"]{left:50%;top:85%}
+.station[data-id="wilds"]{left:18%;top:50%}
+.network-map:not(.revealed) .station[data-id="hub"]{border-color:#e6cb83}
+.network-map:not(.revealed) .station:not([data-id="hub"]){opacity:.8}
+.network-detail{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.network-detail article{padding:18px;border:1px solid #ffffff20;border-radius:15px;background:#0d1720}
+.network-detail h3{margin:0 0 8px;color:#c9f3e7;font-size:16px}
+.network-detail p{margin:0;color:#b8c8c4;font-size:13px;line-height:1.65}
+.station-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.station-card{padding:14px;border:1px solid #ffffff20;border-radius:13px;background:#0d1720}
+.station-card b{display:block;color:#d9f5e9;font-size:12px}
+.station-card span{display:block;margin-top:6px;color:#aebfba;font-size:11px;line-height:1.5}
+.network-foot{margin-top:18px;color:#92a8a2;font-size:11px;line-height:1.6}
+@media(max-width:680px){.underground{padding-inline:13px}.network-map{min-height:360px}.station{width:34%;min-height:72px;padding:8px 5px}.station strong{font-size:9px}.station small{font-size:8px}.station[data-id="hub"]{width:39%}.network-detail{grid-template-columns:1fr}.station-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.tunnel-line{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body style="--accent:#9ee9dc;--accent2:#e5c879">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html">KAEVORYN STUDIOS<small>CREATE THE IMPOSSIBLE</small></a><nav class="links" aria-label="Main navigation"><a href="parks.html">All Parks</a><a href="interactive-maps.html">Park Maps</a><a href="infinity-companion.html">Companion</a><a href="park-operations.html">Operations</a><a href="index.html">Home</a></nav></header>
+<main id="main" class="wrap underground">
+<section class="hero"><p class="eyebrow">BEHIND THE MAGIC · OPERATIONS CONCEPT</p><h1>INFINITY<br>UNDERGROUND</h1><p class="lead intro">A hidden network beneath the Kaevoryn Parks. Above ground, every destination feels like its own world. Below ground, a discreet operations spine links the parks through staff corridors, service routes, logistics rooms, and carefully controlled transfer points.</p><span class="status">CONCEPTUAL NETWORK · PHASE ONE</span></section>
+<div class="notice"><strong>Important:</strong> This is an interactive planning concept, not a real or currently walkable underground tunnel system. The lines show proposed connections only. There are no operational tunnels, vehicles, staff facilities, or guest transport services yet.</div>
+<section class="network-panel" aria-labelledby="networkTitle">
+<div class="network-top"><div><h2 id="networkTitle">THE HIDDEN NETWORK</h2><p>Select a station to inspect its proposed role.</p></div><button class="network-toggle" id="reveal" type="button" aria-pressed="false">REVEAL SERVICE ROUTES</button></div>
+<div class="network-map" id="networkMap" aria-label="Conceptual diagram of four park stations connected to a central operations hub">
+<svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="tunnel-line" d="M500 300 L500 90"/><path class="tunnel-line" d="M500 300 L820 300"/><path class="tunnel-line" d="M500 300 L500 510"/><path class="tunnel-line" d="M500 300 L180 300"/><path class="tunnel-line" d="M500 90 Q700 110 820 300 Q700 490 500 510 Q300 490 180 300 Q300 110 500 90"/></svg>
+<button class="station" data-id="kingdoms" type="button" aria-pressed="false"><span class="glyph">🏰</span><strong>KINGDOMS STATION</strong><small>North transfer point</small></button>
+<button class="station" data-id="beyond" type="button" aria-pressed="false"><span class="glyph">🌀</span><strong>BEYOND STATION</strong><small>East transfer point</small></button>
+<button class="station" data-id="afterdark" type="button" aria-pressed="false"><span class="glyph">🌑</span><strong>AFTERDARK STATION</strong><small>South transfer point</small></button>
+<button class="station" data-id="wilds" type="button" aria-pressed="false"><span class="glyph">🌿</span><strong>WILDS STATION</strong><small>West transfer point</small></button>
+<button class="station" data-id="hub" type="button" aria-pressed="true"><span class="glyph">✧</span><strong>INFINITY OPERATIONS HUB</strong><small>Central coordination · proposed</small></button>
+</div>
+<div class="network-detail" aria-live="polite"><article><h3 id="stationTitle">Infinity Operations Hub</h3><p id="stationDescription">The proposed central coordination point for park support, maintenance dispatch, supply movement, emergency planning, and controlled staff access.</p></article><article><h3>HOW THE CONCEPT WORKS</h3><p id="networkMode">Guest-facing park maps show only public paths and entrances. Service corridors remain off the guest map and are represented here in an operations-only planning view.</p></article></div>
+</section>
+<section class="station-list" aria-label="Proposed network stations">
+<article class="station-card"><b>🏰 Kingdoms</b><span>Costume, show support, supplies, and discreet back-of-house access.</span></article>
+<article class="station-card"><b>🌀 Beyond</b><span>Portal effects, technical support, and destination logistics.</span></article>
+<article class="station-card"><b>🌑 Afterdark</b><span>Show control, special-effects support, and safe staff circulation.</span></article>
+<article class="station-card"><b>🌿 Wilds</b><span>Expedition support, scenic maintenance, and equipment movement.</span></article>
+</section>
+<p class="network-foot">Design principles: keep service movement separate from guest paths; provide controlled access and clear emergency egress; plan accessible routes and safe maintenance zones; and never use a hidden corridor as a substitute for public evacuation routes. Final layouts would require professional architectural, fire-safety, accessibility, and engineering review.</p>
+<div class="actions"><a class="btn" href="interactive-maps.html">Open Guest Park Maps ↗</a><a class="btn secondary" href="park-operations.html">Park Operations Center ↗</a><a class="btn secondary" href="infinity-companion.html">Infinity Companion ↗</a></div>
+</main>
+<footer class="footer"><strong>KAEVORYN STUDIOS</strong>CREATE THE IMPOSSIBLE · <a href="parks.html">Return to all parks</a></footer>
+<script>
+(()=>{'use strict';
+const info={
+hub:['Infinity Operations Hub','The proposed central coordination point for park support, maintenance dispatch, supply movement, emergency planning, and controlled staff access.'],
+kingdoms:['Kingdoms Station','A discreet service connection for show support, costume and prop movement, supplies, maintenance teams, and back-of-house access near Kaevoryn Kingdoms.'],
+beyond:['Beyond Station','A proposed logistics and technical-support connection for portal effects, scenic systems, equipment movement, and maintenance in Kaevoryn Beyond.'],
+afterdark:['Afterdark Station','A controlled support point for theatrical effects, show operations, scenic maintenance, and staff circulation in Kaevoryn Afterdark.'],
+wilds:['Wilds Station','A service point for expedition equipment, landscape care, attraction maintenance, and support teams in Kaevoryn Wilds.']
+};
+const map=document.getElementById('networkMap'),toggle=document.getElementById('reveal'),title=document.getElementById('stationTitle'),description=document.getElementById('stationDescription'),mode=document.getElementById('networkMode');
+function select(id){document.querySelectorAll('.station').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));title.textContent=info[id][0];description.textContent=info[id][1];}
+document.querySelectorAll('.station').forEach(b=>b.addEventListener('click',()=>select(b.dataset.id)));
+toggle.addEventListener('click',()=>{const active=map.classList.toggle('revealed');toggle.setAttribute('aria-pressed',String(active));toggle.textContent=active?'HIDE SERVICE ROUTES':'REVEAL SERVICE ROUTES';mode.textContent=active?'Operations view: proposed staff-only corridors connect each park station to the central hub. These paths are hidden from guest-facing maps and are not built or operational.':'Guest-facing park maps show only public paths and entrances. Service corridors remain off the guest map and are represented here in an operations-only planning view.';});
+})();
+</script>
+</body>
+</html>
