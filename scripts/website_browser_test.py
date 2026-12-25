@@ -149,6 +149,7 @@ with local_site() as url, sync_playwright() as p:
         "mimeType":"application/json",
         "buffer":b'{"format":"MY-INFINITY-GUEST-BACKUP","version":1,"records":{"kaevorynInfinityGuestReminders.v1":[{"title":"Restored reminder","when":"","note":""}]}}'
     })
+    qa.wait_for_function("document.querySelector('#preview').innerText.includes('Guest personal reminders')")
     require("Guest personal reminders" in qa.locator("#preview").inner_text(), "backup restore previews the included reminder section")
     require(qa.locator("#restoreBtn").is_disabled(), "backup restore remains disabled before explicit confirmation")
     qa.locator("#replaceConfirm").check()
