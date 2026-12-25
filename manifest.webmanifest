@@ -86,6 +86,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Family & Friends",
+      "short_name": "Party",
+      "description": "Organize your travelling party",
+      "url": "./infinity-party-hub.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
