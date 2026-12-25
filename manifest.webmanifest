@@ -255,6 +255,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Backup & Restore",
+      "short_name": "Backup",
+      "description": "Export or restore your MY INFINITY guest plans",
+      "url": "./infinity-backup-restore.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
