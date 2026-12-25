@@ -66,4 +66,27 @@ for status in ("Concept","Exploring","Prototype","Planned","In Development","Rel
     require(status in explore, f"official status key includes {status}")
 for project in ("infinity-vision-ai.html","escape-from-the-nightmare-forge.html","infinity-motion-studio.html"):
     require((ROOT/"projects"/project).is_file(), f"existing project page is preserved: {project}")
+
+# Park-wide guest experience regression coverage.
+for name in ("parks.html","interactive-maps.html","infinity-worlds.html","infinity-companion.html","infinity-experience-center.html","infinity-underground.html","infinity-passport.html","wilds.html"):
+    require((ROOT/name).is_file(), f"park experience page exists: {name}")
+for name, phrases in {
+    "infinity-worlds.html": ("Start ride preview", "Play next show scene", "Say hello", "Underground"),
+    "infinity-companion.html": ("SAVE MY PLAN", "CLEAR CHECKLIST", "infinityCompanion.plan.v1"),
+    "infinity-experience-center.html": ("Add to my day", "accessibleRoute", "Save comfort preferences", "infinityExperiencePlan.v1", "infinityVRComfort.v1"),
+    "infinity-passport.html": ("Collect stamp", "infinityPassport.v1", "Reset collection"),
+    "wilds.html": ("EXPLORE NEARBY", "ENTER THE PARK", "ENTER VR", "vendor/three.min.js"),
+}.items():
+    source = (ROOT/name).read_text(encoding="utf-8")
+    for phrase in phrases:
+        require(phrase in source, f"{name} preserves expected guest feature: {phrase}")
+# Passport, companion, itinerary, and VR preferences intentionally use separate versioned keys.
+passport_source = (ROOT/"infinity-passport.html").read_text(encoding="utf-8")
+companion_source = (ROOT/"infinity-companion.html").read_text(encoding="utf-8")
+center_source = (ROOT/"infinity-experience-center.html").read_text(encoding="utf-8")
+require("kaevoryn.infinityPassport.v1" in passport_source, "existing Infinity Passport storage key is preserved")
+require("kaevoryn.infinityCompanion.plan.v1" in companion_source, "existing Infinity Companion plan storage key is preserved")
+require("kaevoryn.infinityExperiencePlan.v1" in center_source, "Experience Center itinerary storage key is versioned and separate")
+require("kaevoryn.infinityVRComfort.v1" in center_source, "VR comfort preferences use a versioned local key")
+
 print(f"Static checks completed for {len(pages)} HTML pages.")
