@@ -88,4 +88,5 @@ require("kaevoryn.infinityPassport.v1" in passport_source, "existing Infinity Pa
 require("kaevoryn.infinityCompanion.plan.v1" in companion_source, "existing Infinity Companion plan storage key is preserved")
 require("kaevoryn.infinityExperiencePlan.v1" in center_source, "Experience Center itinerary storage key is versioned and separate")
 require("kaevoryn.infinityVRComfort.v1" in center_source, "VR comfort preferences use a versioned local key")
-\nprint(f"Static checks completed for {len(pages)} HTML pages.")
+
+print(f"Static checks completed for {len(pages)} HTML pages.")
