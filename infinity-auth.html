@@ -65,12 +65,12 @@ showTab('login');refreshSession();
 })();
 </script>
 </body></html<script type="module">
-import "./infinity-firebase-auth.js";
+import firebaseAuth from "./infinity-firebase-auth.js";
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const tabs=[...document.querySelectorAll('[data-tab]')];
-let firebaseAuth=null;
+
 function status(message){$('authStatus').textContent=message;}
 function showTab(name){tabs.forEach(b=>{const active=b.dataset.tab===name;b.setAttribute('aria-selected',String(active));b.classList.toggle('secondary',!active);});['login','register','recover'].forEach(key=>{$('panel-'+key).classList.toggle('hidden',key!==name);});}
 tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
@@ -86,55 +86,18 @@ function showSignedOut(){
   $('signedInFamily').classList.add('hidden');
   $('signedOutFamily').classList.remove('hidden');
 }
-window.addEventListener('my-infinity-auth-ready',event=>{
-  const ready=Boolean(event.detail?.configured);
-  firebaseAuth=window.myInfinityFirebaseAuth;
-  $('providerNotice').innerHTML=ready
-    ? '<strong>Firebase configuration detected.</strong> Email/password account access is ready for testing. Verify the project settings and authorized domain before inviting real guests.'
-    : '<strong>Firebase setup required.</strong> Add the MY INFINITY Firebase Web App configuration to <code>infinity-firebase-auth.js</code>. No credentials are sent while the values remain placeholders.';
-  $('.status') && ($('.status').textContent=ready?'● FIREBASE AUTH: CONFIGURED':'● FIREBASE AUTH: SETUP REQUIRED');
-  if(!ready){status('Setup mode: Firebase configuration is missing. Your information was not sent or saved.');return;}
+const ready=Boolean(firebaseAuth?.configured);
+$('providerNotice').innerHTML=ready
+  ? '<strong>Firebase configuration detected.</strong> Email/password account access is ready for testing. Verify the project settings and authorized domain before inviting real guests.'
+  : '<strong>Firebase setup required.</strong> Add the MY INFINITY Firebase Web App configuration to <code>infinity-firebase-auth.js</code>. No credentials are sent while the values remain placeholders.';
+const statusBadge=document.querySelector('.auth-app .status');
+if(statusBadge) statusBadge.textContent=ready?'● FIREBASE AUTH: CONFIGURED':'● FIREBASE AUTH: SETUP REQUIRED';
+if(ready){
   status('Firebase is configured. Email verification is required for account access.');
   firebaseAuth.onStateChanged(user=>{
     if(user && user.emailVerified) showAccount(user);
     else showSignedOut();
   });
-});
-$('loginForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!firebaseAuth?.configured){status("Firebase isn't configured yet. Your information was not sent.");return;}
-  try{
-    const user=await firebaseAuth.signIn({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
-    $('loginPassword').value='';
-    showAccount(user);
-    status('Welcome back. Your email is verified and your account is signed in.');
-  }catch(error){status(error.message);}
-});
-$('registerForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if($('registerPassword').value!==$('registerConfirm').value){status('Your passwords do not match.');return;}
-  if(!$('termsAccepted').checked){status('Please accept the account terms before continuing.');return;}
-  if(!firebaseAuth?.configured){status("Firebase isn't configured yet. Your information was not sent.");return;}
-  try{
-    await firebaseAuth.register({displayName:$('registerName').value.trim(),email:$('registerEmail').value.trim(),password:$('registerPassword').value});
-    $('registerPassword').value='';$('registerConfirm').value='';
-    showTab('login');
-    status('Account created. Check your email and verify your address before signing in.');
-  }catch(error){status(error.message);}
-});
-$('recoverForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!firebaseAuth?.configured){status("Firebase isn't configured yet. Your information was not sent.");return;}
-  try{status(await firebaseAuth.recover($('recoverEmail').value.trim()));}
-  catch(error){status(error.message);}
-});
-$('signOut').addEventListener('click',async()=>{
-  if(!firebaseAuth?.configured)return;
-  try{await firebaseAuth.signOut();showSignedOut();status('You have signed out.');}
-  catch(error){$('familyStatus').textContent=error.message;}
-});
-showTab('login');
-status('Setup mode: Firebase configuration is missing. No credentials have been transmitted.');
-})();
-</script>
-</body></html>
+} else {
+  status('Setup mode: Firebase configuration is missing. Your information was not sent or saved.');
+}>
