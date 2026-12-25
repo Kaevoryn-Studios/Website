@@ -23,9 +23,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Secure Account Access",
-      "short_name": "Sign In",
-      "description": "Sign in, create an account or recover access",
+      "name": "Guest Access",
+      "short_name": "Guest",
+      "description": "Open MY INFINITY without creating an account",
       "url": "./infinity-auth.html",
       "icons": [
         {
