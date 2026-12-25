@@ -11,9 +11,9 @@
 <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="infinity-guest-app.html">MY INFINITY</a><a href="infinity-account-center.html">ACCOUNT CENTER</a></nav></div></header>
 <main id="main-content" class="container auth-app">
 <section class="hero"><p class="eyebrow">MY INFINITY · ONE ACCOUNT FOR YOUR KAËVORYN JOURNEY</p><h1>SECURE ACCOUNT ACCESS</h1><p>Sign in, create your guest account, recover access or invite your family into a shared park-day experience.</p></section>
-<div class="notice"><strong>Authentication service not connected yet.</strong> This is the real account-flow interface and integration client, but it will not send or save passwords until a secure HTTPS identity API is configured. No demo account or pretend sign-in is provided.</div>
+<div class="notice" id="providerNotice"><strong>Firebase setup required.</strong> The account portal is prepared for Firebase Authentication, but the project configuration has not been added. Until then, forms will not send credentials.</div>
 <section class="panel">
-<div class="status">● IDENTITY PROVIDER: NOT CONNECTED</div>
+<div class="status">● FIREBASE AUTH: SETUP REQUIRED</div>
 <div class="tabs" role="tablist" aria-label="Account actions">
 <button type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true" data-tab="login">SIGN IN</button>
 <button type="button" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="false" data-tab="register" class="secondary">CREATE ACCOUNT</button>
@@ -35,7 +35,7 @@
 </section>
 <section class="panel" id="family">
 <p class="eyebrow">FAMILY & FRIENDS · INVITATION CENTER</p><h2>Bring your people into the adventure</h2><p>Once signed in, an organizer can invite an adult family member or a limited-access guest. Child profiles must be created and managed by an authorized parent or guardian.</p>
-<div id="signedOutFamily" class="notice">Sign in with a connected account to manage family invitations. Invitation controls remain unavailable until identity and family services are connected.</div>
+<div id="signedOutFamily" class="notice">Individual account access is being prepared first. Family invitations stay disabled until a separate secure invitation service is built and reviewed.</div>
 <div id="signedInFamily" class="hidden"><div class="account-card" id="accountCard"></div><form id="inviteForm"><div class="form-grid"><div><label for="inviteEmail">INVITEE EMAIL</label><input id="inviteEmail" type="email" autocomplete="email" required></div><div><label for="inviteRole">ACCESS ROLE</label><select id="inviteRole"><option value="adult">Adult family member</option><option value="guest">Limited-access guest</option></select></div></div><div class="form-actions"><button type="submit">Send secure invitation</button><button type="button" class="secondary" id="signOut">Sign out</button></div></form></div>
 <div class="statusline" id="familyStatus" role="status" aria-live="polite"></div>
 </section>
@@ -62,6 +62,79 @@ function showAccount(account){$('signedOutFamily').classList.add('hidden');$('si
 $('inviteForm').addEventListener('submit',async e=>{e.preventDefault();$('familyStatus').textContent='';try{const data=await request('/v1/family/invitations',{email:$('inviteEmail').value.trim(),role:$('inviteRole').value});$('inviteEmail').value='';$('familyStatus').textContent=data.message||'Invitation request received.';}catch(err){$('familyStatus').textContent=err.message;}});
 $('signOut').addEventListener('click',async()=>{try{await request('/v1/auth/logout',{});$('signedInFamily').classList.add('hidden');$('signedOutFamily').classList.remove('hidden');$('familyStatus').textContent='You have signed out.';}catch(err){$('familyStatus').textContent=err.message;}});
 showTab('login');refreshSession();
+})();
+</script>
+</body></html<script type="module">
+import "./infinity-firebase-auth.js";
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('[data-tab]')];
+let firebaseAuth=null;
+function status(message){$('authStatus').textContent=message;}
+function showTab(name){tabs.forEach(b=>{const active=b.dataset.tab===name;b.setAttribute('aria-selected',String(active));b.classList.toggle('secondary',!active);});['login','register','recover'].forEach(key=>{$('panel-'+key).classList.toggle('hidden',key!==name);});}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('[data-switch]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.switch)));
+function showAccount(user){
+  $('signedOutFamily').classList.add('hidden');
+  $('signedInFamily').classList.remove('hidden');
+  $('inviteForm').classList.add('hidden');
+  $('accountCard').textContent='Signed in as '+String(user.displayName||user.email||'MY INFINITY guest')+'. Email verified. Family invitations are a later phase.';
+  $('familyStatus').textContent='Your individual account session is active on this device.';
+}
+function showSignedOut(){
+  $('signedInFamily').classList.add('hidden');
+  $('signedOutFamily').classList.remove('hidden');
+}
+window.addEventListener('my-infinity-auth-ready',event=>{
+  const ready=Boolean(event.detail?.configured);
+  firebaseAuth=window.myInfinityFirebaseAuth;
+  $('providerNotice').innerHTML=ready
+    ? '<strong>Firebase configuration detected.</strong> Email/password account access is ready for testing. Verify the project settings and authorized domain before inviting real guests.'
+    : '<strong>Firebase setup required.</strong> Add the MY INFINITY Firebase Web App configuration to <code>infinity-firebase-auth.js</code>. No credentials are sent while the values remain placeholders.';
+  $('.status') && ($('.status').textContent=ready?'● FIREBASE AUTH: CONFIGURED':'● FIREBASE AUTH: SETUP REQUIRED');
+  if(!ready){status('Setup mode: Firebase configuration is missing. Your information was not sent or saved.');return;}
+  status('Firebase is configured. Email verification is required for account access.');
+  firebaseAuth.onStateChanged(user=>{
+    if(user && user.emailVerified) showAccount(user);
+    else showSignedOut();
+  });
+});
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!firebaseAuth?.configured){status("Firebase isn't configured yet. Your information was not sent.");return;}
+  try{
+    const user=await firebaseAuth.signIn({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+    $('loginPassword').value='';
+    showAccount(user);
+    status('Welcome back. Your email is verified and your account is signed in.');
+  }catch(error){status(error.message);}
+});
+$('registerForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if($('registerPassword').value!==$('registerConfirm').value){status('Your passwords do not match.');return;}
+  if(!$('termsAccepted').checked){status('Please accept the account terms before continuing.');return;}
+  if(!firebaseAuth?.configured){status("Firebase isn't configured yet. Your information was not sent.");return;}
+  try{
+    await firebaseAuth.register({displayName:$('registerName').value.trim(),email:$('registerEmail').value.trim(),password:$('registerPassword').value});
+    $('registerPassword').value='';$('registerConfirm').value='';
+    showTab('login');
+    status('Account created. Check your email and verify your address before signing in.');
+  }catch(error){status(error.message);}
+});
+$('recoverForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!firebaseAuth?.configured){status("Firebase isn't configured yet. Your information was not sent.");return;}
+  try{status(await firebaseAuth.recover($('recoverEmail').value.trim()));}
+  catch(error){status(error.message);}
+});
+$('signOut').addEventListener('click',async()=>{
+  if(!firebaseAuth?.configured)return;
+  try{await firebaseAuth.signOut();showSignedOut();status('You have signed out.');}
+  catch(error){$('familyStatus').textContent=error.message;}
+});
+showTab('login');
+status('Setup mode: Firebase configuration is missing. No credentials have been transmitted.');
 })();
 </script>
 </body></html>
