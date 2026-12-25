@@ -11,7 +11,7 @@
 .infinity-app .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 13px}.infinity-app .section-head h2{margin:0;font-size:clamp(22px,4vw,30px)}.infinity-app .section-head p{margin:5px 0 0;color:#b7c6dc;font-size:12px}
 .infinity-app .tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.infinity-app .tile{display:flex;flex-direction:column;min-height:175px;padding:17px;border:1px solid #ffffff22;border-radius:17px;background:linear-gradient(145deg,#182641,#101529 85%);text-decoration:none;color:#fff;transition:transform .18s,border-color .18s}.infinity-app .tile:hover{transform:translateY(-3px);border-color:#9cecff99}.infinity-app .tile .symbol{font-size:27px}.infinity-app .tile h3{font-size:15px;margin:10px 0 6px}.infinity-app .tile p{margin:0 0 12px;color:#bdc9dc;font-size:11px;line-height:1.55;flex:1}.infinity-app .tile .open{font-size:9px;font-weight:900;letter-spacing:1px;color:#9cecff}
 .infinity-app .park-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.infinity-app .park{padding:16px 12px;text-align:center;border:1px solid #ffffff22;border-radius:15px;background:#10182d}.infinity-app .park span{font-size:25px}.infinity-app .park h3{font-size:12px;margin:7px 0 4px}.infinity-app .park p{font-size:10px;color:#b7c6dc;margin:0 0 10px}.infinity-app .journey-stops{display:grid;gap:8px;margin-top:12px}.infinity-app .journey-stop{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #ffffff20;border-radius:10px;background:#080f21;font-size:11px}.infinity-app .journey-stop small{color:#9cecff;white-space:nowrap}
-.infinity-app .status-line{min-height:20px;color:#a8edff;font-size:11px;margin-top:9px}
+.infinity-app .status-line{min-height:20px;color:#a8edff;font-size:11px;margin-top:9px}\n.infinity-app .account-bridge{position:relative;z-index:1;margin-top:17px;padding:14px;border:1px solid #8cecff44;border-radius:14px;background:#07142699}.infinity-app .account-bridge strong{font-size:11px;letter-spacing:1px;color:#9cecff}.infinity-app .account-bridge p{margin:5px 0;color:#c5d4e9;font-size:11px}.infinity-app .account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.infinity-app .account-actions button,.infinity-app .account-actions .action{font-size:9px;min-height:36px}
 @media(max-width:760px){.infinity-app .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.infinity-app .dashboard-grid{grid-template-columns:1fr}.infinity-app .park-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.infinity-app .tile-grid{grid-template-columns:1fr}.infinity-app .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.infinity-app .stat strong{font-size:20px}}
 
@@ -56,8 +56,8 @@
 <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="infinity-guest-app.html" aria-current="page">MY INFINITY</a><a href="infinity-arrival-terminal.html">ARRIVAL</a><a href="infinity-guest-journey.html">JOURNEY PLANNER</a><a href="infinity-world-directory.html">WORLD DIRECTORY</a><a href="infinity-passport.html">PASSPORT</a></nav></div></header>
 <main id="main-content" class="infinity-app">
 <section class="hero"><p class="eyebrow">KAEVORYN STUDIOS PRESENTS · YOUR WORLD, IN ONE PLACE</p><h1>MY INFINITY</h1><p>Your personal park companion. Plan your day, explore four worlds, keep your discoveries close and make every visit feel like your own adventure.</p></section>
-<div class="notice"><strong>Early app preview:</strong> My Infinity is now structured as an installable web app. Your profile, itinerary and passport progress remain on this device. Digital admission, live wait times, reservations, payments, messaging and cloud accounts will require secure connected services before they can be offered.</div>
-<section class="welcome-panel" id="guest-profile" aria-labelledby="welcomeTitle"><p class="eyebrow">✧ YOUR INFINITY PORTAL</p><h2 id="welcomeTitle">Welcome, Dreamer.</h2><p id="welcomeCopy">Your next discovery is waiting. Choose a destination and let the day unfold.</p><div class="profile-row"><label for="guestName" class="eyebrow">YOUR DISPLAY NAME</label><input id="guestName" maxlength="28" placeholder="Dreamer" autocomplete="nickname"><button id="saveName" type="button">Save name</button><button id="resetName" type="button" class="secondary">Reset</button></div><div class="home-actions"><a class="action" href="infinity-guest-journey.html">🧭 Plan my day</a><a class="action secondary" href="infinity-interactive-park-map.html">🗺️ Explore the map</a><a class="action secondary" href="infinity-notifications.html">🔔 Guest notices</a></div><div class="status-line" id="profileStatus" role="status" aria-live="polite"></div></section>
+<div class="notice"><strong>MY INFINITY preview:</strong> Guest plans remain available on this device. When you sign in to your optional MY INFINITY account below, supported profile, itinerary and passport records can be saved to your private cloud account. Digital admission, live wait times, reservations, payments and messaging are not yet connected.</div>
+<section class="welcome-panel" id="guest-profile" aria-labelledby="welcomeTitle"><p class="eyebrow">✧ YOUR INFINITY PORTAL</p><h2 id="welcomeTitle">Welcome, Dreamer.</h2><p id="welcomeCopy">Your next discovery is waiting. Choose a destination and let the day unfold.</p><div class="profile-row"><label for="guestName" class="eyebrow">YOUR DISPLAY NAME</label><input id="guestName" maxlength="28" placeholder="Dreamer" autocomplete="nickname"><button id="saveName" type="button">Save name</button><button id="resetName" type="button" class="secondary">Reset</button></div><div class="home-actions"><a class="action" href="infinity-guest-journey.html">🧭 Plan my day</a><a class="action secondary" href="infinity-interactive-park-map.html">🗺️ Explore the map</a><a class="action secondary" href="infinity-notifications.html">🔔 Guest notices</a></div><div class="status-line" id="profileStatus" role="status" aria-live="polite"></div><div class="account-bridge" id="accountBridge"><div><strong id="accountBridgeTitle">MY INFINITY ACCOUNT</strong><p id="accountBridgeCopy">Checking your secure account session…</p></div><div class="account-actions"><a class="action secondary" href="infinity-auth.html">Account settings</a><button id="companionCloudSave" type="button">Save to cloud</button><button id="companionCloudRestore" type="button" class="secondary">Restore cloud saves</button></div><p class="status-line" id="companionCloudStatus" role="status" aria-live="polite"></p></div></section>
 <section class="quick-grid" aria-label="Quick access">
 <a class="quick-link" href="infinity-guest-journey.html"><span class="symbol">🧭</span><span>MY DAY<small>Itinerary & timeline</small></span></a>
 <a class="quick-link" href="infinity-interactive-park-map.html"><span class="symbol">🗺️</span><span>MAPS<small>Explore four parks</small></span></a>
@@ -108,7 +108,7 @@
 <a class="tile" href="infinity-living-park.html"><span class="symbol">🤝</span><h3>Friends & Shared Worlds</h3><p>Preview social plaza features and privacy-first shared-world concepts.</p><span class="open">EXPLORE TOGETHER ↗</span></a>
 <a class="tile" href="guest-experience.html"><span class="symbol">🏛️</span><h3>Guest Experience Center</h3><p>Return to the complete visitor information hub.</p><span class="open">OPEN GUEST CENTER ↗</span></a>
 </section>
-<section class="panel" style="margin-top:20px"><p class="eyebrow">A NOTE FROM THE INFINITY TEAM</p><h2>One portal. Four parks. A thousand ways to dream.</h2><p class="muted">This guest app connects the existing Kaevoryn visitor prototypes. It does not create real-time park operations or a shared online account. Your itinerary and passport remain separate browser features for now; this dashboard reads their saved progress without changing it.</p></section>
+<section class="panel" style="margin-top:20px"><p class="eyebrow">A NOTE FROM THE INFINITY TEAM</p><h2>One portal. Four parks. A thousand ways to dream.</h2><p class="muted">This guest app connects the existing Kaevoryn visitor prototypes. It does not create real-time park operations or a shared online account. Guest mode remains available on this device. When signed in, supported guest profile, itinerary and passport records can be backed up to your private MY INFINITY account from the account panel above.</p></section>
 </main>
 <footer class="site-footer"><div class="container"><p>© Kaevoryn Studios · Imagination Made Possible</p><p><a href="index.html">Home</a> · <a href="parks.html">Parks</a> · <a href="guest-services.html">Guest Services</a></p></div></footer>
 <script>
@@ -116,7 +116,7 @@
 const $=id=>document.getElementById(id);
 const PROFILE_KEY='kaevorynInfinityGuestProfile.v1';
 const JOURNEY_KEY='kaevorynInfinityJourney';
-const PASSPORT_KEY='kaevorynInfinityPassport.v1';
+const PASSPORT_KEY='kaevoryn.infinityPassport.v1';
 let profile={name:''};
 try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{"name":""}')||{name:''};}catch(e){}
 $('guestName').value=profile.name||'';
@@ -154,6 +154,55 @@ $('passportBadges').textContent=count===0?'Your unlocked badges will show here.'
 }
 greet();refresh();window.addEventListener('storage',refresh);
 })();
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://pbapbzmkzfvjqcpdjhnq.supabase.co','sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o');
+const $=id=>document.getElementById(id);
+const keys=['kaevorynInfinityGuestProfile.v1','kaevorynInfinityJourney','kaevoryn.infinityPassport.v1','kaevorynInfinityParty.v1','kaevorynInfinityVacationDraft.v1','kaevorynInfinityLiveFavorites.v1','kaevoryn.infinityCompanion.plan.v1','kaevoryn.infinityExperiencePlan.v1','kaevoryn.infinityExperienceChecks.v1','kaevoryn.infinityVRComfort.v1'];
+let activeSession=null;
+function showSession(session){
+ activeSession=session;
+ $('accountBridgeTitle').textContent=session?'ACCOUNT CONNECTED':'GUEST MODE';
+ $('accountBridgeCopy').textContent=session?'Signed in as '+session.user.email+'. Your supported park saves can sync privately to this account.':'You are browsing as a guest. Sign in to connect private cloud saves, or keep exploring without an account.';
+ $('companionCloudSave').hidden=!session;
+ $('companionCloudRestore').hidden=!session;
+ if(session){
+  const accountName=session.user.user_metadata?.display_name;
+  const nameInput=$('guestName');
+  if(accountName&&!nameInput.value.trim()){
+   nameInput.value=String(accountName).slice(0,28);
+   try{const profile=JSON.parse(localStorage.getItem('kaevorynInfinityGuestProfile.v1')||'{}');profile.name=nameInput.value;localStorage.setItem('kaevorynInfinityGuestProfile.v1',JSON.stringify(profile));}catch(e){}
+   $('welcomeTitle').textContent='Welcome, '+nameInput.value+'.';
+  }
+ }
+}
+$('companionCloudSave').addEventListener('click',async()=>{
+ if(!activeSession)return;
+ const rows=[];
+ for(const key of keys){const raw=localStorage.getItem(key);if(raw!==null){try{rows.push({user_id:activeSession.user.id,data_key:key,data_value:JSON.parse(raw),updated_at:new Date().toISOString()});}catch(e){}}}
+ if(!rows.length){$('companionCloudStatus').textContent='No supported park data found on this device yet.';return;}
+ $('companionCloudSave').disabled=true;$('companionCloudStatus').textContent='Saving your park progress securely…';
+ try{const {error}=await supabase.from('guest_data').upsert(rows,{onConflict:'user_id,data_key'});if(error)throw error;$('companionCloudStatus').textContent='Saved '+rows.length+' supported record(s) to your private account.';}
+ catch(e){$('companionCloudStatus').textContent=e.message||'Cloud save failed. Try again from Account settings.';}
+ finally{$('companionCloudSave').disabled=false;}
+});
+$('companionCloudRestore').addEventListener('click',async()=>{
+ if(!activeSession)return;
+ if(!window.confirm('Restore your private MY INFINITY cloud saves to this browser? Matching local records will be replaced. Download a backup first if you want to keep the current local version.'))return;
+ $('companionCloudRestore').disabled=true;$('companionCloudStatus').textContent='Loading your private park saves…';
+ try{
+  const {data,error}=await supabase.from('guest_data').select('data_key,data_value').eq('user_id',activeSession.user.id);if(error)throw error;
+  const rows=(data||[]).filter(row=>keys.includes(row.data_key));
+  if(!rows.length){$('companionCloudStatus').textContent='No cloud saves found yet. Use Save to cloud on the device with your existing progress first.';return;}
+  for(const row of rows)localStorage.setItem(row.data_key,JSON.stringify(row.data_value));
+  $('companionCloudStatus').textContent='Restored '+rows.length+' record(s). Refreshing your companion dashboard…';
+  setTimeout(()=>location.reload(),500);
+ }catch(e){$('companionCloudStatus').textContent=e.message||'Cloud restore failed. Try again.';}
+ finally{$('companionCloudRestore').disabled=false;}
+});
+supabase.auth.getSession().then(({data,error})=>{if(error)throw error;showSession(data.session);}).catch(()=>{$('accountBridgeTitle').textContent='ACCOUNT STATUS UNAVAILABLE';$('accountBridgeCopy').textContent='Guest mode still works. Open Account settings to check your connection.';});
+supabase.auth.onAuthStateChange((_event,session)=>showSession(session));
 </script>
 <nav class="my-infinity-tabbar" aria-label="My Infinity app navigation">
 <a href="#main-content" aria-current="page"><span class="tab-icon" aria-hidden="true">⌂</span><span>HOME</span></a>
