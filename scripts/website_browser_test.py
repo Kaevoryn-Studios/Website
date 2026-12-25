@@ -178,7 +178,7 @@ with local_site() as url, sync_playwright() as p:
     require("gentler" in center.locator("#routeResult").inner_text().lower() or "accessible" in center.locator("#routeResult").inner_text().lower(), "Experience Center accessible-route option updates the route guidance")
     center.locator('[data-node="Wilds Station"]').click()
     require("Wilds Station" in center.locator("#tunnelResult").inner_text(), "underground concept responds to station selection")
-    center.locator("#vrMove").select_option(label="Teleport")
+    center.locator("#vrMove").select_option("teleport")
     center.locator("#vrReduce").check()
     center.locator("#saveVR").click()
     require("saved" in center.locator("#vrStatus").inner_text().lower(), "VR comfort preferences save locally")
