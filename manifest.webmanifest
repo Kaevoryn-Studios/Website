@@ -23,6 +23,19 @@
   ],
   "shortcuts": [
     {
+      "name": "Secure Account Access",
+      "short_name": "Sign In",
+      "description": "Sign in, create an account or recover access",
+      "url": "./infinity-auth.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
       "name": "Account & Family Center",
       "short_name": "Account",
       "description": "Open your MY INFINITY guest identity and family hub",
