@@ -216,6 +216,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Operations Connection",
+      "short_name": "Operations",
+      "description": "View future park data-feed readiness",
+      "url": "./infinity-operations-connection.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
