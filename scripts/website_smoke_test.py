@@ -86,13 +86,14 @@ guest_nav_pages = ("index.html","parks.html","interactive-maps.html","infinity-w
 guest_nav_links = ("index.html","parks.html","interactive-maps.html","infinity-worlds.html","infinity-experience-center.html","infinity-companion.html","infinity-passport.html","guest-services.html","wilds.html")
 for name in guest_nav_pages:
     source = (ROOT/name).read_text(encoding="utf-8")
-    nav_match = re.search(r"<nav\\b[^>]*>[\\s\\S]*?</nav>", source, re.I)
+    nav_match = re.search(r"<nav\b[^>]*>[\s\S]*?</nav>", source, re.I)
     require(nav_match is not None, f"{name} has a guest navigation region")
     nav = nav_match.group(0)
     for href in guest_nav_links:
         require(f'href="{href}"' in nav, f"{name} guest navigation links to {href}")
     require(nav.count('aria-current="page"') == 1, f"{name} identifies exactly one current page")
-\n# Passport, companion, itinerary, and VR preferences intentionally use separate versioned keys.
+
+# Passport, companion, itinerary, and VR preferences intentionally use separate versioned keys.
 passport_source = (ROOT/"infinity-passport.html").read_text(encoding="utf-8")
 companion_source = (ROOT/"infinity-companion.html").read_text(encoding="utf-8")
 center_source = (ROOT/"infinity-experience-center.html").read_text(encoding="utf-8")
