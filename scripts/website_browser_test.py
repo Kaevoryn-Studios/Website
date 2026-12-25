@@ -85,7 +85,7 @@ with local_site() as url, sync_playwright() as p:
     passport = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
     passport_errors = []
     passport.on("pageerror", lambda error: passport_errors.append(str(error)))
-    passport.add_init_script("""localStorage.setItem('kaevoryn.infinityPassport.v1', JSON.stringify({stamps:['kingdoms-entry','citadel','lantern-lake','starlight','whispering-ruins']}));""")
+    passport.add_init_script("""if (!localStorage.getItem('kaevoryn.infinityPassport.v1')) localStorage.setItem('kaevoryn.infinityPassport.v1', JSON.stringify({stamps:['kingdoms-entry','citadel','lantern-lake','starlight','whispering-ruins']}));""")
     passport.goto(url+"infinity-passport.html", wait_until="networkidle")
     require(passport.locator("#progressText").inner_text() == "5 of 16 stamps collected.", "Infinity Passport restores an existing five-stamp collection")
     require(passport.locator("#badgeCount").inner_text() == "3", "Infinity Passport calculates the three already-earned badges")
