@@ -13,6 +13,30 @@
 <main id="main-content" class="container guest-access">
 <section class="hero"><p class="eyebrow">MY INFINITY · YOUR PARK DAY, YOUR WAY</p><h1>WELCOME, DREAMER.</h1><p>Open your park companion and start exploring. No account, password, email address or registration required.</p></section>
 <section class="panel"><span class="status">✦ GUEST MODE · READY</span><h2 style="margin-top:16px">Your adventure starts here.</h2><p>Continue straight into MY INFINITY. Your itinerary, passport progress, favorites, family plans and preferences can be saved in this browser on this device.</p><div class="actions"><a class="action" href="infinity-guest-app.html">Continue as Guest ↗</a><a class="action secondary" href="infinity-account-center.html">Guest Profile & Family ↗</a><a class="action secondary" href="infinity-data-backup.html">Back Up My Plans ↗</a></div><div class="statusline" id="guestStatus" role="status" aria-live="polite">No account needed. Nothing is sent to a sign-in service.</div></section>
+
+<section class="panel" id="accountAccess">
+  <span class="status">✦ OPTIONAL · SECURE ONLINE ACCOUNT</span>
+  <h2 style="margin-top:16px">Create your MY INFINITY account</h2>
+  <p>Use your email and a password to save your profile and park plans to your private account. Guest mode remains available without signing up.</p>
+  <div class="grid">
+    <div><label for="accountName">DISPLAY NAME</label><input id="accountName" type="text" maxlength="60" autocomplete="nickname" placeholder="What should we call you?"></div>
+    <div><label for="accountEmail">EMAIL ADDRESS</label><input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div><label for="accountPassword">PASSWORD</label><input id="accountPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+  </div>
+  <div class="actions">
+    <button class="action" id="createAccount" type="button">Create Account</button>
+    <button class="action secondary" id="signIn" type="button">Sign In</button>
+    <button class="action secondary" id="resetPassword" type="button">Reset Password</button>
+  </div>
+  <div class="note" style="margin-top:14px"><p id="accountStatus" role="status" aria-live="polite">Online accounts are optional. Email verification may be required before your first sign-in.</p><p id="signedInAs" hidden></p></div>
+  <div id="cloudControls" hidden>
+    <h2 style="margin-top:20px">Your private cloud saves</h2>
+    <p>Sync supported MY INFINITY plans from this browser to your signed-in account, or restore them to another device. Cloud records are protected by account-level database permissions.</p>
+    <div class="actions"><button class="action" id="uploadCloud" type="button">Save This Device to My Account</button><button class="action secondary" id="restoreCloud" type="button">Restore My Cloud Saves</button><button class="action secondary" id="signOut" type="button">Sign Out</button></div>
+    <p id="cloudStatus" class="statusline" role="status" aria-live="polite"></p>
+  </div>
+  <p style="font-size:11px;margin-top:12px">Security: passwords are handled by Supabase Auth; this website never reads or stores your password. Never reuse a password from another service.</p>
+</section>
 <section class="grid"><article class="mini"><h3>Saved on this device</h3><p>Your planning tools use browser storage. You can return on this browser without signing in.</p></article><article class="mini"><h3>Cloud sync is optional</h3><p>We will not ask you to create another account. Any future cross-device sync should be opt-in and use an identity you already have, if practical.</p></article></section>
 <section class="panel"><h2>Choose your next stop</h2><p>Every guest tool remains available without registration.</p><div class="actions"><a class="action secondary" href="infinity-guest-journey.html">Plan My Day</a><a class="action secondary" href="infinity-navigation-hub.html">Park Navigation</a><a class="action secondary" href="infinity-live-experience.html">Shows & Experiences</a><a class="action secondary" href="infinity-ticket-wallet.html">Visit Wallet</a></div></section>
 <section class="panel"><h2>A quick note about your saves</h2><div class="note"><p>Local saves are tied to this browser and device. They are not automatically backed up or shared with family. Clearing browser data or changing devices may remove access to those drafts. You can now download a private backup and restore supported records using the Data Backup page. Backups are not encrypted, so keep the file somewhere private.</p></div></section>
@@ -20,4 +44,81 @@
 </main><footer class="site-footer"><div class="container"><p>© Kaevoryn Studios · Imagination Made Possible</p></div></footer>
 <script>
 (function(){try{const key='kaevorynInfinityGuestProfile.v1';const data=JSON.parse(localStorage.getItem(key)||'{}');if(data&&data.name)document.getElementById('guestStatus').textContent='Welcome back, '+String(data.name).slice(0,28)+'. Your local guest profile is available.';}catch(e){document.getElementById('guestStatus').textContent='Guest mode is available. Browser storage may be unavailable in this session.';}})();
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://pbapbzmkzfvjqcpdjhnq.supabase.co';
+const SUPABASE_KEY='sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const allowedKeys=[
+'kaevorynInfinityGuestProfile.v1','kaevorynInfinityJourney','kaevoryn.infinityPassport.v1',
+'kaevorynInfinityParty.v1','kaevorynInfinityVacationDraft.v1','kaevorynInfinityLiveFavorites.v1',
+'kaevoryn.infinityCompanion.plan.v1','kaevoryn.infinityExperiencePlan.v1',
+'kaevoryn.infinityExperienceChecks.v1','kaevoryn.infinityVRComfort.v1'
+];
+const status=(message)=>$('accountStatus').textContent=message;
+const cloudStatus=(message)=>$('cloudStatus').textContent=message;
+const emailRedirectTo=location.origin+location.pathname;
+async function currentSession(){const {data}=await supabase.auth.getSession();return data.session;}
+function renderSession(session){
+ const signed=!!session;
+ $('cloudControls').hidden=!signed;
+ $('signedInAs').hidden=!signed;
+ $('signedInAs').textContent=signed?'Signed in as '+session.user.email:'';
+ if(signed){status('Your MY INFINITY account is signed in. Your cloud saves are private to this account.');$('accountEmail').value=session.user.email||'';}
+}
+$('createAccount').addEventListener('click',async()=>{
+ const email=$('accountEmail').value.trim(),password=$('accountPassword').value,name=$('accountName').value.trim();
+ if(!email||password.length<8){status('Enter a valid email and a password with at least 8 characters.');return;}
+ $('createAccount').disabled=true;status('Creating your secure account…');
+ try{
+  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo}});
+  if(error)throw error;
+  if(data.session){renderSession(data.session);status('Account created and signed in. You can now save your plans to your account.');}
+  else status('Account created. Check your email for the verification link, then return here to sign in. If no email arrives, the project email settings may need a verified SMTP sender.');
+ }catch(e){status(e.message||'Account creation failed. Please try again.');}
+ finally{$('createAccount').disabled=false;}
+});
+$('signIn').addEventListener('click',async()=>{
+ const email=$('accountEmail').value.trim(),password=$('accountPassword').value;
+ if(!email||!password){status('Enter your email and password to sign in.');return;}
+ $('signIn').disabled=true;status('Signing in securely…');
+ try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;renderSession(data.session);status('Welcome back. Your account is signed in.');}
+ catch(e){status(e.message||'Sign-in failed. Check your details and email verification.');}
+ finally{$('signIn').disabled=false;}
+});
+$('resetPassword').addEventListener('click',async()=>{
+ const email=$('accountEmail').value.trim();if(!email){status('Enter your email address first, then request a reset link.');return;}
+ status('Requesting a password reset…');
+ try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectTo});if(error)throw error;status('If this address has an account, a password reset email will be sent. Check your inbox.');}
+ catch(e){status(e.message||'Could not request a reset email.');}
+});
+$('signOut').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){status(error.message);return;}renderSession(null);status('You are signed out. Guest mode is still available.');cloudStatus('');});
+$('uploadCloud').addEventListener('click',async()=>{
+ const session=await currentSession();if(!session){cloudStatus('Sign in before syncing.');return;}
+ const rows=[];
+ for(const key of allowedKeys){const raw=localStorage.getItem(key);if(raw!==null){try{rows.push({user_id:session.user.id,data_key:key,data_value:JSON.parse(raw),updated_at:new Date().toISOString()});}catch(e){}}}
+ if(!rows.length){cloudStatus('No supported local park plans were found on this device.');return;}
+ $('uploadCloud').disabled=true;cloudStatus('Saving '+rows.length+' records to your private account…');
+ try{const {error}=await supabase.from('guest_data').upsert(rows,{onConflict:'user_id,data_key'});if(error)throw error;cloudStatus('Saved '+rows.length+' record(s) to your MY INFINITY account.');}
+ catch(e){cloudStatus(e.message||'Cloud save failed.');}
+ finally{$('uploadCloud').disabled=false;}
+});
+$('restoreCloud').addEventListener('click',async()=>{
+ const session=await currentSession();if(!session){cloudStatus('Sign in before restoring.');return;}
+ if(!window.confirm('Restore your cloud-saved MY INFINITY records to this browser? Matching local records will be replaced. Consider downloading a backup first.'))return;
+ $('restoreCloud').disabled=true;cloudStatus('Loading your private cloud saves…');
+ try{
+  const {data,error}=await supabase.from('guest_data').select('data_key,data_value').eq('user_id',session.user.id);if(error)throw error;
+  const rows=(data||[]).filter(row=>allowedKeys.includes(row.data_key));
+  if(!rows.length){cloudStatus('No cloud saves were found for this account yet.');return;}
+  for(const row of rows)localStorage.setItem(row.data_key,JSON.stringify(row.data_value));
+  cloudStatus('Restored '+rows.length+' record(s). Refresh other MY INFINITY tabs to see your saved plans.');
+ }catch(e){cloudStatus(e.message||'Cloud restore failed.');}
+ finally{$('restoreCloud').disabled=false;}
+});
+supabase.auth.onAuthStateChange((_event,session)=>renderSession(session));
+currentSession().then(renderSession).catch(()=>status('Account services could not be reached. Guest mode remains available.'));
+</script>
+</body></html>
