@@ -23,6 +23,19 @@
   ],
   "shortcuts": [
     {
+      "name": "Live Park Companion",
+      "short_name": "Companion",
+      "description": "Open your connected guest day dashboard",
+      "url": "./infinity-live-park-companion.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
       "name": "My Tickets",
       "short_name": "Tickets",
       "description": "Open your Kaevoryn visit wallet",
