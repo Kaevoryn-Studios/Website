@@ -164,12 +164,25 @@
           "type": "image/svg+xml"
         }
       ]
-    }
-    ,{
+    },
+    {
       "name": "Dining & Mobile Ordering",
       "short_name": "Dining",
       "description": "Plan meal breaks and explore dining ideas",
       "url": "./infinity-dining-center.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Resort Experience",
+      "short_name": "Resorts",
+      "description": "Explore resort concepts and plan your stay",
+      "url": "./infinity-resort-experience.html",
       "icons": [
         {
           "src": "./infinity-app-icon.svg",
