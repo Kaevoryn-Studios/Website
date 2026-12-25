@@ -51,3 +51,4 @@ jobs:
         run: |
           python scripts/website_browser_test.py
           python scripts/my_infinity_backup_test.py
+          python scripts/my_infinity_account_test.py
