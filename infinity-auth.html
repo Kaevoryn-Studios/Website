@@ -30,6 +30,10 @@
   </div>
   <div class="note" style="margin-top:14px"><p id="accountStatus" role="status" aria-live="polite">Online accounts are optional. Email verification may be required before your first sign-in.</p><p id="signedInAs" hidden></p></div>
   <div id="cloudControls" hidden>
+    <label for="accountNewPassword">NEW PASSWORD (AFTER RESET LINK)</label><input id="accountNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+    <div class="actions"><button class="action secondary" id="updatePassword" type="button">Save New Password</button></div>
+    <label for="profileDisplayName">PROFILE DISPLAY NAME</label><input id="profileDisplayName" type="text" maxlength="60" placeholder="Your display name">
+    <div class="actions"><button class="action secondary" id="saveProfile" type="button">Save Profile</button></div>
     <h2 style="margin-top:20px">Your private cloud saves</h2>
     <p>Sync supported MY INFINITY plans from this browser to your signed-in account, or restore them to another device. Cloud records are protected by account-level database permissions.</p>
     <div class="actions"><button class="action" id="uploadCloud" type="button">Save This Device to My Account</button><button class="action secondary" id="restoreCloud" type="button">Restore My Cloud Saves</button><button class="action secondary" id="signOut" type="button">Sign Out</button></div>
@@ -66,7 +70,7 @@ function renderSession(session){
  $('cloudControls').hidden=!signed;
  $('signedInAs').hidden=!signed;
  $('signedInAs').textContent=signed?'Signed in as '+session.user.email:'';
- if(signed){status('Your MY INFINITY account is signed in. Your cloud saves are private to this account.');$('accountEmail').value=session.user.email||'';}
+ if(signed){status('Your MY INFINITY account is signed in. Your cloud saves are private to this account.');$('accountEmail').value=session.user.email||'';$('profileDisplayName').value=session.user.user_metadata?.display_name||'';}
 }
 $('createAccount').addEventListener('click',async()=>{
  const email=$('accountEmail').value.trim(),password=$('accountPassword').value,name=$('accountName').value.trim();
@@ -94,6 +98,8 @@ $('resetPassword').addEventListener('click',async()=>{
  try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectTo});if(error)throw error;status('If this address has an account, a password reset email will be sent. Check your inbox.');}
  catch(e){status(e.message||'Could not request a reset email.');}
 });
+$('updatePassword').addEventListener('click',async()=>{const password=$('accountNewPassword').value;if(password.length<8){cloudStatus('Enter a new password with at least 8 characters.');return;}const {error}=await supabase.auth.updateUser({password});if(error){cloudStatus(error.message);return;}$('accountNewPassword').value='';cloudStatus('Your password has been updated securely.');});
+$('saveProfile').addEventListener('click',async()=>{const session=await currentSession();if(!session){cloudStatus('Sign in before saving your profile.');return;}const name=$('profileDisplayName').value.trim();if(name.length>60){cloudStatus('Display names must be 60 characters or fewer.');return;}const {error}=await supabase.from('profiles').update({display_name:name,updated_at:new Date().toISOString()}).eq('id',session.user.id);if(error){cloudStatus(error.message);return;}const {error:metaError}=await supabase.auth.updateUser({data:{display_name:name}});if(metaError){cloudStatus('Profile saved, but account display-name metadata did not update.');return;}cloudStatus('Your profile name has been saved.');});
 $('signOut').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){status(error.message);return;}renderSession(null);status('You are signed out. Guest mode is still available.');cloudStatus('');});
 $('uploadCloud').addEventListener('click',async()=>{
  const session=await currentSession();if(!session){cloudStatus('Sign in before syncing.');return;}
@@ -118,7 +124,7 @@ $('restoreCloud').addEventListener('click',async()=>{
  }catch(e){cloudStatus(e.message||'Cloud restore failed.');}
  finally{$('restoreCloud').disabled=false;}
 });
-supabase.auth.onAuthStateChange((_event,session)=>renderSession(session));
+supabase.auth.onAuthStateChange((event,session)=>{renderSession(session);if(event==='PASSWORD_RECOVERY'){$('accountNewPassword').scrollIntoView({behavior:'smooth',block:'center'});cloudStatus('Enter and save your new password below.');}});
 currentSession().then(renderSession).catch(()=>status('Account services could not be reached. Guest mode remains available.'));
 </script>
 </body></html>
