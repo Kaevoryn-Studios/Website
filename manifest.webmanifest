@@ -190,6 +190,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Guest Comfort Center",
+      "short_name": "Comfort",
+      "description": "Plan comfort and accessibility reminders for your park day",
+      "url": "./infinity-accessibility-center.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
