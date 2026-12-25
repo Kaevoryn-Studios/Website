@@ -60,6 +60,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Live Park Guide",
+      "short_name": "Park Guide",
+      "description": "Explore the four Kaevoryn parks",
+      "url": "./infinity-live-guide.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
