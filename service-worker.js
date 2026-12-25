@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-infinity-shell-v18";
+const CACHE_NAME = "my-infinity-shell-v19";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./infinity-ticket-wallet.html",
   "./infinity-account-center.html",
   "./infinity-auth.html",
+  "./infinity-firebase-auth.js",
   "./infinity-live-guide.html",
   "./infinity-vacation-hub.html",
   "./infinity-party-hub.html",
