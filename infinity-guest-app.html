@@ -82,6 +82,23 @@ body>main#main-content.infinity-app .dashboard-grid{width:100%!important;max-wid
 @media(max-width:420px){
  body>main#main-content.infinity-app .tile-grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* FINAL MOBILE VIEWPORT GUARD: clip overflow at the document viewport, not just the body. */
+html{overflow-x:clip!important;overscroll-behavior-x:none}
+body{position:relative;max-width:100%;overflow-x:clip!important;overscroll-behavior-x:none}
+body>header.site-header,body>main#main-content.infinity-app,body>footer.site-footer{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+body>header.site-header{overflow-x:clip}
+body>header.site-header .nav-wrap{width:100%;max-width:1160px;min-width:0;box-sizing:border-box}
+body>header.site-header .primary-nav{max-width:100%;min-width:0;flex-wrap:wrap}
+body>main#main-content.infinity-app{width:100%;max-width:1160px;margin-inline:auto;overflow-x:clip}
+body>main#main-content.infinity-app>*{max-width:100%;min-width:0;box-sizing:border-box}
+body>footer.site-footer{overflow-x:clip}
+@media(max-width:760px){
+ body>header.site-header .nav-wrap{padding-inline:16px}
+ body>header.site-header .primary-nav{width:100%;overflow-wrap:anywhere}
+ body>main#main-content.infinity-app{width:100%;max-width:100%;padding-inline:16px}
+}
 </style></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="infinity-guest-app.html" aria-current="page">MY INFINITY</a><a href="infinity-arrival-terminal.html">ARRIVAL</a><a href="infinity-guest-journey.html">JOURNEY PLANNER</a><a href="infinity-world-directory.html">WORLD DIRECTORY</a><a href="infinity-passport.html">PASSPORT</a></nav></div></header>
