@@ -94,5 +94,4 @@ const api = {
   }
 };
 
-window.myInfinityFirebaseAuth = api;
-window.dispatchEvent(new CustomEvent("my-infinity-auth-ready", { detail: { configured } }));
+export default api;
