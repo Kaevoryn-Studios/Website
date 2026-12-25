@@ -36,7 +36,11 @@ def require(ok,msg):
 index=(ROOT/"index.html").read_text(encoding="utf-8")
 for href in ("projects.html","explore.html","vision.html","invitation.html","contact.html"):
     require(f'href="{href}"' in index, f"homepage links to {href}")
-require(len(re.findall(r'class="portal-card"',index)) == 6, "homepage has six clickable portal cards")
+portal_cards = re.findall(r'<a class="portal-card" href="([^"]+)"', index)
+require(len(portal_cards) >= 6, f"homepage has at least six clickable portal cards (found {len(portal_cards)})")
+require(len(set(portal_cards)) == len(portal_cards), "homepage portal cards have distinct destinations")
+for destination in ("parks.html", "shows.html", "infinity-guest-app.html"):
+    require(destination in portal_cards, f"homepage portal cards include {destination}")
 require('aria-label="Primary navigation"' in index and 'class="skip-link"' in index, "homepage navigation and skip link are accessible")
 require('name="viewport"' in index and 'property="og:title"' in index, "homepage has viewport and social metadata")
 
