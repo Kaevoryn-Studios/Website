@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b19">
+<meta name="description" content="Enter the Infinity Living Park: explore as your own avatar, preview performer-controlled characters, and discover the future of shared VR park experiences.">
+<title>Infinity Living Park — Kaevoryn Studios</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.living-page{--cyan:#8cecff;--violet:#c3a0ff;--pink:#ff9dc8;color:#f3f5ff}
+.living-page .hero{min-height:0;padding:58px 0 28px}.living-page .hero h1{font-size:clamp(38px,7vw,76px);line-height:1.02}.living-page .hero p{max-width:780px;color:var(--muted)}
+.living-page .eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.7px}
+.living-page .notice{padding:14px 17px;border:1px solid #f0ce7a55;border-radius:14px;background:#f0ce7a0d;color:#f8e8bf;font-size:13px;margin:16px 0 24px}
+.living-page .panel{border:1px solid #8cecff35;border-radius:20px;background:linear-gradient(145deg,#111a30ee,#17122add);padding:clamp(16px,3vw,26px);margin:18px 0 28px;box-shadow:0 18px 60px #0005}
+.living-page .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.living-page label{display:grid;gap:6px;color:#cbd8ef;font-size:11px;font-weight:900;letter-spacing:.8px}
+.living-page select,.living-page button{font:inherit}
+.living-page select{min-height:42px;padding:9px 13px;border:1px solid #8cecff55;border-radius:11px;background:#0b1225;color:#fff}
+.living-page .mode-switch{display:flex;gap:8px;flex-wrap:wrap}
+.living-page .pill,.living-page .action{border:1px solid #8cecff66;border-radius:999px;padding:10px 15px;background:#101a30;color:#eafaff;font-size:12px;font-weight:900;cursor:pointer}
+.living-page .pill[aria-pressed=true]{background:linear-gradient(100deg,#176078,#49316d);border-color:#c3a0ff}
+.living-page .stage{position:relative;overflow:hidden;min-height:390px;border:1px solid #9beaff44;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#304c73 0%,#17243e 38%,#0a1021 76%);isolation:isolate}
+.living-page .sky-glow{position:absolute;inset:0;background:radial-gradient(circle at 15% 12%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 83% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 60% 9%,#fff8 0 1px,transparent 2px),linear-gradient(180deg,#5e6da522,transparent 50%);pointer-events:none}
+.living-page .mountains{position:absolute;left:-5%;right:-5%;bottom:28%;height:45%;background:linear-gradient(140deg,transparent 30%,#293d56 30.5% 45%,transparent 45.5%),linear-gradient(35deg,transparent 37%,#23354d 37.5% 57%,transparent 57.5%);opacity:.8}
+.living-page .park-ground{position:absolute;inset:55% -10% -22%;background:radial-gradient(ellipse at 50% 0%,#3b725c,#1b453f 48%,#102a30 75%);transform:perspective(400px) rotateX(8deg);border-top:3px solid #85e8c855}
+.living-page .pathway{position:absolute;left:32%;right:32%;top:49%;bottom:-15%;background:linear-gradient(90deg,#c6b99b,#e6d7b7 48%,#aa9d85);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.85}
+.living-page .castle{position:absolute;left:50%;top:14%;width:126px;height:140px;transform:translateX(-50%);filter:drop-shadow(0 10px 18px #0008)}
+.living-page .castle-core{position:absolute;bottom:0;left:27px;width:72px;height:83px;background:linear-gradient(90deg,#9aa8cb,#e4d8ef 50%,#8c9fc7);clip-path:polygon(12% 100%,12% 28%,0 28%,50% 0,100% 28%,88% 28%,88% 100%)}
+.living-page .tower{position:absolute;bottom:0;width:31px;height:104px;background:linear-gradient(90deg,#7c8fb7,#d8d7e9 55%,#8799bd);clip-path:polygon(0 100%,0 24%,50% 0,100% 24%,100% 100%)}
+.living-page .tower.left{left:9px}.living-page .tower.right{right:9px}
+.living-page .flag{position:absolute;top:3px;left:50%;width:19px;height:14px;background:#ff8fb9;clip-path:polygon(0 0,100% 20%,0 100%)}
+.living-page .landmark{position:absolute;bottom:26%;padding:7px 10px;border:1px solid #fff5;border-radius:9px;background:#101a30c9;color:#eafaff;font-size:10px;font-weight:900;letter-spacing:.7px;backdrop-filter:blur(8px)}
+.living-page .landmark.lake{left:7%}.living-page .landmark.garden{right:7%}
+.living-page .actor{position:absolute;z-index:3;bottom:16%;left:50%;width:42px;height:78px;transform:translateX(-50%);transition:left .13s linear,bottom .13s linear;filter:drop-shadow(0 5px 5px #0008)}
+.living-page .actor .head{position:absolute;top:0;left:12px;width:19px;height:19px;border-radius:50%;background:#f0c5a7;border:2px solid #fff8}
+.living-page .actor .body{position:absolute;top:20px;left:7px;width:29px;height:36px;border-radius:12px 12px 7px 7px;background:linear-gradient(120deg,#67dff2,#6455b7);border:1px solid #ffffff88}
+.living-page .actor .legs{position:absolute;top:53px;left:10px;width:8px;height:23px;border-radius:5px;background:#d8e1f2;box-shadow:14px 0 #d8e1f2}
+.living-page .actor.performer .body{background:linear-gradient(120deg,#ffb3d2,#9a4e99)}
+.living-page .actor .actor-tag{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 8px;border-radius:8px;background:#090e1fe8;border:1px solid #fff4;font-size:10px;font-weight:900}
+.living-page .bubble{position:absolute;z-index:5;left:50%;bottom:calc(16% + 104px);transform:translateX(-50%);max-width:min(88%,340px);padding:10px 13px;border-radius:13px;background:#fff;color:#20223a;font-size:12px;font-weight:700;box-shadow:0 8px 25px #0006;text-align:center}
+.living-page .stage-caption{position:absolute;left:12px;right:12px;bottom:10px;z-index:4;display:flex;justify-content:space-between;gap:8px;color:#eff7ff;font-size:10px;font-weight:900;letter-spacing:.7px;text-shadow:0 2px 4px #000}
+.living-page .stage-controls{display:grid;grid-template-columns:repeat(3,46px);gap:6px;justify-content:center;margin-top:14px}
+.living-page .stage-controls button{height:42px;border:1px solid #8cecff55;border-radius:12px;background:#111a30;color:white;font-size:18px;cursor:pointer;touch-action:manipulation}
+.living-page .stage-controls button:active{background:#31506b}
+.living-page .controls-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:16px}
+.living-page .control-copy{color:var(--muted);font-size:13px;line-height:1.6}
+.living-page .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.living-page .action{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+.living-page .action.primary{background:linear-gradient(100deg,#16627a,#6546a0);border-color:#bba4ff}
+.living-page .action:disabled{opacity:.45;cursor:not-allowed}
+.living-page .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0 40px}
+.living-page .feature{padding:18px;border:1px solid #ffffff22;border-radius:16px;background:#111a30aa}
+.living-page .feature strong{display:block;margin:7px 0;color:#e9f8ff}.living-page .feature p{color:var(--muted);font-size:13px;line-height:1.55}
+.living-page .status-line{min-height:24px;color:#a8edff;font-size:12px;margin-top:10px}
+.living-page .session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.living-page .session-field{padding:15px;border:1px solid #ffffff20;border-radius:14px;background:#0b1225aa}
+.living-page .session-field select{width:100%;margin-top:8px}
+.living-page .session-checks{display:grid;gap:9px;margin:12px 0}
+.living-page .session-checks label{display:flex;align-items:flex-start;gap:9px;letter-spacing:0;font-size:12px;font-weight:600;line-height:1.45}
+.living-page .session-checks input{accent-color:#8cecff;margin-top:2px}
+.living-page .session-preview{margin-top:16px;padding:16px;border:1px solid #b99aff55;border-radius:14px;background:linear-gradient(120deg,#19294a,#26183d);color:#eaf4ff;min-height:75px;font-size:13px;line-height:1.6}
+.living-page .roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.living-page .roadmap article{padding:15px;border:1px solid #ffffff20;border-radius:14px;background:#0b1225aa}
+.living-page .roadmap b{display:block;margin-bottom:6px;color:#b8efff}
+.living-page .roadmap p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:760px){.living-page .session-grid,.living-page .roadmap{grid-template-columns:1fr}}
+
+@media(max-width:760px){.living-page .stage{min-height:340px}.living-page .feature-grid{grid-template-columns:1fr}.living-page .controls-row{grid-template-columns:1fr}.living-page .stage-controls{margin-inline:auto}.living-page .castle{transform:translateX(-50%) scale(.82);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){.living-page .actor{transition:none}}
+
+.living-page .avatar-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center;margin-top:16px}
+.living-page .avatar-preview{padding:18px;border:1px solid #8cecff35;border-radius:16px;background:linear-gradient(145deg,#172744,#211a3c);text-align:center}
+.living-page .avatar-preview .actor{position:relative;display:block;left:auto!important;bottom:auto!important;margin:8px auto 14px;transform:none;width:54px;height:92px}
+.living-page .avatar-fields{display:grid;gap:12px}
+.living-page .avatar-fields input,.living-page .avatar-fields select{width:100%;min-height:42px;padding:9px 12px;border:1px solid #8cecff55;border-radius:11px;background:#0b1225;color:#fff}
+.living-page .emote-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.living-page .emote-row button{border:1px solid #8cecff55;border-radius:999px;padding:9px 12px;background:#101a30;color:#eafaff;font-weight:800;cursor:pointer}
+.living-page .actor.emote-wave{animation:avatarWave .7s ease-in-out 2}
+.living-page .actor.emote-dance{animation:avatarDance .65s ease-in-out 3}
+.living-page .actor.emote-cheer{animation:avatarCheer .55s ease-in-out 2}
+@keyframes avatarWave{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(13deg)}}
+@keyframes avatarDance{0%,100%{transform:translateX(-50%) rotate(0) scale(1)}25%{transform:translateX(-50%) rotate(-12deg) scale(1.06)}75%{transform:translateX(-50%) rotate(12deg) scale(1.06)}}
+@keyframes avatarCheer{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-13px)}}
+@media(max-width:760px){.living-page .avatar-studio{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.living-page .actor.emote-wave,.living-page .actor.emote-dance,.living-page .actor.emote-cheer{animation:none}}
+
+.living-page .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.living-page .social-card{padding:16px;border:1px solid #ffffff22;border-radius:15px;background:#0b1225aa}
+.living-page .social-card h3{margin:0 0 8px;color:#eaf8ff;font-size:16px}
+.living-page .social-card p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.55}
+.living-page .friend-list{display:grid;gap:9px;margin-top:12px}
+.living-page .friend-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #ffffff18;border-radius:12px;background:#131d34}
+.living-page .friend-person{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}
+.living-page .friend-orb{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8cecff,#a98cff);color:#101629;font-weight:900}
+.living-page .friend-row button,.living-page .social-card button{border:1px solid #8cecff66;border-radius:999px;padding:8px 11px;background:#172440;color:#eafaff;font-size:11px;font-weight:900;cursor:pointer}
+.living-page .social-card input{width:100%;min-height:42px;padding:9px 12px;border:1px solid #8cecff55;border-radius:11px;background:#0b1225;color:#fff;margin:5px 0 10px}
+.living-page .invite-code{padding:13px;border:1px dashed #b99aff88;border-radius:12px;background:#21183a;color:#f2eaff;font-size:20px;font-weight:900;letter-spacing:2px;text-align:center;margin:10px 0}
+.living-page .social-status{min-height:22px;margin-top:10px;color:#a8edff;font-size:12px}
+@media(max-width:760px){.living-page .social-grid{grid-template-columns:1fr}}
+
+.living-page .plaza-hero{position:relative;overflow:hidden;padding:22px;border:1px solid #b99aff66;border-radius:18px;background:radial-gradient(circle at 82% 18%,#ffcf8a33,transparent 30%),linear-gradient(120deg,#182e51,#30204a 60%,#152d3d);margin:18px 0}
+.living-page .plaza-hero h3{font-size:clamp(23px,4vw,34px);margin:5px 0 8px;color:#fff}
+.living-page .plaza-hero p{max-width:720px;color:#d4dff4;font-size:13px;line-height:1.6}
+.living-page .plaza-lights{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.living-page .plaza-lights span{padding:7px 10px;border:1px solid #ffffff35;border-radius:999px;background:#07132666;font-size:10px;font-weight:900;letter-spacing:.7px}
+.living-page .event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.living-page .event-card{display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid #ffffff22;border-radius:15px;background:linear-gradient(145deg,#111a30,#211a38)}
+.living-page .event-card .event-icon{font-size:27px}
+.living-page .event-card h3{margin:0;color:#f4f6ff;font-size:15px}
+.living-page .event-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5;flex:1}
+.living-page .event-card button{align-self:flex-start;border:1px solid #8cecff66;border-radius:999px;padding:8px 12px;background:#172440;color:#eafaff;font-size:11px;font-weight:900;cursor:pointer}
+.living-page .event-card button[aria-pressed=true]{background:#235a51;border-color:#8ee0a7}
+.living-page .plaza-board{margin-top:15px;padding:15px;border:1px solid #8cecff44;border-radius:14px;background:#0b1225aa;color:#e8f5ff;font-size:13px;line-height:1.6}
+@media(max-width:760px){.living-page .event-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="interactive-maps.html">PARK MAPS</a><a href="character-encounters.html">CHARACTERS</a><a href="#park-plaza">PARK PLAZA</a><a href="infinity-transportation.html">TRANSPORT</a><a href="#social-plaza">FRIENDS</a><a href="shows.html">SHOWS</a></nav></div></header>
+<main id="main-content" class="living-page">
+<section class="hero"><p class="eyebrow">KAEVORYN STUDIOS · THE NEXT GENERATION OF PLAY</p><h1>THE INFINITY<br>LIVING PARK</h1><p>Don't just visit the park. Step inside it. Move as your own avatar, explore shared worlds, and discover characters brought to life by performers. One connected experience across all four Kaevoryn destinations.</p><div class="actions"><a class="action primary" href="#experience">Enter the experience ↓</a><a class="action" href="parks.html">Explore the four parks ↗</a></div></section>
+<div class="notice"><strong>Early interactive prototype:</strong> This page demonstrates local avatar movement and a performer-character control preview on this device. It is not yet a connected multiplayer world, live performer network, or full VR simulation. No other visitors are being controlled.</div>
+<section id="experience" class="panel" aria-labelledby="experienceTitle">
+<div class="toolbar"><div><p class="eyebrow">YOUR PORTAL IS OPEN</p><h2 id="experienceTitle">Step into the park</h2><p class="control-copy">Choose a destination and who you're controlling.</p></div>
+<label>DESTINATION<select id="parkChoice"><option value="kingdoms">🏰 Kaevoryn Kingdoms</option><option value="beyond">🌀 Kaevoryn Beyond</option><option value="afterdark">🌙 Kaevoryn Afterdark</option><option value="wilds">🌿 Kaevoryn Wilds</option></select></label>
+<div class="mode-switch" role="group" aria-label="Control mode"><button class="pill" id="guestMode" type="button" aria-pressed="true">My avatar</button><button class="pill" id="performerMode" type="button" aria-pressed="false">Performer preview</button></div></div>
+<div class="stage" id="parkStage" aria-label="Interactive illustrated park preview. Use the arrow keys or movement controls to walk your selected character.">
+<div class="sky-glow"></div><div class="mountains"></div><div class="park-ground"></div><div class="pathway"></div>
+<div class="castle" id="castleLandmark"><div class="tower left"></div><div class="tower right"></div><div class="castle-core"></div><div class="flag"></div></div>
+<div class="landmark lake" id="leftLandmark">LANTERN LAKE</div><div class="landmark garden" id="rightLandmark">STARLIGHT GARDEN</div>
+<div class="actor visitor" id="visitorActor"><span class="head"></span><span class="body"></span><span class="legs"></span><span class="actor-tag">YOU</span></div>
+<div class="actor performer" id="performerActor" style="left:67%"><span class="head"></span><span class="body"></span><span class="legs"></span><span class="actor-tag">PARK CHARACTER</span></div>
+<div class="bubble" id="characterBubble" hidden aria-live="polite">Welcome, dreamer! The park is waiting for you.</div>
+<div class="stage-caption"><span id="stageParkName">KAEVORYN KINGDOMS</span><span id="stageControlName">CONTROLLING: YOUR AVATAR</span></div>
+</div>
+<div class="controls-row"><div><p class="control-copy" id="controlInstructions">Move with W A S D or the arrow keys. On a phone or tablet, use the directional pad. Your avatar stays within the park paths.</p><div class="actions"><button class="action primary" id="greetButton" type="button">✧ Greet the character</button><button class="action" id="resetPosition" type="button">Reset position</button></div><p class="status-line" id="livingStatus" aria-live="polite">Your avatar is ready to explore.</p></div>
+<div class="stage-controls" aria-label="Movement controls"><span></span><button type="button" data-move="up" aria-label="Move forward">↑</button><span></span><button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="down" aria-label="Move backward">↓</button><button type="button" data-move="right" aria-label="Move right">→</button></div></div>
+</section>
+
+<section class="panel" aria-labelledby="avatarStudioTitle">
+<p class="eyebrow">MAKE YOURSELF AT HOME</p><h2 id="avatarStudioTitle">Avatar Studio</h2>
+<p class="control-copy">Give your park visitor a name, choose an outfit color, and try a few gestures. These choices change this on-screen preview only; a connected account and shared avatar system are future features.</p>
+<div class="avatar-studio">
+<div class="avatar-preview"><div class="actor visitor" id="avatarStudioActor"><span class="head"></span><span class="body"></span><span class="legs"></span></div><strong id="avatarPreviewName">Dreamer</strong><p class="control-copy">YOUR PARK AVATAR</p><div class="emote-row" aria-label="Avatar gestures"><button type="button" data-emote="wave">👋 Wave</button><button type="button" data-emote="dance">💃 Dance</button><button type="button" data-emote="cheer">🎉 Cheer</button></div></div>
+<div class="avatar-fields">
+<label for="avatarName">DISPLAY NAME<input id="avatarName" type="text" maxlength="18" value="Dreamer" autocomplete="nickname" placeholder="Choose a park name"></label>
+<label for="avatarColor">OUTFIT COLOR<select id="avatarColor"><option value="#67dff2">✨ Starlight cyan</option><option value="#b78cff">💜 Mystic violet</option><option value="#ff91bd">🌸 Dream pink</option><option value="#8ee0a7">🌿 Enchanted green</option><option value="#ffc66e">☀️ Golden glow</option></select></label>
+<label for="avatarStyle">AVATAR STYLE<select id="avatarStyle"><option value="visitor">Park explorer</option><option value="royal">Royal adventurer</option><option value="cosmic">Cosmic traveler</option></select></label>
+<p class="status-line" id="avatarStatus" aria-live="polite">Your avatar is ready. Make it yours!</p>
+</div></div>
+</section>
+<section class="panel" aria-labelledby="vrTitle"><p class="eyebrow">A WORLD THAT CAN SURROUND YOU</p><h2 id="vrTitle">VR & immersive play</h2><p class="control-copy">The experience is being designed for desktop, mobile, and VR headsets. This first prototype establishes the park layout and control concepts; full headset rendering, spatial audio, multiplayer presence, and body tracking are future build stages.</p><div class="actions"><button class="action primary" id="vrCheck" type="button">Check this browser for VR support</button><a class="action" href="interactive-maps.html">Explore park maps ↗</a></div><p class="status-line" id="vrStatus" aria-live="polite">VR support has not been checked yet.</p></section>
+<section class="panel" aria-labelledby="sharedTitle">
+<p class="eyebrow">MEET INSIDE THE SAME WORLD</p><h2 id="sharedTitle">Shared World Sessions</h2>
+<p class="control-copy">Plan the kind of gathering visitors will eventually be able to join together. This is a session-setup preview only; it does not create a network room or connect other people yet.</p>
+<div class="session-grid">
+<div class="session-field"><label for="sessionPark">PARK DESTINATION</label><select id="sessionPark"><option>Kaevoryn Kingdoms</option><option>Kaevoryn Beyond</option><option>Kaevoryn Afterdark</option><option>Kaevoryn Wilds</option></select></div>
+<div class="session-field"><label for="sessionActivity">WHAT ARE WE DOING?</label><select id="sessionActivity"><option>Explore together</option><option>Character meet-and-greet</option><option>Live concert or show</option><option>Parade viewing</option><option>Dance party</option><option>Park game or scavenger hunt</option></select></div>
+<div class="session-field"><label for="sessionPrivacy">WHO CAN JOIN?</label><select id="sessionPrivacy"><option value="open">Open public session</option><option value="friends">Friends only</option><option value="invite">Invite-only private session</option></select></div>
+<div class="session-field"><label for="sessionSize">SESSION SIZE</label><select id="sessionSize"><option>Up to 8 visitors</option><option>Up to 16 visitors</option><option>Up to 32 visitors</option><option>Large event (future capacity planning)</option></select></div>
+</div>
+<div class="session-checks" aria-label="Planned guest protections">
+<label><input type="checkbox" id="safeMute" checked> Visitors can mute or block another visitor.</label>
+<label><input type="checkbox" id="safeReport" checked> Visitors can report behavior and leave immediately.</label>
+<label><input type="checkbox" id="safePersonal" checked> Personal-space and interaction permissions are enabled.</label>
+<label><input type="checkbox" id="safeVoice"> Optional voice chat may be enabled later; it must be opt-in.</label>
+</div>
+<div class="actions"><button class="action primary" id="previewSession" type="button">Preview session setup</button><button class="action" id="resetSession" type="button">Reset choices</button></div>
+<div class="session-preview" id="sessionPreview" aria-live="polite">Choose a park gathering and preview its settings. No room will be created or broadcast.</div>
+<div class="roadmap" aria-label="Future technology required">
+<article><b>1 · Real-time world server</b><p>Synchronizes avatar position, gestures, park events, and shared room membership.</p></article>
+<article><b>2 · Identity & moderation</b><p>Accounts, trusted performer roles, reporting tools, privacy controls, and abuse response.</p></article>
+<article><b>3 · Voice & VR services</b><p>Opt-in spatial voice, headset rendering, comfort options, and accessible screen controls.</p></article>
+</div>
+</section>
+
+
+<section class="panel" id="transport-network" aria-labelledby="transportNetworkTitle">
+<p class="eyebrow">THE JOURNEY IS PART OF THE MAGIC</p><h2 id="transportNetworkTitle">Infinity Transportation Network</h2>
+<p class="control-copy">Travel between the four worlds with guest-facing trains, boats, skyways, and accessible shuttles. Choose your starting park and destination to preview a journey.</p>
+<div class="feature-grid">
+<article class="feature"><span>🚆</span><strong>Infinity Grand Railway</strong><p>A scenic guest train connecting the main park arrival hubs through the public-facing network.</p></article>
+<article class="feature"><span>🛶</span><strong>Lanternwater Boats</strong><p>A gentle water route concept for the Kingdoms and Wilds waterfront districts.</p></article>
+<article class="feature"><span>🚡</span><strong>Starlight Skyway</strong><p>An elevated panoramic connection concept linking Beyond and Afterdark.</p></article>
+<article class="feature"><span>♿</span><strong>Accessible Park Shuttles</strong><p>A step-free, mobility-conscious shuttle concept with boarding assistance and clear wayfinding.</p></article>
+<article class="feature"><span>🚶</span><strong>Garden Walkways</strong><p>Relaxed walking routes with rest points, shade, lighting, and clear signs.</p></article>
+<article class="feature"><span>✨</span><strong>One connected arrival</strong><p>Park Plaza acts as the guest-facing interchange where journeys begin and groups reunite.</p></article>
+</div>
+<div class="actions"><a class="action primary" href="infinity-transportation.html">Open the route planner ↗</a></div>
+</section>
+\n<section class="panel" id="park-plaza" aria-labelledby="plazaTitle">
+<p class="eyebrow">THE HEARTBEAT OF THE FOUR PARKS</p><h2 id="plazaTitle">Infinity Park Plaza</h2>
+<div class="plaza-hero"><p class="eyebrow">WELCOME TO THE MEETING PLACE</p><h3>Every adventure begins together.</h3><p>Arrive at the central gathering place, see what's happening across the parks, meet up with friends, and head to a show or character moment. The Plaza is designed as a shared arrival hub—not a backstage area. Private backstage routes and staff spaces stay hidden from guests.</p><div class="plaza-lights"><span>✦ MEET FRIENDS</span><span>♪ FIND A SHOW</span><span>🎭 CHARACTER MOMENTS</span><span>🎆 SPECIAL EVENTS</span></div></div>
+<p class="control-copy">Choose an experience below to preview the visitor journey. These are concept activities, not confirmed live events or schedules.</p>
+<div class="event-grid">
+<article class="event-card"><span class="event-icon">🎆</span><h3>Opening Celebration</h3><p>A welcoming plaza moment with music, lights, and a park-wide invitation to explore.</p><button type="button" data-plaza-event="Opening Celebration" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">🎭</span><h3>Character Arrival</h3><p>Meet a featured character, share a greeting, and take a virtual keepsake moment.</p><button type="button" data-plaza-event="Character Arrival" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">🎶</span><h3>Live Show Gathering</h3><p>Meet your group before heading to a concert, stage show, or nighttime spectacular.</p><button type="button" data-plaza-event="Live Show Gathering" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">🎈</span><h3>Parade Meet-Up</h3><p>Gather with friends and choose a viewing zone before a future synchronized parade.</p><button type="button" data-plaza-event="Parade Meet-Up" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">💃</span><h3>Plaza Dance Party</h3><p>Join a social dance moment with avatar emotes and an optional music-stage experience.</p><button type="button" data-plaza-event="Plaza Dance Party" aria-pressed="false">Explore this event</button></article>
+<article class="event-card"><span class="event-icon">🧭</span><h3>Adventure Departure</h3><p>Form a group and set off toward attractions, park discoveries, or a scavenger hunt.</p><button type="button" data-plaza-event="Adventure Departure" aria-pressed="false">Explore this event</button></article>
+</div>
+<div class="plaza-board" id="plazaBoard" aria-live="polite">Choose an event to see how your visit could begin. Nothing is being scheduled or broadcast.</div>
+<div class="actions"><a class="action primary" href="#social-plaza">Meet up with friends ↓</a><a class="action" href="entertainment.html">Explore entertainment hub ↗</a><a class="action" href="interactive-maps.html">Find your way around ↗</a></div>
+</section>
+<section class="panel" id="social-plaza" aria-labelledby="socialTitle">
+<p class="eyebrow">YOUR PEOPLE · YOUR PARK</p><h2 id="socialTitle">Friends & Social Plaza</h2>
+<p class="control-copy">A future meeting place for park friends. Try the local preview: add sample friends, make an invitation code, and explore the privacy controls. Nothing here sends a real invitation or contacts another visitor.</p>
+<div class="social-grid">
+<article class="social-card"><h3>✦ Your friends</h3><p>In the connected world, your approved friends list will help you find each other across all four parks.</p>
+<label for="friendName">ADD A FRIEND TO THIS PREVIEW</label><input id="friendName" maxlength="22" placeholder="Enter a display name" autocomplete="off"><button type="button" id="addFriend">＋ Add to preview</button>
+<div class="friend-list" id="friendList" aria-live="polite"><div class="friend-row"><span class="friend-person"><span class="friend-orb">L</span> LunaSkies</span><span>Sample friend</span></div><div class="friend-row"><span class="friend-person"><span class="friend-orb">S</span> StarPilot</span><span>Sample friend</span></div></div>
+</article>
+<article class="social-card"><h3>✉ Invite someone</h3><p>Generate a pretend invite code to preview how a guest could invite a friend to a park session.</p>
+<label for="invitePark">MEET UP AT</label><select id="invitePark"><option>Kaevoryn Kingdoms</option><option>Kaevoryn Beyond</option><option>Kaevoryn Afterdark</option><option>Kaevoryn Wilds</option></select>
+<div class="invite-code" id="inviteCode">INFINITY-••••</div><button type="button" id="makeInvite">Create preview code</button><button type="button" id="copyInvite">Copy code</button>
+</article>
+<article class="social-card"><h3>🛡️ Your social boundaries</h3><p>These controls demonstrate the choices a real social system should offer before visitors can interact.</p>
+<div class="session-checks"><label><input type="checkbox" id="socialRequests" checked> Only accept friend requests I approve.</label><label><input type="checkbox" id="socialMessages" checked> Only friends can send direct messages.</label><label><input type="checkbox" id="socialPresence"> Hide my online status from other visitors.</label><label><input type="checkbox" id="socialInvites" checked> Ask before joining my session.</label></div>
+<button type="button" id="saveSocial">Preview privacy settings</button>
+</article>
+<article class="social-card"><h3>🚦 Community safety</h3><p>Visitors should always be able to control who can approach them and quickly get help.</p>
+<ul class="control-copy"><li>Mute or block a visitor.</li><li>Report a profile or interaction.</li><li>Leave a gathering instantly.</li><li>Keep private details hidden by default.</li><li>Performer accounts clearly identified and permission-limited.</li></ul>
+<p><strong>Design rule:</strong> no public display of a visitor's real name, email, phone number, or precise location.</p>
+</article>
+</div><p class="social-status" id="socialStatus" aria-live="polite">Social Plaza preview is ready. Sample friends are not real accounts.</p>
+<div class="roadmap"><article><b>Friend graph & presence</b><p>Secure accounts, approved friend relationships, online status preferences, and cross-park presence.</p></article><article><b>Invites & group permissions</b><p>Expiring invitation tokens, private rooms, host controls, and age-appropriate access rules.</p></article><article><b>Trust & moderation</b><p>Block lists, report queues, trained moderators, audit trails, and clear escalation procedures.</p></article></div>
+</section>
+<section aria-labelledby="featuresTitle"><p class="eyebrow">ONE PARK · MANY WAYS TO BE THERE</p><h2 id="featuresTitle">The living experience</h2><div class="feature-grid">
+<article class="feature"><span>🧍</span><strong>Your own avatar</strong><p>Guests control their own character, choose a look, move through the park, and express themselves.</p></article>
+<article class="feature"><span>🎭</span><strong>Performer-operated characters</strong><p>Approved performers can eventually bring designated park characters to life, with clear role labels and moderated interactions.</p></article>
+<article class="feature"><span>🎆</span><strong>Shared live moments</strong><p>Parades, meet-and-greets, concerts, dance parties, and special events can become synchronized experiences.</p></article>
+<article class="feature"><span>🥽</span><strong>VR or screen</strong><p>Visitors can join from a headset or use desktop and mobile controls, with comfort settings and a non-VR option.</p></article>
+<article class="feature"><span>🛡️</span><strong>Guest control & safety</strong><p>Future multiplayer features will include mute, block, report, personal-space controls, and clear performer permissions.</p></article>
+<article class="feature"><span>🌌</span><strong>Four connected destinations</strong><p>Kingdoms, Beyond, Afterdark, and Wilds each keep their own atmosphere while sharing the same living-park system.</p></article>
+</div></section>
+</main><footer class="site-footer"><p>KAEVORYN STUDIOS · IMAGINATION MADE POSSIBLE</p><p><a href="index.html">Home</a> · <a href="parks.html">Parks</a> · <a href="guest-services.html">Guest services</a></p></footer>
+<script>
+(()=>{
+const parkChoice=document.getElementById('parkChoice'),visitor=document.getElementById('visitorActor'),performer=document.getElementById('performerActor'),bubble=document.getElementById('characterBubble'),status=document.getElementById('livingStatus'),instructions=document.getElementById('controlInstructions'),stageName=document.getElementById('stageParkName'),controlName=document.getElementById('stageControlName'),guestBtn=document.getElementById('guestMode'),performerBtn=document.getElementById('performerMode');
+const parks={kingdoms:{name:'KAEVORYN KINGDOMS',left:'LANTERN LAKE',right:'STARLIGHT GARDEN',hello:'Welcome, dreamer! The lanterns are glowing just for you.'},beyond:{name:'KAEVORYN BEYOND',left:'WHISPERING RUINS',right:'WORLDS UNWRITTEN',hello:'A thousand worlds are waiting. Which portal calls to you?'},afterdark:{name:'KAEVORYN AFTERDARK',left:'FORGOTTEN REALM',right:'NIGHTMARE GATE',hello:'Keep your courage close, traveler. The night is listening.'},wilds:{name:'KAEVORYN WILDS',left:'EMERALD TRAIL',right:'WATERFALL LOOKOUT',hello:'The Wilds welcome you. Listen for the hidden paths.'}};
+let mode='guest',positions={guest:{x:50,y:16},performer:{x:67,y:16}};
+function render(){const p=parks[parkChoice.value];stageName.textContent=p.name;document.getElementById('leftLandmark').textContent=p.left;document.getElementById('rightLandmark').textContent=p.right;const a=positions.guest,b=positions.performer;visitor.style.left=a.x+'%';visitor.style.bottom=a.y+'%';performer.style.left=b.x+'%';performer.style.bottom=b.y+'%';visitor.style.display=mode==='guest'?'block':'block';performer.style.display='block';controlName.textContent='CONTROLLING: '+(mode==='guest'?'YOUR AVATAR':'PARK CHARACTER');guestBtn.setAttribute('aria-pressed',String(mode==='guest'));performerBtn.setAttribute('aria-pressed',String(mode==='performer'));instructions.textContent=mode==='guest'?'Move your own avatar with W A S D or the arrow keys. On a phone or tablet, use the directional pad.':'Performer preview: move the designated park character with W A S D or the arrow keys. This is a local demonstration, not a live operator connection.';document.getElementById('greetButton').textContent=mode==='guest'?'✧ Greet the character':'✧ Perform a greeting';}
+function move(dir){const p=positions[mode],step=3.2;if(dir==='up')p.y=Math.min(47,p.y+step);if(dir==='down')p.y=Math.max(7,p.y-step);if(dir==='left')p.x=Math.max(9,p.x-step);if(dir==='right')p.x=Math.min(91,p.x+step);render();status.textContent=(mode==='guest'?'Your avatar':'The park character')+' moved through '+parks[parkChoice.value].name.toLowerCase()+'.';}
+parkChoice.addEventListener('change',()=>{bubble.hidden=true;render();status.textContent='Destination changed. Welcome to '+parks[parkChoice.value].name+'.';});
+guestBtn.addEventListener('click',()=>{mode='guest';render();status.textContent='You are controlling your own avatar.';});
+performerBtn.addEventListener('click',()=>{mode='performer';render();status.textContent='Performer preview enabled. You are controlling the demo character only.';});
+document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.move)));
+window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;const k=e.key.toLowerCase(),map={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(map[k]){e.preventDefault();move(map[k]);}});
+document.getElementById('greetButton').addEventListener('click',()=>{bubble.textContent=mode==='guest'?parks[parkChoice.value].hello:'The character gives a cheerful wave to the guests!';bubble.hidden=false;status.textContent=mode==='guest'?'A scripted character greeting is playing.':'Greeting preview performed. No live audience is connected.';});
+document.getElementById('resetPosition').addEventListener('click',()=>{positions={guest:{x:50,y:16},performer:{x:67,y:16}};bubble.hidden=true;render();status.textContent='Both demo characters returned to their starting positions.';});
+document.getElementById('vrCheck').addEventListener('click',async()=>{const out=document.getElementById('vrStatus');if(!window.isSecureContext){out.textContent='A secure HTTPS connection is required before browser VR capabilities can be checked.';return;}if(!navigator.xr){out.textContent='This browser does not expose WebXR here. You can still explore the prototype on screen; headset support is a future integration.';return;}try{const ok=await navigator.xr.isSessionSupported('immersive-vr');out.textContent=ok?'This browser reports immersive-VR support. The full 3D headset renderer is not connected yet.':'No immersive-VR session is available in this browser right now. Screen controls remain available.';}catch(e){out.textContent='The browser could not confirm VR support. Screen controls remain available.';}});
+
+
+const avatarName=document.getElementById('avatarName'),avatarColor=document.getElementById('avatarColor'),avatarStyle=document.getElementById('avatarStyle'),avatarActor=document.getElementById('avatarStudioActor'),avatarStatus=document.getElementById('avatarStatus');
+function updateAvatar(){const name=avatarName.value.trim().slice(0,18)||'Dreamer';document.getElementById('avatarPreviewName').textContent=name;avatarActor.querySelector('.body').style.background='linear-gradient(120deg,'+avatarColor.value+',#6455b7)';avatarActor.classList.toggle('performer',avatarStyle.value==='royal');avatarActor.querySelector('.actor-tag')?.remove();const tag=document.createElement('span');tag.className='actor-tag';tag.textContent=avatarStyle.options[avatarStyle.selectedIndex].text.toUpperCase();avatarActor.appendChild(tag);avatarStatus.textContent=name+' is ready to explore as a '+avatarStyle.options[avatarStyle.selectedIndex].text.toLowerCase()+'.';}
+[avatarName,avatarColor,avatarStyle].forEach(el=>el.addEventListener('input',updateAvatar));
+document.querySelectorAll('[data-emote]').forEach(button=>button.addEventListener('click',()=>{avatarActor.classList.remove('emote-wave','emote-dance','emote-cheer');void avatarActor.offsetWidth;avatarActor.classList.add('emote-'+button.dataset.emote);avatarStatus.textContent=document.getElementById('avatarPreviewName').textContent+' is '+({wave:'waving hello',dance:'dancing',cheer:'cheering'}[button.dataset.emote])+'.';}));
+
+const sessionFields=['sessionPark','sessionActivity','sessionPrivacy','sessionSize'];
+document.getElementById('previewSession').addEventListener('click',()=>{
+ const value=id=>document.getElementById(id).value;
+ const privacy={open:'Anyone may request to join',friends:'Only approved friends may join',invite:'Only people with a direct invitation may join'}[value('sessionPrivacy')];
+ const safeguards=[['safeMute','Mute and block'],['safeReport','Report and leave'],['safePersonal','Personal-space controls'],['safeVoice','Opt-in voice chat']].filter(([id])=>document.getElementById(id).checked).map(([,label])=>label);
+ document.getElementById('sessionPreview').textContent='SESSION PLAN · '+value('sessionPark')+' · '+value('sessionActivity')+'. Access: '+privacy+'. Capacity: '+value('sessionSize')+'. Guest protections: '+(safeguards.join(', ')||'None selected')+'. This is a local preview only; no live room, invitation, microphone, or network connection has been created.';
+});
+document.getElementById('resetSession').addEventListener('click',()=>{
+ document.getElementById('sessionPark').selectedIndex=0;document.getElementById('sessionActivity').selectedIndex=0;document.getElementById('sessionPrivacy').value='open';document.getElementById('sessionSize').selectedIndex=0;
+ ['safeMute','safeReport','safePersonal'].forEach(id=>document.getElementById(id).checked=true);document.getElementById('safeVoice').checked=false;
+ document.getElementById('sessionPreview').textContent='Choose a park gathering and preview its settings. No room will be created or broadcast.';
+});
+render();
+
+document.querySelectorAll('[data-plaza-event]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-plaza-event]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const event=button.dataset.plazaEvent;const copy={'Opening Celebration':'Your arrival journey: enter the central plaza, see the welcome lights, choose a park destination, and start exploring.','Character Arrival':'Your meet-up journey: check the character area, join the queue concept, and prepare a greeting or keepsake moment.','Live Show Gathering':'Your show journey: gather your group, review the show destination, and travel together to the performance area.','Parade Meet-Up':'Your parade journey: choose a viewing zone, meet your friends, and review accessibility and crowd-flow information before the event.','Plaza Dance Party':'Your dance journey: gather on the plaza floor, choose an avatar emote, and join the music-stage area.','Adventure Departure':'Your exploration journey: choose a park, form a group, and follow a guest-facing route to your first discovery.'};document.getElementById('plazaBoard').textContent=event.toUpperCase()+' · '+copy[event]+' This is a local concept preview; there is no live event, queue, performer, or scheduled time.';}));
+
+const friendList=document.getElementById('friendList'),friendInput=document.getElementById('friendName'),socialStatus=document.getElementById('socialStatus');
+document.getElementById('addFriend').addEventListener('click',()=>{const name=friendInput.value.trim().replace(/[<>]/g,'').slice(0,22);if(!name){socialStatus.textContent='Enter a display name first.';friendInput.focus();return;}const row=document.createElement('div');row.className='friend-row';const person=document.createElement('span');person.className='friend-person';const orb=document.createElement('span');orb.className='friend-orb';orb.textContent=name.charAt(0).toUpperCase();person.append(orb,document.createTextNode(name));const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+name+' from preview');remove.addEventListener('click',()=>{row.remove();socialStatus.textContent=name+' removed from this local preview.';});row.append(person,remove);friendList.append(row);friendInput.value='';socialStatus.textContent=name+' added to the local preview only. No request was sent.';});
+function makeCode(){const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<6;i++)code+=alphabet[Math.floor(Math.random()*alphabet.length)];document.getElementById('inviteCode').textContent='INFINITY-'+code;socialStatus.textContent='A sample invite code was created for '+document.getElementById('invitePark').value+'. It is not a real invitation.';}
+document.getElementById('makeInvite').addEventListener('click',makeCode);
+document.getElementById('copyInvite').addEventListener('click',async()=>{const code=document.getElementById('inviteCode').textContent;if(code.includes('•')){socialStatus.textContent='Create a preview code first.';return;}try{await navigator.clipboard.writeText(code);socialStatus.textContent='Preview code copied. It cannot be used to join a real room.';}catch(e){socialStatus.textContent='Copy is unavailable here. You can select the preview code manually.';}});
+document.getElementById('saveSocial').addEventListener('click',()=>{const selected=[['socialRequests','Approval required for friend requests'],['socialMessages','Friends-only messages'],['socialPresence','Hide online status'],['socialInvites','Ask before joining sessions']].filter(([id])=>document.getElementById(id).checked).map(([,label])=>label);socialStatus.textContent='Privacy preview: '+(selected.join(' · ')||'No optional protections selected')+'. These settings are not saved to an account.';});
+})();
+</script></body></html>

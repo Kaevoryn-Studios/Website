@@ -1,0 +1,286 @@
+{
+  "name": "MY INFINITY — Kaevoryn Parks",
+  "short_name": "My Infinity",
+  "description": "Your personal companion for the four Kaevoryn parks.",
+  "start_url": "./infinity-guest-app.html?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080b19",
+  "theme_color": "#080b19",
+  "categories": [
+    "travel",
+    "entertainment",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./infinity-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Guest Access",
+      "short_name": "Guest",
+      "description": "Open MY INFINITY without creating an account",
+      "url": "./infinity-auth.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Account & Family Center",
+      "short_name": "Account",
+      "description": "Open your MY INFINITY guest identity and family hub",
+      "url": "./infinity-account-center.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Live Park Companion",
+      "short_name": "Companion",
+      "description": "Open your connected guest day dashboard",
+      "url": "./infinity-live-park-companion.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "My Tickets",
+      "short_name": "Tickets",
+      "description": "Open your Kaevoryn visit wallet",
+      "url": "./infinity-ticket-wallet.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "My Day",
+      "short_name": "My Day",
+      "description": "Open your guest itinerary",
+      "url": "./infinity-guest-journey.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Park Maps",
+      "short_name": "Maps",
+      "description": "Explore the four park maps",
+      "url": "./interactive-maps.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Live Park Guide",
+      "short_name": "Park Guide",
+      "description": "Explore the four Kaevoryn parks",
+      "url": "./infinity-live-guide.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Vacation Planner",
+      "short_name": "Vacation",
+      "description": "Open your Kaevoryn vacation draft",
+      "url": "./infinity-vacation-hub.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Family & Friends",
+      "short_name": "Party",
+      "description": "Organize your travelling party",
+      "url": "./infinity-party-hub.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Park Navigation",
+      "short_name": "Navigation",
+      "description": "Explore all four parks and plan your route",
+      "url": "./infinity-navigation-hub.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Live Experiences",
+      "short_name": "Shows",
+      "description": "Discover shows, parades and character moments",
+      "url": "./infinity-live-experience.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Interactive Park Map",
+      "short_name": "Park Map",
+      "description": "Explore the four interactive park maps",
+      "url": "./infinity-interactive-park-map.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Wait Times & Virtual Queue",
+      "short_name": "Queues",
+      "description": "Explore attraction status and virtual queue preview",
+      "url": "./infinity-queue-center.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Dining & Mobile Ordering",
+      "short_name": "Dining",
+      "description": "Plan meal breaks and explore dining ideas",
+      "url": "./infinity-dining-center.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Resort Experience",
+      "short_name": "Resorts",
+      "description": "Explore resort concepts and plan your stay",
+      "url": "./infinity-resort-experience.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Guest Comfort Center",
+      "short_name": "Comfort",
+      "description": "Plan comfort and accessibility reminders for your park day",
+      "url": "./infinity-accessibility-center.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Guest Help Desk",
+      "short_name": "Help Desk",
+      "description": "Find answers and organize guest-support reminders",
+      "url": "./infinity-guest-help-desk.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Operations Connection",
+      "short_name": "Operations",
+      "description": "View future park data-feed readiness",
+      "url": "./infinity-operations-connection.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Backup & Restore",
+      "short_name": "Backup",
+      "description": "Export or restore your MY INFINITY guest plans",
+      "url": "./infinity-backup-restore.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Guest Notifications",
+      "short_name": "Notices",
+      "description": "Open your MY INFINITY noticeboard and personal reminders",
+      "url": "./infinity-notifications.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

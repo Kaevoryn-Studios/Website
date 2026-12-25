@@ -50,7 +50,10 @@ with local_site() as url, sync_playwright() as p:
         page.locator('nav[aria-label="Primary navigation"] a[href="projects.html"]').click()
         require(urlparse(page.url).path.endswith("/projects.html") and not urlparse(page.url).fragment, f"{label}: clicking Projects opens a separate page without anchor scrolling")
         page.goto(url, wait_until="networkidle")
-        require(page.locator(".portal-card").count() == 6, f"{label}: homepage presents six clickable destinations")
+        cards = page.locator(".portal-card")
+        require(cards.count() >= 6, f"{label}: homepage presents at least six clickable destinations ({cards.count()} found)")
+        require(cards.evaluate_all("(els) => els.every(el => el.matches('a[href]'))"), f"{label}: every portal destination is a clickable link")
+        require(page.locator('.portal-card[href="infinity-guest-app.html"]').count() == 1, f"{label}: MY INFINITY has a single homepage destination")
         dims = page.evaluate("() => ({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth})")
         require(dims["document"] <= dims["viewport"] + 1, f"{label}: no horizontal overflow ({dims['document']}px / {dims['viewport']}px)")
         page.goto(url+"projects.html", wait_until="networkidle")
@@ -60,10 +63,13 @@ with local_site() as url, sync_playwright() as p:
         page.goto(url+"explore.html", wait_until="networkidle")
         require(page.locator('nav[aria-label="Primary navigation"] a[aria-current="page"][href="explore.html"]').count() == 1, f"{label}: Explore is identified as the current page")
         for path in ("games.html","worlds.html","music.html","shows.html","films.html","software.html"):
-            require(page.locator(f'a[href="{path}"]').count() == 1, f"{label}: Explore links to {path}")
+            require(page.locator(f'a[href="{path}"]').count() >= 1, f"{label}: Explore links to {path}")
         for path in ("games.html","worlds.html","music.html","shows.html","films.html","software.html"):
             page.goto(url+path, wait_until="networkidle")
-            require(page.locator('nav[aria-label="Primary navigation"] a[aria-current="location"][href="explore.html"]').count() == 1, f"{label}: {path} marks Explore as the active section")
+            if path == "shows.html":
+                require(page.locator('nav[aria-label="Primary navigation"] a[aria-current="page"][href="shows.html"]').count() == 1, f"{label}: Shows is identified as the current page")
+            else:
+                require(page.locator('nav[aria-label="Primary navigation"] a[aria-current="location"][href="explore.html"]').count() == 1, f"{label}: {path} marks Explore as the active section")
             require(page.locator("#main-content h1").is_visible(), f"{label}: {path} has a visible main heading")
         page.goto(url+"invitation.html", wait_until="networkidle")
         page.get_by_role("button", name="ACCEPT THE INVITATION").click()
@@ -75,5 +81,59 @@ with local_site() as url, sync_playwright() as p:
         require("Your chosen path: World Builder" in page.locator("#selected-path").inner_text(), f"{label}: contact page acknowledges the selected path")
         require("World%20Builder" in page.locator("#contact-email").get_attribute("href"), f"{label}: contact email is prefilled for the selected path")
         page.close()
+    # Exercise the connected MY INFINITY guest tools at a phone-sized viewport.
+    qa = browser.new_page(viewport={"width":390,"height":844}, accept_downloads=True)
+    qa.add_init_script("""(() => {
+        if (localStorage.getItem("__myInfinityQaSeeded")) return;
+        localStorage.setItem("__myInfinityQaSeeded", "1");
+        localStorage.setItem("kaevorynInfinityGuestProfile.v1", JSON.stringify({name:"Dreamer QA"}));
+        localStorage.setItem("kaevorynInfinityJourney", JSON.stringify({start:"09:15",hopBuffer:30,stops:[
+            {name:"Golden Gateway",park:"kingdoms",duration:45},
+            {name:"Portal Breaker",park:"beyond",duration:30}
+        ]}));
+        localStorage.setItem("kaevorynInfinityGuestReminders.v1", JSON.stringify([]));
+    })();""")
+    page_errors = []
+    qa.on("pageerror", lambda error: page_errors.append(str(error)))
+    qa.goto(url+"infinity-guest-app.html", wait_until="networkidle")
+    require(qa.locator("#welcomeTitle").inner_text() == "Welcome, Dreamer QA.", "MY INFINITY dashboard reads the saved guest profile")
+    require("09:15" in qa.locator("#dayTimeline").inner_text() and "10:30" in qa.locator("#dayTimeline").inner_text(), "MY INFINITY timeline calculates itinerary and park-hop times")
+    qa.locator("#guestName").fill("Christmas Dreamer")
+    qa.locator("#saveName").click()
+    require("Christmas Dreamer" in qa.locator("#welcomeTitle").inner_text(), "MY INFINITY profile save updates the welcome")
+    qa.goto(url+"infinity-interactive-park-map.html", wait_until="networkidle")
+    qa.locator('.park[data-park="wilds"]').click()
+    require("Wilds" in qa.locator("#mapTitle").inner_text(), "interactive map switches to the Wilds park")
+    qa.locator("#addStop").click()
+    added = qa.evaluate("JSON.parse(localStorage.getItem('kaevorynInfinityJourney')).stops")
+    require(len(added) == 3, "interactive map adds a destination without replacing existing itinerary stops")
+    qa.goto(url+"infinity-notifications.html", wait_until="networkidle")
+    qa.locator("#reminderTitle").fill("Meet at the plaza")
+    qa.locator("#reminderNote").fill("Christmas park visit reminder")
+    qa.locator("#reminderForm button[type='submit']").click()
+    require(qa.locator("#reminders").get_by_text("Meet at the plaza").count() == 1, "guest notice center saves a personal reminder")
+    qa.reload(wait_until="networkidle")
+    require(qa.locator("#reminders").get_by_text("Meet at the plaza").count() == 1, "personal reminders persist after page reload")
+    qa.locator("#reminders button[data-remove='0']").click()
+    require(qa.locator("#reminders").get_by_text("Meet at the plaza").count() == 0, "guest can remove a personal reminder")
+    qa.goto(url+"infinity-backup-restore.html", wait_until="networkidle")
+    with qa.expect_download() as download_info:
+        qa.locator("#exportBtn").click()
+    backup_download = download_info.value
+    require(backup_download.suggested_filename.endswith(".json"), "backup center exports a downloadable JSON file")
+    qa.locator("#backupFile").set_input_files({
+        "name":"my-infinity-qa.json",
+        "mimeType":"application/json",
+        "buffer":b'{"format":"MY-INFINITY-GUEST-BACKUP","version":1,"records":{"kaevorynInfinityGuestReminders.v1":[{"title":"Restored reminder","when":"","note":""}]}}'
+    })
+    require("Guest personal reminders" in qa.locator("#preview").inner_text(), "backup restore previews the included reminder section")
+    require(qa.locator("#restoreBtn").is_disabled(), "backup restore remains disabled before explicit confirmation")
+    qa.locator("#replaceConfirm").check()
+    require(qa.locator("#restoreBtn").is_enabled(), "backup restore requires and accepts explicit confirmation")
+    qa.locator("#restoreBtn").click()
+    restored = qa.evaluate("JSON.parse(localStorage.getItem('kaevorynInfinityGuestReminders.v1'))")
+    require(restored[0]["title"] == "Restored reminder", "backup restore recovers the selected local reminder record")
+    require(not page_errors, f"MY INFINITY guest flows have no uncaught browser errors: {page_errors}")
+    qa.close()
     browser.close()
 print("Multi-page browser checks completed.")

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b19"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="My Infinity"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./infinity-app-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./infinity-app-icon.svg">
+<meta name="description" content="My Infinity: your personal installable companion for exploring Kaevoryn's four parks, itinerary, passport, characters, maps and transport.">
+<title>MY INFINITY — Kaevoryn Parks</title><link rel="stylesheet" href="site.css">
+<style>
+.infinity-app{color:#f4f5ff;padding-bottom:70px}.infinity-app .hero{min-height:0;padding:48px 0 25px}.infinity-app .hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;max-width:850px;background:linear-gradient(100deg,#fff,#8feaff 42%,#c5a4ff 75%,#ffe0a0);color:transparent;background-clip:text;-webkit-background-clip:text}.infinity-app .hero p{max-width:760px;color:#c1cce0;line-height:1.7}.infinity-app .eyebrow{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#9cecff}.infinity-app .notice{margin:14px 0 22px;padding:13px 16px;border:1px solid #f0ce7a55;border-radius:14px;background:#f0ce7a0d;color:#f8e8bf;font-size:12px;line-height:1.6}
+.infinity-app .welcome-panel{position:relative;overflow:hidden;padding:clamp(20px,4vw,34px);border:1px solid #a895ff66;border-radius:23px;background:radial-gradient(ellipse at 90% 5%,#9a73ff33,transparent 40%),radial-gradient(ellipse at 5% 100%,#45dcff1c,transparent 45%),linear-gradient(135deg,#152747,#17132e 80%);box-shadow:0 20px 65px #0005}.infinity-app .welcome-panel:after{content:"✧";position:absolute;right:25px;top:12px;font-size:90px;color:#ffffff12;pointer-events:none}.infinity-app .welcome-panel h2{font-size:clamp(23px,4vw,34px);margin:0 0 6px}.infinity-app .welcome-panel p{color:#c5d4e9;font-size:13px;line-height:1.6}.infinity-app .profile-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:18px}.infinity-app input{min-height:42px;max-width:100%;padding:9px 12px;border:1px solid #8cecff55;border-radius:10px;background:#080f21;color:white}.infinity-app button,.infinity-app .action{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:9px 14px;border:1px solid #8cecff66;border-radius:999px;background:linear-gradient(100deg,#16627a,#6546a0);color:white;font-size:10px;font-weight:900;letter-spacing:.3px;text-decoration:none;cursor:pointer}.infinity-app button.secondary,.infinity-app .action.secondary{background:#101a30}.infinity-app button:focus-visible,.infinity-app a:focus-visible,.infinity-app input:focus-visible{outline:2px solid white;outline-offset:3px}
+.infinity-app .dashboard-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin:18px 0}.infinity-app .panel{padding:19px;border:1px solid #8cecff35;border-radius:18px;background:linear-gradient(145deg,#111a30ee,#17122add)}.infinity-app .panel h2{font-size:18px;margin:0 0 7px}.infinity-app .muted{font-size:12px;line-height:1.6;color:#b7c6dc}.infinity-app .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}.infinity-app .stat{padding:12px;border:1px solid #ffffff20;border-radius:12px;background:#090f20}.infinity-app .stat strong{display:block;font-size:25px;color:#fff}.infinity-app .stat span{font-size:9px;color:#aebed4;letter-spacing:1px}
+.infinity-app .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 13px}.infinity-app .section-head h2{margin:0;font-size:clamp(22px,4vw,30px)}.infinity-app .section-head p{margin:5px 0 0;color:#b7c6dc;font-size:12px}
+.infinity-app .tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.infinity-app .tile{display:flex;flex-direction:column;min-height:175px;padding:17px;border:1px solid #ffffff22;border-radius:17px;background:linear-gradient(145deg,#182641,#101529 85%);text-decoration:none;color:#fff;transition:transform .18s,border-color .18s}.infinity-app .tile:hover{transform:translateY(-3px);border-color:#9cecff99}.infinity-app .tile .symbol{font-size:27px}.infinity-app .tile h3{font-size:15px;margin:10px 0 6px}.infinity-app .tile p{margin:0 0 12px;color:#bdc9dc;font-size:11px;line-height:1.55;flex:1}.infinity-app .tile .open{font-size:9px;font-weight:900;letter-spacing:1px;color:#9cecff}
+.infinity-app .park-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.infinity-app .park{padding:16px 12px;text-align:center;border:1px solid #ffffff22;border-radius:15px;background:#10182d}.infinity-app .park span{font-size:25px}.infinity-app .park h3{font-size:12px;margin:7px 0 4px}.infinity-app .park p{font-size:10px;color:#b7c6dc;margin:0 0 10px}.infinity-app .journey-stops{display:grid;gap:8px;margin-top:12px}.infinity-app .journey-stop{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #ffffff20;border-radius:10px;background:#080f21;font-size:11px}.infinity-app .journey-stop small{color:#9cecff;white-space:nowrap}
+.infinity-app .status-line{min-height:20px;color:#a8edff;font-size:11px;margin-top:9px}
+@media(max-width:760px){.infinity-app .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.infinity-app .dashboard-grid{grid-template-columns:1fr}.infinity-app .park-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.infinity-app .tile-grid{grid-template-columns:1fr}.infinity-app .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.infinity-app .stat strong{font-size:20px}}
+
+.infinity-app{padding-bottom:112px}
+.my-infinity-tabbar{position:fixed;z-index:500;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:9px max(10px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));border-top:1px solid #8cecff44;background:rgba(5,9,23,.94);backdrop-filter:blur(18px);box-shadow:0 -12px 36px #0008}
+.my-infinity-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:49px;border-radius:12px;color:#aebed4;text-decoration:none;font-size:9px;font-weight:900;letter-spacing:.35px}
+.my-infinity-tabbar a .tab-icon{font-size:19px;line-height:1.2}
+.my-infinity-tabbar a[aria-current="page"]{color:#fff;background:linear-gradient(145deg,#1d5474aa,#694a9aaa);box-shadow:inset 0 0 0 1px #9cecff55}
+.my-infinity-tabbar a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(min-width:900px){.my-infinity-tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 32px));border:1px solid #8cecff44;border-bottom:0;border-radius:18px 18px 0 0}}
+
+/* MY INFINITY home experience — unified guest cockpit */
+.infinity-app .hero{padding-top:30px}
+.infinity-app .welcome-panel{min-height:220px}
+.infinity-app .welcome-panel:before{content:"";position:absolute;inset:auto -8% -58% 36%;height:230px;border-radius:50%;background:radial-gradient(ellipse,#55dfff22,transparent 68%);pointer-events:none}
+.infinity-app .home-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px;position:relative;z-index:1}
+.infinity-app .home-actions a{min-height:42px}
+.infinity-app .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.infinity-app .quick-link{display:flex;align-items:center;gap:10px;min-height:70px;padding:12px;border:1px solid #8cecff44;border-radius:15px;background:linear-gradient(135deg,#18344a,#1c1740);color:#fff;text-decoration:none;font-size:11px;font-weight:900}
+.infinity-app .quick-link .symbol{font-size:23px}
+.infinity-app .quick-link small{display:block;color:#b7c6dc;font-size:9px;font-weight:600;margin-top:3px}
+.infinity-app .park{position:relative;overflow:hidden;min-height:154px;border-radius:18px;transition:transform .18s,border-color .18s}
+.infinity-app .park:nth-child(1){background:radial-gradient(circle at 85% 10%,#76dcff33,transparent 48%),linear-gradient(145deg,#153d54,#121b31)}
+.infinity-app .park:nth-child(2){background:radial-gradient(circle at 85% 10%,#c1a8ff38,transparent 48%),linear-gradient(145deg,#332451,#15172e)}
+.infinity-app .park:nth-child(3){background:radial-gradient(circle at 85% 10%,#ff7caa33,transparent 48%),linear-gradient(145deg,#49233d,#19152d)}
+.infinity-app .park:nth-child(4){background:radial-gradient(circle at 85% 10%,#9ee7a633,transparent 48%),linear-gradient(145deg,#1d493b,#111b2b)}
+.infinity-app .park:hover{transform:translateY(-3px);border-color:#9cecff99}
+.infinity-app .park .action{margin-top:5px}
+.infinity-app .day-timeline{display:grid;gap:8px;margin-top:14px}
+.infinity-app .timeline-row{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:start}
+.infinity-app .timeline-time{font-size:10px;font-weight:900;color:#9cecff;padding-top:10px;font-variant-numeric:tabular-nums}
+.infinity-app .timeline-card{padding:10px 12px;border:1px solid #ffffff20;border-left:3px solid #8cecff;border-radius:10px;background:#080f21}
+.infinity-app .timeline-card strong{display:block;font-size:11px}
+.infinity-app .timeline-card small{display:block;margin-top:4px;color:#aebed4;font-size:9px}
+.infinity-app .notice-center{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;padding:17px;border:1px solid #b899ff55;border-radius:17px;background:linear-gradient(110deg,#211d43,#10263b)}
+.infinity-app .notice-center h2{font-size:17px;margin:0 0 5px}
+.infinity-app .notice-center p{margin:0;color:#c1cce0;font-size:11px;line-height:1.55}
+@media(max-width:760px){.infinity-app .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.infinity-app .notice-center{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="infinity-guest-app.html" aria-current="page">MY INFINITY</a><a href="infinity-arrival-terminal.html">ARRIVAL</a><a href="infinity-guest-journey.html">JOURNEY PLANNER</a><a href="infinity-world-directory.html">WORLD DIRECTORY</a><a href="infinity-passport.html">PASSPORT</a></nav></div></header>
+<main id="main-content" class="infinity-app">
+<section class="hero"><p class="eyebrow">KAEVORYN STUDIOS PRESENTS · YOUR WORLD, IN ONE PLACE</p><h1>MY INFINITY</h1><p>Your personal park companion. Plan your day, explore four worlds, keep your discoveries close and make every visit feel like your own adventure.</p></section>
+<div class="notice"><strong>Early app preview:</strong> My Infinity is now structured as an installable web app. Your profile, itinerary and passport progress remain on this device. Digital admission, live wait times, reservations, payments, messaging and cloud accounts will require secure connected services before they can be offered.</div>
+<section class="welcome-panel" id="guest-profile" aria-labelledby="welcomeTitle"><p class="eyebrow">✧ YOUR INFINITY PORTAL</p><h2 id="welcomeTitle">Welcome, Dreamer.</h2><p id="welcomeCopy">Your next discovery is waiting. Choose a destination and let the day unfold.</p><div class="profile-row"><label for="guestName" class="eyebrow">YOUR DISPLAY NAME</label><input id="guestName" maxlength="28" placeholder="Dreamer" autocomplete="nickname"><button id="saveName" type="button">Save name</button><button id="resetName" type="button" class="secondary">Reset</button></div><div class="home-actions"><a class="action" href="infinity-guest-journey.html">🧭 Plan my day</a><a class="action secondary" href="infinity-interactive-park-map.html">🗺️ Explore the map</a><a class="action secondary" href="infinity-notifications.html">🔔 Guest notices</a></div><div class="status-line" id="profileStatus" role="status" aria-live="polite"></div></section>
+<section class="quick-grid" aria-label="Quick access">
+<a class="quick-link" href="infinity-guest-journey.html"><span class="symbol">🧭</span><span>MY DAY<small>Itinerary & timeline</small></span></a>
+<a class="quick-link" href="infinity-interactive-park-map.html"><span class="symbol">🗺️</span><span>MAPS<small>Explore four parks</small></span></a>
+<a class="quick-link" href="infinity-ticket-wallet.html"><span class="symbol">🎟️</span><span>WALLET<small>Admission planning</small></span></a>
+<a class="quick-link" href="infinity-notifications.html"><span class="symbol">🔔</span><span>NOTICES<small>Updates & reminders</small></span></a>
+</section>
+<section class="dashboard-grid" aria-label="Your guest dashboard">
+<article class="panel"><p class="eyebrow">YOUR VISIT AT A GLANCE</p><h2>Your journey</h2><p class="muted" id="journeySummary">Your saved itinerary will appear here when you build it in the Journey Planner.</p><div class="stats"><div class="stat"><strong id="stopCount">0</strong><span>PLANNED STOPS</span></div><div class="stat"><strong id="parkCount">0</strong><span>PARKS IN PLAN</span></div><div class="stat"><strong id="stampCount">0</strong><span>STAMPS EARNED</span></div></div><div class="journey-stops" id="journeyPreview"></div><div class="day-timeline" id="dayTimeline" aria-label="Your planned day timeline"></div><p style="margin-top:14px"><a class="action" href="infinity-guest-journey.html">Open my journey planner ↗</a></p></article>
+<article class="panel"><p class="eyebrow">YOUR EXPLORER PASSPORT</p><h2 id="passportProgress">0 of 16 discoveries</h2><p class="muted">Collect digital stamps as you explore the four destinations. Your existing browser passport progress is picked up automatically.</p><div style="height:9px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin:14px 0"><div id="passportBar" style="height:100%;width:0;background:linear-gradient(90deg,#70e7ff,#b899ff,#ffe09a);border-radius:99px"></div></div><p class="muted" id="passportBadges">Your unlocked badges will show here.</p><a class="action secondary" href="infinity-passport.html">Open Infinity Passport ↗</a></article>
+</section>
+<section class="notice-center"><div><p class="eyebrow">GUEST INFORMATION</p><h2>Your park-day noticeboard</h2><p>Keep personal reminders close and review the latest prototype announcements. Live park alerts are not connected.</p></div><a class="action" href="infinity-notifications.html">Open notice center ↗</a></section>
+<div class="section-head"><div><p class="eyebrow">FOUR WORLDS · ONE INFINITY</p><h2>Choose your destination</h2><p>Start at the park gateway or explore its guide.</p></div></div>
+<section class="park-strip" aria-label="Four Kaevoryn parks">
+<article class="park"><span>🏰</span><h3>Kaevoryn Kingdoms</h3><p>Wonder and discovery</p><a class="action secondary" href="kingdoms.html">Enter ↗</a></article>
+<article class="park"><span>🌀</span><h3>Kaevoryn Beyond</h3><p>Worlds unwritten</p><a class="action secondary" href="beyond.html">Enter ↗</a></article>
+<article class="park"><span>🌑</span><h3>Kaevoryn Afterdark</h3><p>Mystery and suspense</p><a class="action secondary" href="afterdark.html">Enter ↗</a></article>
+<article class="park"><span>🌴</span><h3>Kaevoryn Wilds</h3><p>Adventure and nature</p><a class="action secondary" href="wilds.html">Enter ↗</a></article>
+</section>
+<div class="section-head"><div><p class="eyebrow">YOUR GUEST TOOLS</p><h2>Everything in one place</h2><p>Jump straight to the experience you need.</p></div></div>
+<section class="tile-grid" aria-label="Guest app tools">
+<a class="tile" href="infinity-auth.html"><span class="symbol">✨</span><h3>Continue as Guest</h3><p>Open MY INFINITY instantly — no account, email or registration needed.</p><span class="open">Open guest access ↗</span></a>
+<a class="tile" href="infinity-notifications.html"><span class="symbol">🔔</span><h3>Guest Notifications Center</h3><p>Review park information notes and keep personal visit reminders in this browser.</p><span class="open">OPEN NOTICE CENTER ↗</span></a>
+<a class="tile" href="infinity-backup-restore.html"><span class="symbol">💾</span><h3>Backup & Restore</h3><p>Download a private copy of your saved park plans or restore them on this device.</p><span class="open">PROTECT MY PLANS ↗</span></a><a class="tile" href="infinity-account-center.html"><span class="symbol">🪪</span><h3>Account & Family Center</h3><p>Shape your guest profile, review your family plan and explore the future secure account model.</p><span class="open">OPEN ACCOUNT CENTER ↗</span></a>
+<a class="tile" href="infinity-party-hub.html"><span class="symbol">👨‍👩‍👧‍👦</span><h3>Family & Friends Hub</h3><p>Organize your travelling party, park interests and group meet-up notes in one private local draft.</p><span class="open">ORGANIZE OUR PARTY ↗</span></a>
+<a class="tile" href="infinity-vacation-hub.html"><span class="symbol">🏨</span><h3>Vacation & Reservations</h3><p>Keep resort stay preferences, dining ideas, special events and your trip plan together.</p><span class="open">PLAN MY GETAWAY ↗</span></a>
+<a class="tile" href="infinity-ticket-wallet.html"><span class="symbol">🎟️</span><h3>My Tickets & Visit Wallet</h3><p>Your future home for verified admission, visit dates and guest details.</p><span class="open">OPEN MY WALLET ↗</span></a>
+<a class="tile" href="infinity-live-park-companion.html"><span class="symbol">🌌</span><h3>Live Park Companion</h3><p>Your connected guest dashboard for your saved day, passport progress, travelling party and entertainment favorites.</p><span class="open">OPEN MY COMPANION ↗</span></a>
+<a class="tile" href="infinity-interactive-park-map.html"><span class="symbol">🗺️</span><h3>Interactive Park Map</h3><p>Explore all four worlds, select map markers, discover destinations and add them to your saved park day.</p><span class="open">OPEN THE INFINITY MAP ↗</span></a>
+<a class="tile" href="infinity-accessibility-center.html"><span class="symbol">💙</span><h3>Guest Comfort Center</h3><p>Prepare personal comfort, sensory, mobility and rest reminders for your park day.</p><span class="open">PLAN A COMFORTABLE DAY ↗</span></a>
+<a class="tile" href="infinity-resort-experience.html"><span class="symbol">🏨</span><h3>Resort Experience</h3><p>Explore four proposed resort worlds, preview room styles and organize your stay and arrival.</p><span class="open">EXPLORE RESORTS ↗</span></a>
+<a class="tile" href="infinity-dining-center.html"><span class="symbol">🍽️</span><h3>Dining & Mobile Ordering</h3><p>Explore meal ideas, save dining notes and preview a future mobile-order flow across all four parks.</p><span class="open">PLAN A MEAL ↗</span></a>
+<a class="tile" href="infinity-operations-connection.html"><span class="symbol">🔌</span><h3>Operations Connection</h3><p>Explore the future data connections behind wait times, shows, dining, transport and guest alerts.</p><span class="open">VIEW CONNECTION READINESS ↗</span></a>
+<a class="tile" href="infinity-queue-center.html"><span class="symbol">⏱️</span><h3>Wait Times & Virtual Queue</h3><p>Explore attraction status, save ride interests and preview the future virtual queue experience.</p><span class="open">OPEN QUEUE CENTER ↗</span></a>
+<a class="tile" href="infinity-live-experience.html"><span class="symbol">🎆</span><h3>Live Experience Center</h3><p>Discover parades, concerts, nighttime spectaculars and character moments. Save favorites and add experiences to your day.</p><span class="open">FIND YOUR MOMENT ↗</span></a>
+<a class="tile" href="infinity-live-guide.html"><span class="symbol">📍</span><h3>Live Park Guide</h3><p>Discover each park, browse places and check which live information services are connected.</p><span class="open">OPEN LIVE PARK GUIDE ↗</span></a>
+<a class="tile" href="infinity-guest-journey.html"><span class="symbol">🧭</span><h3>My Journey Planner</h3><p>Build a day, add stops and breaks, and save your itinerary on this device.</p><span class="open">PLAN YOUR DAY ↗</span></a>
+<a class="tile" href="infinity-world-directory.html"><span class="symbol">🌐</span><h3>World Directory</h3><p>Search lands, attractions, shows, characters and experiences across the parks.</p><span class="open">DISCOVER WORLDS ↗</span></a>
+<a class="tile" href="infinity-navigation-hub.html"><span class="symbol">🧭</span><h3>Infinity Navigation Hub</h3><p>Explore all four parks, preview park-hop connections and add destinations to your saved day.</p><span class="open">EXPLORE EVERY WORLD ↗</span></a>
+<a class="tile" href="interactive-maps.html"><span class="symbol">🗺️</span><h3>Park Maps</h3><p>Open the conceptual maps and explore how the guest destinations connect.</p><span class="open">OPEN MAPS ↗</span></a>
+<a class="tile" href="infinity-passport.html"><span class="symbol">🎟️</span><h3>Infinity Passport</h3><p>Collect digital stamps and unlock explorer badges in your browser.</p><span class="open">VIEW MY PASSPORT ↗</span></a>
+<a class="tile" href="character-encounters.html"><span class="symbol">🎭</span><h3>Character Encounters</h3><p>Meet the original characters and explore their interactive greeting moments.</p><span class="open">MEET THE CHARACTERS ↗</span></a>
+<a class="tile" href="infinity-living-park.html"><span class="symbol">🌌</span><h3>Living Park</h3><p>Preview an avatar-led walk through a shared, immersive park concept.</p><span class="open">ENTER THE LIVING PARK ↗</span></a>
+<a class="tile" href="infinity-transportation.html"><span class="symbol">🚝</span><h3>Transportation Network</h3><p>Explore the guest-facing transport concepts and preview park-hop routes.</p><span class="open">PLAN A CONNECTION ↗</span></a>
+<a class="tile" href="infinity-arrival-terminal.html"><span class="symbol">✨</span><h3>Arrival Terminal</h3><p>Begin in the Grand Portal Atrium and choose your first destination.</p><span class="open">ARRIVE AT INFINITY ↗</span></a>
+<a class="tile" href="events.html"><span class="symbol">🎆</span><h3>Shows & Events</h3><p>Discover entertainment concepts and add show moments to your day.</p><span class="open">SEE WHAT'S ON ↗</span></a>
+<a class="tile" href="infinity-guest-help-desk.html"><span class="symbol">🛟</span><h3>Guest Help Desk</h3><p>Search answers, prepare a lost-item note and keep private support reminders.</p><span class="open">FIND GUEST HELP ↗</span></a>
+<a class="tile" href="guest-services.html"><span class="symbol">💫</span><h3>Guest Services</h3><p>Find help, wayfinding and guest-support concepts in one directory.</p><span class="open">GET GUEST HELP ↗</span></a>
+<a class="tile" href="infinity-living-park.html"><span class="symbol">🤝</span><h3>Friends & Shared Worlds</h3><p>Preview social plaza features and privacy-first shared-world concepts.</p><span class="open">EXPLORE TOGETHER ↗</span></a>
+<a class="tile" href="guest-experience.html"><span class="symbol">🏛️</span><h3>Guest Experience Center</h3><p>Return to the complete visitor information hub.</p><span class="open">OPEN GUEST CENTER ↗</span></a>
+</section>
+<section class="panel" style="margin-top:20px"><p class="eyebrow">A NOTE FROM THE INFINITY TEAM</p><h2>One portal. Four parks. A thousand ways to dream.</h2><p class="muted">This guest app connects the existing Kaevoryn visitor prototypes. It does not create real-time park operations or a shared online account. Your itinerary and passport remain separate browser features for now; this dashboard reads their saved progress without changing it.</p></section>
+</main>
+<footer class="site-footer"><div class="container"><p>© Kaevoryn Studios · Imagination Made Possible</p><p><a href="index.html">Home</a> · <a href="parks.html">Parks</a> · <a href="guest-services.html">Guest Services</a></p></div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const PROFILE_KEY='kaevorynInfinityGuestProfile.v1';
+const JOURNEY_KEY='kaevorynInfinityJourney';
+const PASSPORT_KEY='kaevorynInfinityPassport.v1';
+let profile={name:''};
+try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{"name":""}')||{name:''};}catch(e){}
+$('guestName').value=profile.name||'';
+function greet(){const name=(profile.name||'').trim();$('welcomeTitle').textContent=name?'Welcome, '+name+'.':'Welcome, Dreamer.';$('welcomeCopy').textContent=name?'Your Infinity journey is ready, '+name+'. Choose a destination and let the day unfold.':'Your next discovery is waiting. Choose a destination and let the day unfold.';}
+$('saveName').addEventListener('click',()=>{profile.name=$('guestName').value.trim().slice(0,28);try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));$('profileStatus').textContent='Your display name is saved in this browser.';}catch(e){$('profileStatus').textContent='Browser storage is unavailable; your name will not persist.';}greet();});
+$('resetName').addEventListener('click',()=>{profile.name='';$('guestName').value='';try{localStorage.removeItem(PROFILE_KEY);}catch(e){}$('profileStatus').textContent='Display name cleared.';greet();});
+function renderTimeline(stops,plan){
+const target=$('dayTimeline');if(!target)return;
+if(!stops.length){target.innerHTML='<p class="muted">Your timeline will appear here after you add stops to your day.</p>';return;}
+const start=(plan&&plan.start)||'09:00',parts=start.split(':').map(Number);let clock=(parts[0]||9)*60+(parts[1]||0),previous=null,rows='';
+const parks={kingdoms:'Kingdoms',beyond:'Beyond',afterdark:'Afterdark',wilds:'Wilds',all:'Shared'};
+stops.slice(0,8).forEach(s=>{
+if(previous&&s.park&&previous!==s.park&&s.park!=='all'&&previous!=='all')clock+=Math.max(0,Math.min(180,Number(plan.hopBuffer)||20));
+const time=String(Math.floor(clock/60)%24).padStart(2,'0')+':'+String(clock%60).padStart(2,'0');
+const duration=Math.max(5,Math.min(360,Number(s.duration)||20));
+const name=String(s.name||'Personal stop').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+rows+='<div class="timeline-row"><div class="timeline-time">'+time+'</div><div class="timeline-card"><strong>'+name+'</strong><small>'+(parks[s.park]||'Personal stop')+' · '+duration+' min</small></div></div>';
+clock+=duration;if(s.park&&s.park!=='all')previous=s.park;
+});
+target.innerHTML=rows+(stops.length>8?'<p class="muted">+'+(stops.length-8)+' more stops continue in your full itinerary.</p>':'');
+}
+function refresh(){
+let plan=null;try{plan=JSON.parse(localStorage.getItem(JOURNEY_KEY)||'null');}catch(e){}
+const stops=plan&&Array.isArray(plan.stops)?plan.stops:[];
+const parks=[...new Set(stops.map(s=>s.park).filter(p=>p&&p!=='all'))];
+$('stopCount').textContent=stops.length;$('parkCount').textContent=parks.length;
+$('journeySummary').textContent=stops.length?'Your saved plan'+(plan.date?' for '+plan.date:'')+' is ready. '+(plan.partyName?'Party: '+plan.partyName+'. ':'')+'Your itinerary is stored in this browser.':'Your saved itinerary will appear here when you build it in the Journey Planner.';
+renderTimeline(stops,plan);
+$('journeyPreview').innerHTML=stops.slice(0,4).map(s=>'<div class="journey-stop"><span>'+String(s.name||'Personal stop').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</span><small>'+(Number(s.duration)||0)+' min</small></div>').join('');
+if(stops.length>4){const more=document.createElement('p');more.className='muted';more.textContent='+'+(stops.length-4)+' more planned stops';$('journeyPreview').append(more);}
+let passport={stamps:[]};try{passport=JSON.parse(localStorage.getItem(PASSPORT_KEY)||'{"stamps":[]}')||passport;}catch(e){}
+const count=Array.isArray(passport.stamps)?passport.stamps.length:0;
+$('stampCount').textContent=count;$('passportProgress').textContent=count+' of 16 discoveries';$('passportBar').style.width=Math.min(100,count/16*100)+'%';
+$('passportBadges').textContent=count===0?'Your unlocked badges will show here.':count>=16?'Grand Explorer status achieved!':count>=8?'Keepsake Collector progress is underway.':count>=4?'Curious Soul progress is underway.':'First steps on your explorer journey.';
+}
+greet();refresh();window.addEventListener('storage',refresh);
+})();
+</script>
+<nav class="my-infinity-tabbar" aria-label="My Infinity app navigation">
+<a href="#main-content" aria-current="page"><span class="tab-icon" aria-hidden="true">⌂</span><span>HOME</span></a>
+<a href="interactive-maps.html"><span class="tab-icon" aria-hidden="true">🗺️</span><span>MAPS</span></a>
+<a href="infinity-guest-journey.html"><span class="tab-icon" aria-hidden="true">🧭</span><span>MY DAY</span></a>
+<a href="infinity-ticket-wallet.html"><span class="tab-icon" aria-hidden="true">🎟️</span><span>TICKETS</span></a>
+<a href="#guest-profile"><span class="tab-icon" aria-hidden="true">👤</span><span>PROFILE</span></a>
+</nav>
+<script src="./infinity-pwa.js"></script>
+</body></html>
