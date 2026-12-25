@@ -81,6 +81,29 @@ with local_site() as url, sync_playwright() as p:
         require("Your chosen path: World Builder" in page.locator("#selected-path").inner_text(), f"{label}: contact page acknowledges the selected path")
         require("World%20Builder" in page.locator("#contact-email").get_attribute("href"), f"{label}: contact email is prefilled for the selected path")
         page.close()
+    # Exercise the Infinity Passport collection, celebration, badge unlocks, and persistence.
+    passport = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+    passport_errors = []
+    passport.on("pageerror", lambda error: passport_errors.append(str(error)))
+    passport.add_init_script("""if (!localStorage.getItem('kaevoryn.infinityPassport.v1')) localStorage.setItem('kaevoryn.infinityPassport.v1', JSON.stringify({stamps:['kingdoms-entry','citadel','lantern-lake','starlight','whispering-ruins']}));""")
+    passport.goto(url+"infinity-passport.html", wait_until="networkidle")
+    require(passport.locator("#progressText").inner_text() == "5 of 16 stamps collected.", "Infinity Passport restores an existing five-stamp collection")
+    require(passport.locator("#badgeCount").inner_text() == "3", "Infinity Passport calculates the three already-earned badges")
+    passport.locator(".stamp button").filter(has_text="Collect stamp").first.click()
+    require(passport.locator("#progressText").inner_text() == "6 of 16 stamps collected.", "collecting a stamp updates passport progress")
+    require(passport.locator("#stampCelebration").is_visible(), "collecting a stamp opens the celebration")
+    require("Portal Plaza" in passport.locator("#celebrationTitle").inner_text(), "celebration identifies the newly collected destination")
+    passport.locator("#closeCelebration").click()
+    require(passport.locator("#stampCelebration").is_hidden(), "guest can dismiss the stamp celebration")
+    passport.reload(wait_until="networkidle")
+    require(passport.locator("#progressText").inner_text() == "6 of 16 stamps collected.", "new passport stamp persists after reload")
+    require(passport.locator("#achievementSummary strong").inner_text() == "Next milestone: World Hopper", "achievement gallery points to the next milestone")
+    passport.locator(".stamp[data-stamp=\"afterdark-entry\"] button").click()
+    passport.locator("#closeCelebration").click()
+    passport.locator(".stamp[data-stamp=\"wilds-entry\"] button").click()
+    require("World Hopper" in passport.locator("#celebrationDescription").inner_text(), "collecting across all four parks celebrates the World Hopper badge")
+    require(not passport_errors, f"Infinity Passport has no uncaught browser errors: {passport_errors}")
+    passport.close()
     # Exercise the connected MY INFINITY guest tools at a phone-sized viewport.
     qa = browser.new_page(viewport={"width":390,"height":844}, accept_downloads=True)
     qa.add_init_script("""(() => {
@@ -126,6 +149,7 @@ with local_site() as url, sync_playwright() as p:
         "mimeType":"application/json",
         "buffer":b'{"format":"MY-INFINITY-GUEST-BACKUP","version":1,"records":{"kaevorynInfinityGuestReminders.v1":[{"title":"Restored reminder","when":"","note":""}]}}'
     })
+    qa.wait_for_function("document.querySelector('#preview').innerText.includes('Guest personal reminders')")
     require("Guest personal reminders" in qa.locator("#preview").inner_text(), "backup restore previews the included reminder section")
     require(qa.locator("#restoreBtn").is_disabled(), "backup restore remains disabled before explicit confirmation")
     qa.locator("#replaceConfirm").check()
