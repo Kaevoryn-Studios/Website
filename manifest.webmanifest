@@ -1,0 +1,24 @@
+{
+  "name": "MY INFINITY — Kaevoryn Parks",
+  "short_name": "My Infinity",
+  "description": "Your personal companion for the four Kaevoryn parks.",
+  "start_url": "./infinity-guest-app.html?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080b19",
+  "theme_color": "#080b19",
+  "categories": [
+    "travel",
+    "entertainment",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./infinity-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
