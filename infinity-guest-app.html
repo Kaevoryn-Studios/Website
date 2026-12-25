@@ -126,7 +126,7 @@ $('resetName').addEventListener('click',()=>{profile.name='';$('guestName').valu
 function renderTimeline(stops,plan){
 const target=$('dayTimeline');if(!target)return;
 if(!stops.length){target.innerHTML='<p class="muted">Your timeline will appear here after you add stops to your day.</p>';return;}
-const start=(plan&&plan.startTime)||'09:00',parts=start.split(':').map(Number);let clock=(parts[0]||9)*60+(parts[1]||0),previous=null,rows='';
+const start=(plan&&plan.start)||'09:00',parts=start.split(':').map(Number);let clock=(parts[0]||9)*60+(parts[1]||0),previous=null,rows='';
 const parks={kingdoms:'Kingdoms',beyond:'Beyond',afterdark:'Afterdark',wilds:'Wilds',all:'Shared'};
 stops.slice(0,8).forEach(s=>{
 if(previous&&s.park&&previous!==s.park&&s.park!=='all'&&previous!=='all')clock+=Math.max(0,Math.min(180,Number(plan.hopBuffer)||20));
