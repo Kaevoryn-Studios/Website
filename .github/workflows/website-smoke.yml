@@ -11,6 +11,7 @@ on:
       - "projects/**"
       - "scripts/website_smoke_test.py"
       - "scripts/website_browser_test.py"
+      - "scripts/my_infinity_backup_test.py"
       - ".github/workflows/website-smoke.yml"
       - "sitemap.xml"
   workflow_dispatch:
@@ -47,4 +48,6 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
       - name: Run responsive browser checks
-        run: python scripts/website_browser_test.py
+        run: |
+          python scripts/website_browser_test.py
+          python scripts/my_infinity_backup_test.py
