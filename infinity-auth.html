@@ -30,6 +30,7 @@
   </div>
   <div class="note" style="margin-top:14px"><p id="accountStatus" role="status" aria-live="polite">Online accounts are optional. Email verification may be required before your first sign-in.</p><p id="signedInAs" hidden></p></div>
   <div id="cloudControls" hidden>
+    <div class="actions" style="margin:12px 0 18px"><a class="action" id="enterMyInfinity" href="infinity-guest-app.html">Enter MY INFINITY ↗</a></div>
     <label for="accountNewPassword">NEW PASSWORD (AFTER RESET LINK)</label><input id="accountNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
     <div class="actions"><button class="action secondary" id="updatePassword" type="button">Save New Password</button></div>
     <label for="profileDisplayName">PROFILE DISPLAY NAME</label><input id="profileDisplayName" type="text" maxlength="60" placeholder="Your display name">
@@ -88,7 +89,7 @@ $('signIn').addEventListener('click',async()=>{
  const email=$('accountEmail').value.trim(),password=$('accountPassword').value;
  if(!email||!password){status('Enter your email and password to sign in.');return;}
  $('signIn').disabled=true;status('Signing in securely…');
- try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;renderSession(data.session);status('Welcome back. Your account is signed in.');}
+ try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;renderSession(data.session);status('Welcome back. Your account is signed in. Open MY INFINITY to enter your park companion.');}
  catch(e){status(e.message||'Sign-in failed. Check your details and email verification.');}
  finally{$('signIn').disabled=false;}
 });
