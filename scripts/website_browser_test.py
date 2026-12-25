@@ -232,5 +232,6 @@ with local_site() as url, sync_playwright() as p:
     require(wilds.locator("#vr").count() == 1, "Walkable Wilds includes a headset VR control")
     require(not wilds_errors, f"Walkable Wilds has no uncaught browser errors during startup: {wilds_errors}")
     wilds.close()
-\n    browser.close()
+
+    browser.close()
 print("Multi-page browser checks completed.")
