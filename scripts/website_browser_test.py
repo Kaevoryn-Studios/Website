@@ -80,14 +80,16 @@ with local_site() as url, sync_playwright() as p:
         page.close()
     # Exercise the connected MY INFINITY guest tools at a phone-sized viewport.
     qa = browser.new_page(viewport={"width":390,"height":844}, accept_downloads=True)
-    qa.add_init_script("""() => {
+    qa.add_init_script("""(() => {
+        if (localStorage.getItem("__myInfinityQaSeeded")) return;
+        localStorage.setItem("__myInfinityQaSeeded", "1");
         localStorage.setItem("kaevorynInfinityGuestProfile.v1", JSON.stringify({name:"Dreamer QA"}));
-        localStorage.setItem("kaevorynInfinityJourney", JSON.stringify({startTime:"09:15",hopBuffer:30,stops:[
+        localStorage.setItem("kaevorynInfinityJourney", JSON.stringify({start:"09:15",hopBuffer:30,stops:[
             {name:"Golden Gateway",park:"kingdoms",duration:45},
             {name:"Portal Breaker",park:"beyond",duration:30}
         ]}));
         localStorage.setItem("kaevorynInfinityGuestReminders.v1", JSON.stringify([]));
-    }""")
+    })();""")
     page_errors = []
     qa.on("pageerror", lambda error: page_errors.append(str(error)))
     qa.goto(url+"infinity-guest-app.html", wait_until="networkidle")
