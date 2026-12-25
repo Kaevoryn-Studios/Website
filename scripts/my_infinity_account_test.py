@@ -59,7 +59,7 @@ with local_site() as url, sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda error:errors.append(str(error)))
     page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm",
-               lambda route:route.fulfill(status=200,content_type="application/javascript",body=MOCK))
+               lambda route:route.fulfill(status=200,content_type="application/javascript",headers={"Access-Control-Allow-Origin":"*"},body=MOCK))
     page.goto(url+"infinity-auth.html",wait_until="networkidle")
     require(page.locator("#createAccount").count()==1,"account registration control is present")
     require(page.locator("#signIn").count()==1,"sign-in control is present")
