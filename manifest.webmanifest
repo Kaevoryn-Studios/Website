@@ -23,6 +23,19 @@
   ],
   "shortcuts": [
     {
+      "name": "Account & Family Center",
+      "short_name": "Account",
+      "description": "Open your MY INFINITY guest identity and family hub",
+      "url": "./infinity-account-center.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
       "name": "Live Park Companion",
       "short_name": "Companion",
       "description": "Open your connected guest day dashboard",
