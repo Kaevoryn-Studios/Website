@@ -203,6 +203,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Guest Help Desk",
+      "short_name": "Help Desk",
+      "description": "Find answers and organize guest-support reminders",
+      "url": "./infinity-guest-help-desk.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
