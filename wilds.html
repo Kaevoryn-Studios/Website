@@ -264,6 +264,25 @@ landSign('RESTROOMS',64,13,'#b7e6c0');
 lamp(-53,28);lamp(53,28);
 discovery('FIRST AID STATION',-64,22,'A staffed guest-care building beside the central loop, ready for anyone who needs assistance.');
 discovery('GUEST RESTROOMS',64,22,'Convenient guest facilities just off the central plaza loop.');
+/* A concealed, staff-only service access point: a surface detail, not an explorable tunnel. */
+box(-48,2.4,68,.75,4.8,1.5,m.temple,true);
+box(-44,2.4,68,.75,4.8,1.5,m.temple,true);
+box(-46,5.0,68,4.7,.8,1.5,m.temple,true);
+box(-46,2.0,67.18,3.25,4.0,.22,m.iron,true);
+box(-46,2.0,67.02,.12,3.7,.08,m.gold,false);
+box(-44.85,2.0,67.02,.12,3.7,.08,m.gold,false);
+var accessPlateCanvas=document.createElement('canvas');
+accessPlateCanvas.width=512;accessPlateCanvas.height=112;
+var accessPlateCtx=accessPlateCanvas.getContext('2d');
+accessPlateCtx.fillStyle='#14251d';accessPlateCtx.fillRect(0,0,512,112);
+accessPlateCtx.strokeStyle='#d5bd7d';accessPlateCtx.lineWidth=7;accessPlateCtx.strokeRect(5,5,502,102);
+accessPlateCtx.fillStyle='#f0d99e';accessPlateCtx.font='bold 34px system-ui';accessPlateCtx.textAlign='center';accessPlateCtx.textBaseline='middle';accessPlateCtx.fillText('STAFF ONLY · SERVICE ACCESS',256,57);
+var accessPlateTexture=new THREE.CanvasTexture(accessPlateCanvas);accessPlateTexture.colorSpace=THREE.SRGBColorSpace;
+var accessPlate=new THREE.Mesh(new THREE.PlaneGeometry(5.2,1.15),new THREE.MeshBasicMaterial({map:accessPlateTexture,transparent:true}));
+accessPlate.position.set(-46,6.0,67.15);scene.add(accessPlate);
+var accessLamp=light(-46,5.2,65.7,'#8de0bd',.45,8);
+tree(-52,69,.9,1);tree(-40,69,.85,2);
+discovery('RESTRICTED SERVICE ACCESS',-46,68,'This discreet door marks the proposed Wilds connection to the Infinity Underground staff network. It is locked and not a guest entrance. The underground routes remain a planning concept; there is no tunnel to enter yet.');
 themedDetails();
 /* Scenic edges and boundary walls/fences. */
 fence(-200,-200,400,'x');fence(-200,200,400,'x');fence(-200,-200,400,'z');fence(200,-200,400,'z');
