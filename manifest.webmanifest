@@ -138,6 +138,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Interactive Park Map",
+      "short_name": "Park Map",
+      "description": "Explore the four interactive park maps",
+      "url": "./infinity-interactive-park-map.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
