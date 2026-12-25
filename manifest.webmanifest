@@ -151,6 +151,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Wait Times & Virtual Queue",
+      "short_name": "Queues",
+      "description": "Explore attraction status and virtual queue preview",
+      "url": "./infinity-queue-center.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
