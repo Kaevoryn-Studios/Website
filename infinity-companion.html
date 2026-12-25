@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1c">
+<meta name="description" content="Your Kaevoryn Studios park companion: explore maps, plan your day, discover attractions and shows, and open your Infinity Passport.">
+<title>Infinity Companion — Kaevoryn Studios</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.companion{--glow:#8cecff;max-width:1160px;margin:auto;padding:28px 20px 80px;color:#f4f7ff}
+.companion .app-hero{position:relative;overflow:hidden;padding:clamp(30px,6vw,65px);border:1px solid #8cecff44;border-radius:26px;background:radial-gradient(ellipse at 80% 0%,#9c78ff30,transparent 42%),radial-gradient(ellipse at 0% 100%,#42d8ee18,transparent 45%),linear-gradient(135deg,#101a35,#101024 70%);text-align:left}
+.companion .eyebrow{font-size:10px;font-weight:900;letter-spacing:2.5px;color:#9beaff}
+.companion h1{font-size:clamp(38px,7vw,72px);line-height:1;letter-spacing:-.05em;margin:12px 0;background:linear-gradient(100deg,#fff,#8cecff 48%,#c6a7ff 80%,#ffe4a5);color:transparent;background-clip:text;-webkit-background-clip:text}
+.companion p{color:#b9c5dc;line-height:1.65}
+.companion .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.companion a.action,.companion button.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border:1px solid #8cecff66;border-radius:12px;background:#142447;color:#f5fbff;text-decoration:none;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.companion a.action.primary{background:linear-gradient(110deg,#23607a,#55418b);border-color:#b2eaffaa}
+.companion .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:35px 0 15px}
+.companion h2{font-size:clamp(22px,4vw,31px);margin:0}
+.companion .section-head p{margin:4px 0 0;font-size:12px}
+.companion .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.companion .tile,.companion .panel{padding:18px;border:1px solid #91a8e33b;border-radius:17px;background:linear-gradient(145deg,#121c34,#0c1225)}
+.companion .tile{display:flex;flex-direction:column;min-height:150px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.companion .tile:hover{transform:translateY(-3px);border-color:#8cecff88}
+.companion .tile .symbol{font-size:25px}
+.companion .tile strong{margin:12px 0 5px;font-size:14px}
+.companion .tile small{color:#aebbd3;line-height:1.5}
+.companion .planner{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.companion label{display:block;margin:10px 0 6px;color:#cbd7ed;font-size:11px;font-weight:800;letter-spacing:.06em}
+.companion select,.companion input[type=text]{width:100%;min-height:43px;padding:10px 12px;border:1px solid #8299c455;border-radius:10px;background:#080f20;color:#fff;font:inherit}
+.companion .checklist{display:grid;gap:9px;margin:13px 0}
+.companion .task{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid #ffffff1c;border-radius:11px;background:#090f20}
+.companion .task input{width:18px;height:18px;accent-color:#8cecff;flex:none;margin-top:1px}
+.companion .task span{font-size:13px;line-height:1.45}
+.companion .task.done span{text-decoration:line-through;color:#8290a9}
+.companion .progress{height:8px;overflow:hidden;border-radius:99px;background:#ffffff18;margin:10px 0}
+.companion .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#73e7ff,#b99aff,#ffe19a);transition:width .2s}
+.companion .schedule{display:grid;gap:9px}
+.companion .event{display:grid;grid-template-columns:85px 1fr;gap:12px;padding:13px;border:1px solid #ffffff1d;border-radius:12px;background:#090f20}
+.companion .event time{color:#9beaff;font-weight:900;font-size:12px}
+.companion .event strong{font-size:13px}
+.companion .event small{display:block;margin-top:4px;color:#9eacc5;font-size:11px}
+.companion .disclaimer{padding:12px 14px;border:1px solid #e9ca7655;border-radius:12px;background:#e9ca760d;color:#f1dfb3;font-size:11px;line-height:1.6}
+.companion .bottom-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.companion .statusline{font-size:11px;color:#9beaff;min-height:18px}
+@media(max-width:800px){.companion .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.companion .planner{grid-template-columns:1fr}}
+@media(max-width:440px){.companion{padding-inline:13px}.companion .quick-grid{gap:8px}.companion .tile{padding:14px;min-height:142px}.companion .event{grid-template-columns:70px 1fr}}
+@media(prefers-reduced-motion:reduce){.companion *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="nav-wrap">
+<a class="brand" href="index.html" aria-label="Kaevoryn Studios home"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a>
+<nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="interactive-maps.html">PARK MAPS</a><a href="guest-services.html">GUEST SERVICES</a><a href="infinity-passport.html">INFINITY PASSPORT</a><a href="shows.html">SHOWS</a></nav>
+</div></header>
+<main id="main-content" class="companion">
+<section class="app-hero">
+<p class="eyebrow">YOUR PARK DAY · ONE PLACE</p>
+<h1>INFINITY<br>COMPANION</h1>
+<p>Your pocket guide to the Kaevoryn worlds. Explore the parks, build a day plan, find show information, and keep your discoveries close.</p>
+<div class="hero-actions"><a class="action primary" href="interactive-maps.html">✧ OPEN PARK MAP</a><a class="action" href="infinity-passport.html">✦ MY PASSPORT</a></div>
+</section>
+<div class="section-head"><div><h2>YOUR PARK TOOLKIT</h2><p>Quick access to the places you'll use most.</p></div></div>
+<section class="quick-grid" aria-label="Park companion links">
+<a class="tile" href="interactive-maps.html"><span class="symbol">🗺️</span><strong>Interactive maps</strong><small>Find your way around the park worlds.</small></a>
+<a class="tile" href="attractions.html"><span class="symbol">🎢</span><strong>Attractions</strong><small>Browse experiences and adventures.</small></a>
+<a class="tile" href="shows.html"><span class="symbol">🎭</span><strong>Shows & entertainment</strong><small>Explore the live entertainment program.</small></a>
+<a class="tile" href="guest-services.html"><span class="symbol">✨</span><strong>Guest services</strong><small>Helpful information and visitor support.</small></a>
+<a class="tile" href="wilds.html"><span class="symbol">🌿</span><strong>Kaevoryn Wilds</strong><small>Enter the walkable 3D park experience.</small></a>
+<a class="tile" href="parks.html"><span class="symbol">🏰</span><strong>All parks</strong><small>Choose a destination to explore.</small></a>
+<a class="tile" href="infinity-passport.html"><span class="symbol">🎟️</span><strong>Infinity Passport</strong><small>Collect stamps and track discoveries.</small></a>
+<a class="tile" href="events.html"><span class="symbol">🌟</span><strong>Special events</strong><small>See seasonal and featured experiences.</small></a>
+</section>
+<div class="section-head"><div><h2>BUILD YOUR PARK DAY</h2><p>Your plan is saved on this device in this browser.</p></div></div>
+<section class="planner">
+<div class="panel">
+<h3>Make it your day</h3>
+<label for="parkChoice">DESTINATION</label>
+<select id="parkChoice"><option>Kaevoryn Wilds</option><option>Enchanted Kingdom</option><option>Sea of Wonders</option><option>Worlds Beyond</option></select>
+<label for="planName">PLAN NAME</label>
+<input id="planName" type="text" maxlength="48" placeholder="My day at Kaevoryn">
+<p class="statusline" id="saveStatus" aria-live="polite">Your itinerary is stored locally on this device.</p>
+<div class="bottom-links"><button class="action primary" id="savePlan" type="button">SAVE MY PLAN</button><button class="action" id="clearPlan" type="button">CLEAR CHECKLIST</button></div>
+</div>
+<div class="panel">
+<h3>Today's adventure checklist</h3>
+<p class="statusline" id="progressText" aria-live="polite">0 of 6 planned</p><div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="checklist" id="checklist">
+<label class="task"><input type="checkbox" value="Explore the park map"><span>Explore the park map</span></label>
+<label class="task"><input type="checkbox" value="Choose a must-do attraction"><span>Choose a must-do attraction</span></label>
+<label class="task"><input type="checkbox" value="Find a show to enjoy"><span>Find a show to enjoy</span></label>
+<label class="task"><input type="checkbox" value="Take a break and visit guest services"><span>Take a break and visit guest services</span></label>
+<label class="task"><input type="checkbox" value="Discover a new park location"><span>Discover a new park location</span></label>
+<label class="task"><input type="checkbox" value="Collect an Infinity Passport stamp"><span>Collect an Infinity Passport stamp</span></label>
+</div>
+</div>
+</section>
+<div class="section-head"><div><h2>SHOWTIME GUIDE</h2><p>Start with the official entertainment directory.</p></div><a class="action" href="shows.html">OPEN SHOWS</a></div>
+<section class="panel">
+<p>Show schedules and availability can change. This companion links to the park's show directory rather than inventing live performance times.</p>
+<div class="schedule">
+<div class="event"><time>SHOWS</time><div><strong>Explore current show listings</strong><small>Open the entertainment directory for program details.</small></div></div>
+<div class="event"><time>EVENTS</time><div><strong>Discover special experiences</strong><small>Check featured and seasonal events.</small></div></div>
+</div>
+<p class="disclaimer">Planning preview: real-time attraction wait times, ticketing, reservations, push notifications, and cross-device account sync are not connected yet. Your checklist is saved only in this browser on this device.</p>
+</section>
+<div class="bottom-links"><a class="action primary" href="interactive-maps.html">OPEN THE MAP</a><a class="action" href="infinity-passport.html">VIEW PASSPORT</a><a class="action" href="guest-services.html">GUEST HELP</a></div>
+</main>
+<script>
+(function(){
+'use strict';
+var key='kaevoryn.infinityCompanion.plan.v1';
+var checks=Array.from(document.querySelectorAll('#checklist input[type="checkbox"]'));
+var park=document.getElementById('parkChoice'),name=document.getElementById('planName'),status=document.getElementById('saveStatus');
+function paint(){var done=checks.filter(function(x){return x.checked}).length;document.getElementById('progressText').textContent=done+' of '+checks.length+' planned';document.getElementById('progressBar').style.width=(done/checks.length*100)+'%';checks.forEach(function(x){x.closest('.task').classList.toggle('done',x.checked)});}
+function load(){try{var saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){if(saved.park)park.value=saved.park;if(saved.name)name.value=saved.name;checks.forEach(function(x){x.checked=Array.isArray(saved.tasks)&&saved.tasks.includes(x.value)});status.textContent='Your saved park-day plan has been restored.'}}catch(e){status.textContent='Local plan storage is unavailable in this browser.'}paint();}
+function save(){try{localStorage.setItem(key,JSON.stringify({park:park.value,name:name.value,tasks:checks.filter(function(x){return x.checked}).map(function(x){return x.value}),updatedAt:new Date().toISOString()}));status.textContent='Saved on this device · '+park.value+'.';}catch(e){status.textContent='Could not save locally. Check browser storage settings.'}}
+checks.forEach(function(x){x.addEventListener('change',function(){paint();save()})});
+park.addEventListener('change',save);name.addEventListener('change',save);
+document.getElementById('savePlan').addEventListener('click',save);
+document.getElementById('clearPlan').addEventListener('click',function(){checks.forEach(function(x){x.checked=false});paint();save();status.textContent='Checklist cleared. Your destination and plan name remain saved.'});
+load();
+})();
+</script>
+</body>
+</html>
