@@ -52,6 +52,17 @@
 .infinity-app .notice-center p{margin:0;color:#c1cce0;font-size:11px;line-height:1.55}
 @media(max-width:760px){.infinity-app .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.infinity-app .notice-center{align-items:flex-start;flex-direction:column}}
+
+/* MOBILE WIDTH REPAIR — keep the companion canvas tied to the actual device viewport. */
+html,body{width:100%;max-width:100%;min-width:0}
+body{overflow-x:clip}
+main.infinity-app{display:block;width:100vw;max-width:1160px;min-width:0;margin-left:auto;margin-right:auto;padding-left:clamp(14px,3vw,24px);padding-right:clamp(14px,3vw,24px)}
+.infinity-app,.infinity-app *{min-width:0}
+.infinity-app .tile-grid,.infinity-app .quick-grid,.infinity-app .park-strip,.infinity-app .dashboard-grid{width:100%;max-width:100%}
+.infinity-app .tile,.infinity-app .panel,.infinity-app .park{overflow-wrap:anywhere}
+.infinity-app .tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){main.infinity-app{width:100vw;max-width:100vw}.infinity-app .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.infinity-app .tile-grid{grid-template-columns:minmax(0,1fr)}.infinity-app .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="parks.html">PARKS</a><a href="infinity-guest-app.html" aria-current="page">MY INFINITY</a><a href="infinity-arrival-terminal.html">ARRIVAL</a><a href="infinity-guest-journey.html">JOURNEY PLANNER</a><a href="infinity-world-directory.html">WORLD DIRECTORY</a><a href="infinity-passport.html">PASSPORT</a></nav></div></header>
