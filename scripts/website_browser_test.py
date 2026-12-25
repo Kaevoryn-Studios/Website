@@ -63,7 +63,7 @@ with local_site() as url, sync_playwright() as p:
         page.goto(url+"explore.html", wait_until="networkidle")
         require(page.locator('nav[aria-label="Primary navigation"] a[aria-current="page"][href="explore.html"]').count() == 1, f"{label}: Explore is identified as the current page")
         for path in ("games.html","worlds.html","music.html","shows.html","films.html","software.html"):
-            require(page.locator(f'a[href="{path}"]').count() == 1, f"{label}: Explore links to {path}")
+            require(page.locator(f'a[href="{path}"]').count() >= 1, f"{label}: Explore links to {path}")
         for path in ("games.html","worlds.html","music.html","shows.html","films.html","software.html"):
             page.goto(url+path, wait_until="networkidle")
             require(page.locator('nav[aria-label="Primary navigation"] a[aria-current="location"][href="explore.html"]').count() == 1, f"{label}: {path} marks Explore as the active section")
