@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b19">
+<meta name="description" content="Back up and restore your MY INFINITY guest plans on your own device.">
+<link rel="stylesheet" href="site.css"><title>MY INFINITY — Data Backup & Restore</title>
+<style>
+.backup{max-width:1000px;margin:auto;padding:34px 22px 120px;color:#f4f5ff}.backup .eyebrow{color:#9cecff;font-size:10px;font-weight:900;letter-spacing:1.8px}.backup h1{font-size:clamp(36px,7vw,68px);line-height:1;background:linear-gradient(100deg,#fff,#8feaff,#c5a4ff);color:transparent;background-clip:text}.backup .intro,.backup p{color:#bdc9dc;font-size:13px;line-height:1.7}.backup .panel{margin:16px 0;padding:clamp(17px,3vw,25px);border:1px solid #8cecff35;border-radius:19px;background:linear-gradient(145deg,#111a30ee,#17122add)}.backup h2{font-size:20px;margin:0 0 8px}.backup .warning{padding:14px;border:1px solid #f0ce7a66;border-radius:13px;background:#f0ce7a10;color:#f8e8bf;font-size:12px;line-height:1.7}.backup .actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.backup button,.backup .action{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 16px;border:1px solid #8cecff66;border-radius:999px;background:linear-gradient(100deg,#16627a,#6546a0);color:#fff;font-size:10px;font-weight:900;text-decoration:none;cursor:pointer}.backup button.secondary,.backup .action.secondary{background:#101a30}.backup button:disabled{opacity:.45;cursor:not-allowed}.backup label{display:flex;gap:9px;align-items:flex-start;margin:10px 0;color:#dce8f8;font-size:12px;line-height:1.5}.backup input[type=checkbox]{accent-color:#8cecff;margin-top:2px}.backup input[type=file]{display:block;width:100%;margin:14px 0;color:#cbd8ea}.backup .status{min-height:22px;color:#a8edff;font-size:12px;margin-top:10px}.backup .records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.backup .record{padding:12px;border:1px solid #ffffff20;border-radius:12px;background:#0b1428}.backup .record strong{display:block;font-size:11px;color:#fff;overflow-wrap:anywhere}.backup .record small{display:block;color:#9fb2cc;font-size:10px;margin-top:4px}.backup .empty{padding:16px;border:1px dashed #8cecff55;border-radius:12px;color:#aebed4;font-size:12px}.backup button:focus-visible,.backup a:focus-visible,.backup input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:650px){.backup .records{grid-template-columns:1fr}}
+</style>
+</head>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="infinity-auth.html">MY INFINITY ACCESS</a><a href="infinity-account-center.html">GUEST PROFILE</a><a href="infinity-data-backup.html" aria-current="page">DATA BACKUP</a></nav></div></header>
+<main class="backup" id="main-content">
+<p class="eyebrow">MY INFINITY · YOUR PLANS BELONG TO YOU</p>
+<h1>BACK UP YOUR<br>ADVENTURE.</h1>
+<p class="intro">Save a private copy of supported MY INFINITY guest data, or restore a previous backup on this device. This is a safety bridge while guest mode remains local-first and before optional secure cloud accounts are connected.</p>
+<div class="warning"><strong>Important privacy note:</strong> A backup file may contain your display name, itinerary, family roster and preferences. It is not encrypted. Keep it somewhere private, do not share it publicly, and do not include passwords, payment details, ticket credentials, identity documents or sensitive personal information.</div>
+<section class="panel">
+<h2>What is saved on this device?</h2><p>This page checks only the supported MY INFINITY browser-storage records listed below. It does not upload or transmit anything.</p>
+<div class="records" id="localRecords"><div class="empty">Checking this browser…</div></div>
+<div class="actions"><button id="refresh" class="secondary" type="button">Refresh local records</button><button id="export" type="button">Download my backup</button></div>
+<div class="status" id="exportStatus" role="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>Restore a backup</h2><p>Choose a backup JSON file created by MY INFINITY. You will see its contents before anything changes. Existing records are protected by default.</p>
+<input id="backupFile" type="file" accept=".json,application/json" aria-label="Choose a MY INFINITY backup file">
+<div id="preview" class="empty" aria-live="polite">No backup selected yet.</div>
+<label><input id="overwrite" type="checkbox"> I understand that restoring selected records will replace matching saved records already on this device.</label>
+<div class="actions"><button id="restore" type="button" disabled>Restore selected records</button></div>
+<div class="status" id="restoreStatus" role="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>What this does — and doesn't do</h2>
+<p><strong>Does:</strong> create a downloadable copy and let you deliberately restore supported local records.</p>
+<p><strong>Does not:</strong> create an online account, sync devices, invite family members, verify tickets, or upload your backup to Kaevoryn Studios. Real registration and cloud sync still require a separately configured identity provider and trusted backend.</p>
+<div class="actions"><a class="action secondary" href="infinity-auth.html">Back to MY INFINITY access ↗</a><a class="action secondary" href="infinity-account-center.html">Guest profile ↗</a><a class="action secondary" href="infinity-guest-app.html">Open park companion ↗</a></div>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><p>© Kaevoryn Studios · Imagination Made Possible</p></div></footer>
+<script>
+(function(){
+'use strict';
+const APP='MY INFINITY',VERSION=1;
+const KEYS=[
+['kaevorynInfinityGuestProfile.v1','Guest profile'],
+['kaevorynInfinityJourney','Journey planner'],
+['kaevoryn.infinityPassport.v1','Infinity Passport'],
+['kaevorynInfinityParty.v1','Family & Friends roster'],
+['kaevorynInfinityVacationDraft.v1','Vacation planner'],
+['kaevorynInfinityLiveFavorites.v1','Saved entertainment'],
+['kaevoryn.infinityCompanion.plan.v1','Companion plan'],
+['kaevoryn.infinityExperiencePlan.v1','Experience Center itinerary'],
+['kaevoryn.infinityExperienceChecks.v1','Experience Center checklist'],
+['kaevoryn.infinityVRComfort.v1','VR comfort preferences']
+];
+const $=id=>document.getElementById(id);
+let pending=null;
+function safeParse(raw){try{return JSON.parse(raw)}catch(e){return raw}}
+function readRecords(){const records=[];for(const [key,label] of KEYS){const raw=localStorage.getItem(key);if(raw!==null)records.push({key,label,value:safeParse(raw),bytes:new Blob([raw]).size});}return records;}
+function renderRecords(){const root=$('localRecords');let records;try{records=readRecords()}catch(e){root.innerHTML='<div class="empty">Browser storage is unavailable in this session.</div>';return;}if(!records.length){root.innerHTML='<div class="empty">No supported MY INFINITY records were found in this browser yet. You can still create a backup after saving a guest plan.</div>';return;}root.innerHTML=records.map(r=>'<div class="record"><strong>'+r.label+'</strong><small>'+r.key+' · '+r.bytes.toLocaleString()+' bytes</small></div>').join('');}
+function setStatus(id,message){$(id).textContent=message;}
+$('refresh').addEventListener('click',renderRecords);
+$('export').addEventListener('click',()=>{try{const records=readRecords();if(!records.length){setStatus('exportStatus','There are no supported saved records to export yet.');return;}const payload={app:APP,schemaVersion:VERSION,exportedAt:new Date().toISOString(),records:records.map(({key,value})=>({key,value}))};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-infinity-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);setStatus('exportStatus','Backup downloaded. Keep the file somewhere private; it is not encrypted.');}catch(e){setStatus('exportStatus','Could not create a backup. Browser storage or downloads may be unavailable.');}});
+function validPayload(data){if(!data||data.app!==APP||data.schemaVersion!==VERSION||!Array.isArray(data.records)||data.records.length>KEYS.length)return false;const allowed=new Set(KEYS.map(x=>x[0]));const seen=new Set();for(const record of data.records){if(!record||typeof record.key!=='string'||!allowed.has(record.key)||seen.has(record.key)||!Object.prototype.hasOwnProperty.call(record,'value'))return false;seen.add(record.key);try{const encoded=JSON.stringify(record.value);if(typeof encoded!=='string'||encoded.length>2000000)return false;}catch(e){return false;}}return data.records.length>0;}
+function previewBackup(){pending=null;$('restore').disabled=true;const file=$('backupFile').files&&$('backupFile').files[0];if(!file){$('preview').textContent='No backup selected yet.';return;}if(file.size>2*1024*1024){$('preview').textContent='This file is larger than the 2 MB safety limit.';setStatus('restoreStatus','Choose a smaller MY INFINITY backup.');return;}const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(String(reader.result||''));if(!validPayload(data))throw new Error('Unsupported or invalid backup format.');pending=data;const lines=data.records.map(r=>{const meta=KEYS.find(k=>k[0]===r.key);const exists=localStorage.getItem(r.key)!==null;return '<label><input type="checkbox" class="restore-choice" value="'+r.key+'" checked> <span><strong>'+meta[1]+'</strong><br><small>'+(exists?'A saved record already exists here.':'No matching record exists here.')+'</small></span></label>';}).join('');$('preview').innerHTML='<p><strong>Valid MY INFINITY backup</strong><br>Exported '+new Date(data.exportedAt).toLocaleString()+'</p>'+lines; $('restore').disabled=false;setStatus('restoreStatus','Review the records and choose which ones to restore.');}catch(e){$('preview').textContent='This file is not a supported MY INFINITY backup.';setStatus('restoreStatus','Nothing was changed. Choose a backup exported by this page.');}};reader.onerror=()=>{setStatus('restoreStatus','The selected file could not be read.');};reader.readAsText(file);}
+$('backupFile').addEventListener('change',previewBackup);
+$('restore').addEventListener('click',()=>{if(!pending)return;const selected=Array.from(document.querySelectorAll('.restore-choice:checked')).map(x=>x.value);if(!selected.length){setStatus('restoreStatus','Select at least one record to restore.');return;}const overwrite=$('overwrite').checked;const conflicts=selected.filter(key=>localStorage.getItem(key)!==null);if(conflicts.length&&!overwrite){const missing=selected.filter(key=>localStorage.getItem(key)===null);if(!missing.length){setStatus('restoreStatus','Matching records already exist. Tick the replace option only if you want to overwrite them.');return;}try{for(const record of pending.records){if(selected.includes(record.key)&&localStorage.getItem(record.key)===null)localStorage.setItem(record.key,JSON.stringify(record.value));}setStatus('restoreStatus','Restored '+missing.length+' new record(s). Existing records were left untouched.');}catch(e){setStatus('restoreStatus','Restore stopped because browser storage is unavailable or full. Check the records before retrying.');}renderRecords();return;}if(conflicts.length&&!window.confirm('Replace '+conflicts.length+' existing MY INFINITY record(s) on this device? This cannot be undone unless you have another backup.'))return;try{for(const record of pending.records){if(selected.includes(record.key))localStorage.setItem(record.key,JSON.stringify(record.value));}setStatus('restoreStatus','Restored '+selected.length+' selected record(s). Refresh MY INFINITY pages to see the restored data.');renderRecords();}catch(e){setStatus('restoreStatus','Restore stopped because browser storage is unavailable or full. Some earlier selected records may already have been restored.');renderRecords();}});
+renderRecords();
+})();
+</script>
+</body></html>
