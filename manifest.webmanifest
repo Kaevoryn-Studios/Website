@@ -99,6 +99,19 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Park Navigation",
+      "short_name": "Navigation",
+      "description": "Explore all four parks and plan your route",
+      "url": "./infinity-navigation-hub.html",
+      "icons": [
+        {
+          "src": "./infinity-app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
