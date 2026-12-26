@@ -33,3 +33,14 @@ No public intake UI is connected to this table. Do not enable media uploads or A
 - The migration expands allowed scopes to `family_archive` and `family_sharing` while preserving separate image, voice, video, AI, and public-sharing requests.
 - No media, identity papers, estate documents, or evidence files are uploaded or stored. No AI processing is enabled.
 - Withdrawal records a state change only. It does not delete source media or automatically stop any separate downstream service.
+
+
+## Human Review Console (December 2026)
+
+- `evermore-human-review-console.html` is a restricted staff workspace; it is not linked as a general public navigation item.
+- Access is granted only by a trusted administrator setting `app_metadata.evermore_reviewer=true` for an individually verified account. The user-facing app cannot self-assign this role. Never use editable `user_metadata` for authorization.
+- Reviewer access to request rows and audit events is enforced by RLS. The private decision function checks both `auth.uid()` and the server-managed app_metadata claim.
+- A public-schema SECURITY INVOKER wrapper is the only RPC entry point; it calls a private-schema SECURITY DEFINER function with a fixed empty search_path. The private function performs the decision and audit insert atomically.
+- Decisions are limited to `needs_information`, `approved_limited`, and `declined`. A limited approval is a review outcome only; it does not authorize uploads, voice cloning, likeness generation, AI conversations, or downstream processing.
+- Review events record reviewer ID, request ID, decision, timestamp, and optional short internal note. No media or identity documents are stored.
+- No reviewer has been provisioned by this release. Before granting a role, verify the person's identity, responsibilities, conflict-of-interest controls, and training. After changing app_metadata, require sign-out/sign-in so the JWT claim refreshes.
