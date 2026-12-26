@@ -381,7 +381,7 @@ with local_site() as url, sync_playwright() as p:
     require(review.locator('input[type="file"]').count() == 0, "Family Review Center has no media upload controls")
     dims = review.evaluate("() => ({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth})")
     require(dims["document"] <= dims["viewport"] + 1, f"Family Review Center fits a phone viewport ({dims})")
-    review.locator("text=APPROVE").click()
+    review.get_by_role("button", name="APPROVE").click()
     require("Memory approved" in review.locator("#status").inner_text(), "Family Review Center can approve a pending memory through its RPC")
     require(not review_errors, f"Family Review Center has no uncaught browser errors: {review_errors}")
     review.close()
