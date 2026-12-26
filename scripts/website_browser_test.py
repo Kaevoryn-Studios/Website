@@ -336,5 +336,29 @@ with local_site() as url, sync_playwright() as p:
     require(not demo_errors, f"EVERMORE story tools have no uncaught browser errors: {demo_errors}")
     vault_demo.close()
 
+
+    # EVERMORE shared family albums: signed-out safety and responsive entry point.
+    shared = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+    shared_errors = []
+    shared.on("pageerror", lambda error: shared_errors.append(str(error)))
+    shared.route(
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js",
+        lambda route: route.fulfill(
+            status=200,
+            content_type="application/javascript",
+            body="""window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signInWithPassword:async()=>({data:{user:{id:'demo',email:'demo@example.test'}},error:null}),signOut:async()=>({error:null})},from:()=>({select:()=>({order:async()=>({data:[],error:null})})}),rpc:async()=>({data:null,error:null})})};""",
+        ),
+    )
+    shared.goto(url+"evermore-family-albums.html", wait_until="networkidle")
+    require(shared.locator("h1").inner_text() == "Shared Family Albums", "EVERMORE shared family albums page opens with its own heading")
+    require(shared.locator("#auth-panel").is_visible(), "Shared albums require a signed-in Kaevoryn Account")
+    require(shared.locator("#app").is_hidden(), "Shared album content stays hidden while signed out")
+    require("written entries only" in shared.locator("body").inner_text().lower(), "Shared albums clearly disclose text-only scope")
+    require(shared.locator('input[type="file"]').count() == 0, "Shared albums expose no media upload controls")
+    dims = shared.evaluate("() => ({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth})")
+    require(dims["document"] <= dims["viewport"] + 1, f"Shared albums fit a phone viewport without horizontal overflow ({dims})")
+    require(not shared_errors, f"Shared album signed-out page has no uncaught browser errors: {shared_errors}")
+    shared.close()
+
     browser.close()
 print("Multi-page browser checks completed.")
