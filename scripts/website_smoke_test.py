@@ -142,4 +142,14 @@ shared_page = (ROOT/"evermore-family-albums.html").read_text(encoding="utf-8")
 for phrase in ("evermore_create_album_invitation", "evermore_accept_album_invitation", "evermore_list_album_invitations", "evermore_revoke_album_invitation_by_id", "viewer", "contributor", "Privacy boundaries"):
     require(phrase in shared_page, f"EVERMORE shared-album page includes: {phrase}")
 require('type="file"' not in shared_page, "shared family albums accept no media uploads")
+review_migration = ROOT/"supabase/migrations/20261226000500_add_evermore_family_review_workflow.sql"
+require(review_migration.is_file(), "EVERMORE family review migration exists")
+review_sql = review_migration.read_text(encoding="utf-8").lower()
+for phrase in ("review_status", "pending", "approved", "needs_changes", "evermore_review_shared_album_entry", "only the album owner can review"):
+    require(phrase in review_sql, f"EVERMORE family review migration includes: {phrase}")
+require("grant execute on function public.evermore_review_shared_album_entry(uuid,text) to authenticated" in review_sql, "family review RPC is available to signed-in accounts")
+require("to anon" in review_sql and "revoke all on function public.evermore_review_shared_album_entry(uuid,text) from public,anon" in review_sql, "family review RPC denies anonymous/public execution")
+for phrase in ("review_status", "evermore_review_shared_album_entry", "APPROVE & SHARE", "REQUEST CHANGES", "pending until the album owner reviews"):
+    require(phrase in shared_page, f"EVERMORE shared family review UI includes: {phrase}")
+
 
