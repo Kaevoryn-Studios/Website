@@ -126,7 +126,7 @@ require("not proof of legal authority or consent" in permission_sql, "EVERMORE p
 
 evermore = (ROOT/"evermore-vault.html").read_text(encoding="utf-8")
 for phrase in ("id=\"privacy-center\"", "Life Story Timeline", "Memory Cinema", "START A FAMILY INTERVIEW",
-               "Private family albums", "Legacy Vault Controls", "not enabled"):
+               "Private family albums", "Legacy Vault Controls", "Open Shared Family Albums"):
     require(phrase in evermore, f"EVERMORE includes expected privacy or memory feature: {phrase}")
 require('type="file"' not in evermore, "EVERMORE Vault has no media file upload input")
 shared_migration = ROOT/"supabase/migrations/20261226000400_create_evermore_shared_albums.sql"
