@@ -1,5 +1,10 @@
 # EVERMORE Family Story Studio
 
+## Entry points
+
+- The Evermore landing page links to the Family Story Studio.
+- The private Memory Vault navigation also links to the Studio.
+
 ## Six experiences
 1. **Family Tree** — private person cards grouped by generation, with relationship, branch, optional dates, and a short written note.
 2. **Life Story Timeline** — reads the account owner's written memories and orders them by meaningful date.
