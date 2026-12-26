@@ -1,10 +1,31 @@
 from pathlib import Path
+from contextlib import contextmanager
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def open_page(page, filename):
-    page.goto((ROOT / filename).as_uri(), wait_until="load")
+class QuietHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
+    def log_message(self, *_args):
+        pass
+
+@contextmanager
+def local_site():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_port}/"
+    finally:
+        server.shutdown()
+        thread.join(timeout=2)
+        server.server_close()
+
+def open_page(page, url, filename):
+    page.goto(url + filename, wait_until="load")
     page.wait_for_timeout(100)
 
 def require(condition, message):
@@ -13,12 +34,12 @@ def require(condition, message):
     print("PASS: " + message)
 
 def main():
-    with sync_playwright() as playwright:
+    with local_site() as url, sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844})
 
         # Guest Experience Center: park filters and day-outline builder.
-        open_page(page, "guest-experience.html")
+        open_page(page, url, "guest-experience.html")
         page.locator('[data-filter="kingdoms"]').click()
         require(page.locator('[data-filter="kingdoms"]').get_attribute("aria-pressed") == "true",
                 "guest park filter exposes its selected state")
