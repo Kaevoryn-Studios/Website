@@ -77,9 +77,9 @@
 <div class="vault-field"><label for="memory-type">Memory type</label><select id="memory-type"><option value="story">Story</option><option value="letter">Letter</option><option value="tribute">Tribute</option><option value="favorite_saying">Favorite saying</option><option value="milestone">Milestone</option><option value="other">Other</option></select></div>
 <div class="vault-field"><label for="memory-date">Date (optional)</label><input id="memory-date" type="date"></div>
 <div class="vault-field full"><label for="memory-story">Your memory or words</label><textarea id="memory-story" maxlength="10000" placeholder="Write only what you feel comfortable storing in this early version."></textarea></div>
-<div class="vault-field full"><button class="vault-button" type="submit">SAVE MEMORY</button></div>
+<div class="vault-field full"><div class="vault-actions"><button class="vault-button" type="submit" id="save-memory-button">SAVE MEMORY</button><button class="vault-button secondary" type="button" id="cancel-memory-edit" hidden>CANCEL EDIT</button></div></div>
 </form></div>
-<div class="vault-panel"><h2>Saved memories</h2><div id="memory-list"><div class="vault-empty">Your private collection will appear here after you sign in.</div></div></div>
+<div class="vault-panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Saved memories</h2><button class="vault-button secondary" id="export-backup" type="button">DOWNLOAD MY BACKUP</button></div><p style="color:var(--muted);font-size:12px">Your backup contains written collections and memories only. It downloads to this device; photos and voice recordings are not included.</p><div id="memory-list"><div class="vault-empty">Your private collection will appear here after you sign in.</div></div></div>
 </section>
 <div class="vault-actions" style="justify-content:center"><a class="vault-button secondary" href="evermore.html" style="text-decoration:none">RETURN TO EVERMORE</a></div>
 </main>
@@ -97,6 +97,7 @@ let client = null;
 let currentUser = null;
 let collections = [];
 let memories = [];
+let editingMemoryId = null;
 function showStatus(message,kind){status.textContent=message;status.dataset.kind=kind||'info';status.scrollIntoView({behavior:'smooth',block:'center'});}
 function clearStatus(){status.textContent='';status.removeAttribute('data-kind');}
 function safeDate(value){if(!value)return '';const d=new Date(value+'T00:00:00');return Number.isNaN(d.getTime())?'':d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});}
@@ -135,6 +136,18 @@ const meta=[m.memory_type.replaceAll('_',' '),safeDate(m.memory_date)].filter(Bo
 card.append(element('div','vault-meta',meta));
 if(m.story)card.append(element('p','',m.story));
 const footer=element('footer');footer.append(element('span','', 'Saved '+safeDate(m.created_at.slice(0,10))));
+footer.append(button('EDIT MEMORY','secondary',()=>{
+editingMemoryId=m.id;
+document.getElementById('memory-title').value=m.title;
+document.getElementById('memory-type').value=m.memory_type;
+document.getElementById('memory-date').value=m.memory_date||'';
+document.getElementById('memory-story').value=m.story||'';
+collectionSelect.value=m.collection_id||'';
+document.getElementById('save-memory-button').textContent='SAVE CHANGES';
+document.getElementById('cancel-memory-edit').hidden=false;
+document.getElementById('memory-form').scrollIntoView({behavior:'smooth',block:'center'});
+document.getElementById('memory-title').focus();
+}));
 footer.append(button('DELETE MEMORY','danger',async()=>{
 if(!window.confirm('Permanently delete this memory?'))return;
 const {error}=await client.from('evermore_memories').delete().eq('id',m.id);
@@ -204,9 +217,35 @@ document.getElementById('memory-form').addEventListener('submit',async e=>{
 e.preventDefault();if(!currentUser)return;
 const title=document.getElementById('memory-title').value.trim();if(!title)return;
 const row={owner_id:currentUser.id,collection_id:collectionSelect.value||null,title,story:document.getElementById('memory-story').value,memory_date:document.getElementById('memory-date').value||null,memory_type:document.getElementById('memory-type').value};
-const {error}=await client.from('evermore_memories').insert(row);
-if(error){showStatus('Could not save this memory. Please try again.','error');return;}
-e.target.reset();showStatus('Your memory has been saved privately.','success');await loadData();
+const editing=editingMemoryId;
+const query=editing
+ ? client.from('evermore_memories').update(row).eq('id',editing)
+ : client.from('evermore_memories').insert(row);
+const {error}=await query;
+if(error){showStatus(editing?'Could not update this memory. Please try again.':'Could not save this memory. Please try again.','error');return;}
+e.target.reset();editingMemoryId=null;
+document.getElementById('save-memory-button').textContent='SAVE MEMORY';
+document.getElementById('cancel-memory-edit').hidden=true;
+showStatus(editing?'Your memory changes have been saved privately.':'Your memory has been saved privately.','success');await loadData();
+});
+document.getElementById('cancel-memory-edit').addEventListener('click',()=>{
+editingMemoryId=null;
+document.getElementById('memory-form').reset();
+document.getElementById('save-memory-button').textContent='SAVE MEMORY';
+document.getElementById('cancel-memory-edit').hidden=true;
+showStatus('Memory edit cancelled. Your saved entry was not changed.','info');
+});
+document.getElementById('export-backup').addEventListener('click',()=>{
+if(!currentUser){showStatus('Please sign in before exporting your memories.','error');return;}
+const backup={format:'KAEVORYN-EVERMORE-TEXT-BACKUP',version:1,exported_at:new Date().toISOString(),collections,memories};
+const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+const objectUrl=URL.createObjectURL(blob);
+const link=document.createElement('a');
+link.href=objectUrl;
+link.download='evermore-memory-vault-'+new Date().toISOString().slice(0,10)+'.json';
+document.body.append(link);link.click();link.remove();
+setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+showStatus('Your written-memory backup has been downloaded to this device. Keep it somewhere private.','success');
 });
 init().catch(()=>showStatus('The Memory Vault could not start. Please refresh and try again.','error'));
 })();
