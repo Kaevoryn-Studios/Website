@@ -50,6 +50,9 @@ def main():
         ):
             assert f"/{filename}</loc>" in sitemap, f"sitemap includes {filename}"
 
+        open_page(page, "evermore.html")
+        assert page.locator('a[href="evermore-family-home.html"]').count() > 0
+
         # Memory Garden: preview updates and clears locally without a submit
         # endpoint or a persistence mechanism.
         open_page(page, "evermore-memory-garden.html")
