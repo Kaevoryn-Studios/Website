@@ -129,3 +129,11 @@ for phrase in ("id=\"privacy-center\"", "Life Story Timeline", "Memory Cinema", 
                "Private family albums", "Legacy Vault Controls", "not enabled"):
     require(phrase in evermore, f"EVERMORE includes expected privacy or memory feature: {phrase}")
 require('type="file"' not in evermore, "EVERMORE Vault has no media file upload input")
+shared_migration = ROOT/"supabase/migrations/20261226000400_create_evermore_shared_albums.sql"
+require(shared_migration.is_file(), "EVERMORE shared-album migration exists")
+shared_sql = shared_migration.read_text(encoding="utf-8").lower()
+for phrase in ("enable row level security", "evermore_is_shared_album_member", "evermore_can_write_shared_album", "evermore_create_album_invitation", "evermore_accept_album_invitation", "evermore_revoke_album_invitation", "expires_at", "invited_email"):
+    require(phrase in shared_sql, f"EVERMORE shared-album migration includes safeguard: {phrase}")
+require("grant insert on public.evermore_shared_album_members" not in shared_sql, "members cannot self-enroll by direct table insert")
+require("grant select,insert,update,delete on public.evermore_shared_album_invitations" not in shared_sql, "invitation tokens have no direct API table access")
+require("storage.objects" not in shared_sql, "shared albums do not open media storage")
