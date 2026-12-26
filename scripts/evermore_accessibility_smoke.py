@@ -119,7 +119,7 @@ for filename in PAGES:
     require(probe.title, f"{filename}: browser title exists")
     require(probe.viewport, f"{filename}: responsive viewport is declared")
     require(probe.main and probe.nav, f"{filename}: main content and navigation landmarks exist")
-    require(len(re.findall(r"<h1\\b", source, re.I)) >= 1, f"{filename}: page has a primary heading")
+    require(len(re.findall(r"<h1\b", source, re.I)) >= 1, f"{filename}: page has a primary heading")
     require(not probe.images_missing_alt, f"{filename}: every image has an alt attribute")
     duplicates = sorted({item for item in probe.ids if probe.ids.count(item) > 1})
     require(not duplicates, f"{filename}: IDs are unique" + (f" ({duplicates})" if duplicates else ""))
