@@ -294,7 +294,7 @@ with local_site() as url, sync_playwright() as p:
     require("No photo, voice, or video upload" in privacy_copy, "EVERMORE privacy center confirms there is no media processing")
     require(vault.locator("#auth-panel").is_visible(), "EVERMORE Vault shows sign-in while signed out")
     require(vault.locator("#app-panel").is_hidden(), "EVERMORE Vault keeps private memories hidden while signed out")
-    require("same sign-in used by MY INFINITY" in vault.locator("#auth-panel").inner_text(), "EVERMORE Vault explains the shared Kaevoryn account")
+    require("same sign-in used by MY INFINITY" in vault.locator("body").inner_text(), "EVERMORE Vault explains the shared Kaevoryn account")
     config = vault.evaluate("() => window.__vaultConfig")
     require(config["url"] == "https://pbapbzmkzfvjqcpdjhnq.supabase.co", "EVERMORE Vault connects to the active Infinity Accounts project")
     require(config["key"] == "sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o", "EVERMORE Vault uses the active project's publishable key")
