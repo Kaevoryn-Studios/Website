@@ -338,6 +338,14 @@ filter:blur(15px);mix-blend-mode:screen;animation:nebula-breathe 9s ease-in-out 
  .evermore-living-memories .memory-galaxy.memory-galaxy-one{left:2%!important;top:8%!important;animation-duration:24s!important}
  .evermore-living-memories .memory-galaxy.memory-galaxy-two{left:58%!important;right:auto!important;top:34%!important;animation-duration:28s!important}
 }
+
+/* EVERMORE Living Memories intake experience */
+.evermore-intake{margin:34px 0 48px;padding:clamp(18px,4vw,34px);border:1px solid rgba(241,203,114,.28);border-radius:22px;background:linear-gradient(145deg,rgba(11,20,39,.96),rgba(34,22,55,.94));box-shadow:0 18px 70px rgba(0,0,0,.2)}
+.evermore-intake-head{max-width:780px;margin:0 auto 24px;text-align:center}.evermore-intake-head h2{font-size:clamp(26px,4.5vw,38px);margin:8px 0}.evermore-intake-head p{color:var(--muted);font-size:14px;line-height:1.7}
+.evermore-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 28px}.evermore-moment{padding:17px;border:1px solid rgba(168,149,255,.22);border-radius:15px;background:rgba(13,23,43,.72)}.evermore-moment b{display:block;color:#f5d998;margin:0 0 6px}.evermore-moment span{font-size:13px;color:var(--muted);line-height:1.5}
+.evermore-intake-status{padding:14px 16px;border:1px solid rgba(126,234,255,.24);border-radius:13px;background:rgba(10,31,46,.58);font-size:13px;color:#dff8ff;margin:20px 0}.evermore-intake-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.evermore-field{min-width:0}.evermore-field.full{grid-column:1/-1}.evermore-field label,.evermore-field legend{display:block;color:#f1e8ff;font-weight:700;font-size:13px;margin:0 0 7px}.evermore-field input:not([type=checkbox]):not([type=radio]),.evermore-field select,.evermore-field textarea{width:100%;min-height:45px;padding:11px 12px;border:1px solid rgba(168,149,255,.3);border-radius:10px;background:#0a1225;color:#fff;font:inherit}.evermore-field textarea{min-height:110px;resize:vertical}.evermore-field input[type=file]{display:block;width:100%;padding:12px;border:1px dashed rgba(241,203,114,.42);border-radius:11px;background:rgba(7,14,29,.65);color:#dce9ff}.evermore-field small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:6px}.evermore-field fieldset{border:1px solid rgba(168,149,255,.22);border-radius:12px;padding:13px;margin:0;min-width:0}.evermore-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.evermore-check{display:flex;align-items:flex-start;gap:9px;color:#e7e4f5;font-size:13px;line-height:1.45}.evermore-check input{margin-top:3px;accent-color:#c4a7ff;flex:0 0 auto}.evermore-upload-list{font-size:12px;color:#bdeeff;min-height:18px;margin-top:6px;overflow-wrap:anywhere}.evermore-preview-result{display:none;margin-top:16px;padding:16px;border:1px solid rgba(241,203,114,.3);border-radius:13px;background:rgba(45,34,20,.22);color:#f6ead1;font-size:13px;line-height:1.6}.evermore-preview-result[data-visible=true]{display:block}.evermore-intake-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.evermore-intake-actions button{cursor:pointer}.evermore-intake-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:700px){.evermore-moments{grid-template-columns:1fr}.evermore-intake-form{grid-template-columns:1fr}.evermore-checks{grid-template-columns:1fr}.evermore-field.full{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -448,7 +456,51 @@ filter:blur(15px);mix-blend-mode:screen;animation:nebula-breathe 9s ease-in-out 
     <article class="evermore-stage"><small>STAGE 03</small><h3>Bring moments to life</h3><p>Explore optional photo animation and clearly labeled generated experiences only after consent, privacy, and costs are addressed.</p></article>
   </div>
 </section>
-\n<section class="feature-panel" aria-labelledby="one-more-day-link"><p class="kicker">A NEW CHAPTER OF EVERMORE</p><h2 id="one-more-day-link">ONE MORE DAY</h2><p>Explore our vision for memory films, wedding and family tributes, screen and projection experiences, and a future immersive VR experience—plus practical steps for preparing a remembrance video today.</p><p><strong>Our promise:</strong> AI-created experiences will be clearly identified, consent-aware, and never presented as the actual person returning.</p><div class="evermore-actions" style="margin-bottom:12px"><a class="evermore-button" href="evermore-one-more-day.html">EXPLORE ONE MORE DAY ↗</a></div></section>
+\n
+<section class="evermore-intake" id="living-memories-request" aria-labelledby="evermore-intake-title">
+  <div class="evermore-intake-head">
+    <p class="kicker">EVERMORE · LIVING MEMORIES</p>
+    <h2 id="evermore-intake-title">What moment would you give anything to share again?</h2>
+    <p>We imagine a future where an authorized, carefully created AI experience could help someone revisit a meaningful moment with a loved one. Tell us what you hope to create. You do not need a voice recording to begin preserving a story.</p>
+  </div>
+  <div class="evermore-moments" aria-label="Examples of moments to imagine">
+    <article class="evermore-moment"><b>♡ Dance together</b><span>Imagine a gentle dance at a wedding, anniversary, or family celebration.</span></article>
+    <article class="evermore-moment"><b>✧ Walk down the aisle</b><span>Imagine a symbolic wedding-day scene or a tribute to the moment you wish you could have shared.</span></article>
+    <article class="evermore-moment"><b>☼ Share one more moment</b><span>Celebrate a birthday, hear a favorite story, or revisit an everyday family memory.</span></article>
+  </div>
+  <div class="evermore-intake-status"><strong>Private intake preview · Not accepting uploads yet.</strong><br>This form is a design preview only. Choosing files below keeps them on your device; nothing is uploaded, transmitted, or saved. We will only open real submissions after secure private storage, review, and permission processes are ready. Please do not enter real personal details or select sensitive files in this preview.</div>
+  <form class="evermore-intake-form" id="evermore-intake-form">
+    <div class="evermore-field"><label for="evermore-submitter">Your name</label><input id="evermore-submitter" name="submitter" autocomplete="name" placeholder="Your name"></div>
+    <div class="evermore-field"><label for="evermore-contact">Email address</label><input id="evermore-contact" name="contact" type="email" autocomplete="email" placeholder="you@example.com"><small>Contact details are not sent or stored in this preview.</small></div>
+    <div class="evermore-field"><label for="evermore-loved-name">Your loved one's name</label><input id="evermore-loved-name" name="loved-name" placeholder="Their name"></div>
+    <div class="evermore-field"><label for="evermore-status">Are they living or have they passed away?</label><select id="evermore-status" name="person-status"><option value="">Choose one</option><option value="living">They are living</option><option value="deceased">They have passed away</option><option value="unsure">Prefer not to say</option></select></div>
+    <div class="evermore-field full"><label for="evermore-relationship">Your relationship and a little about them</label><textarea id="evermore-relationship" name="relationship" placeholder="For example: parent, grandparent, partner, sibling, friend — and what made them special."></textarea></div>
+    <div class="evermore-field"><label for="evermore-photo">Photograph (optional in this preview)</label><input id="evermore-photo" name="photo" type="file" accept="image/*"><small>Future intake: a photo you own or are authorized to provide. No file is uploaded here.</small><div class="evermore-upload-list" id="evermore-photo-name" aria-live="polite"></div></div>
+    <div class="evermore-field"><label for="evermore-voice">Original voice recording (optional)</label><input id="evermore-voice" name="voice" type="file" accept="audio/*"><small>Future intake: an original, clear recording, if available. The original would be preserved separately from any generated voice.</small><div class="evermore-upload-list" id="evermore-voice-name" aria-live="polite"></div></div>
+    <div class="evermore-field full"><label for="evermore-video">Video or other memory (optional)</label><input id="evermore-video" name="video" type="file" accept="video/*,image/*,audio/*"><small>Future intake: only materials you have the right and authority to share. Nothing is transmitted in this preview.</small><div class="evermore-upload-list" id="evermore-video-name" aria-live="polite"></div></div>
+    <div class="evermore-field full"><label for="evermore-story">Tell us about the moment you wish you could share</label><textarea id="evermore-story" name="story" placeholder="What would you love to do together? What details would make this moment meaningful?"></textarea></div>
+    <div class="evermore-field full"><fieldset><legend>What would you hope to experience?</legend><div class="evermore-checks">
+      <label class="evermore-check"><input type="checkbox" name="moment" value="Dance together">Dance together</label>
+      <label class="evermore-check"><input type="checkbox" name="moment" value="Walk me down the aisle">Walk me down the aisle</label>
+      <label class="evermore-check"><input type="checkbox" name="moment" value="Birthday or anniversary">Celebrate a birthday or anniversary</label>
+      <label class="evermore-check"><input type="checkbox" name="moment" value="Hear their stories">Hear their stories</label>
+      <label class="evermore-check"><input type="checkbox" name="moment" value="A conversation">A clearly labeled AI conversation</label>
+      <label class="evermore-check"><input type="checkbox" name="moment" value="Another family memory">Another family memory</label>
+    </div></fieldset></div>
+    <div class="evermore-field full"><fieldset><legend>Permission and authorization preview</legend><p class="evermore-preview-note">Before any real project begins, Evermore would review the submitter's authority and the applicable rights. A family relationship alone may not grant the legal right to recreate or commercially use someone's likeness or voice.</p><div class="evermore-checks">
+      <label class="evermore-check"><input type="checkbox" name="authority" value="authority">I understand that I must have the person's permission while they are living, or appropriate authorization from the estate, rights holder, or legally authorized representative if they have passed away.</label>
+      <label class="evermore-check"><input type="checkbox" name="photo-permission" value="photo">I understand that photo and likeness use requires separate, appropriate permission.</label>
+      <label class="evermore-check"><input type="checkbox" name="voice-permission" value="voice">I understand that voice recreation requires separate, appropriate permission and is optional.</label>
+      <label class="evermore-check"><input type="checkbox" name="ai-disclosure" value="ai">I understand that any generated scene, voice, or conversation must be clearly identified as AI-created and is not the actual person returning.</label>
+      <label class="evermore-check"><input type="checkbox" name="privacy" value="privacy">I understand that original recordings should be protected, access limited, and retention and deletion terms explained before any upload is accepted.</label>
+    </div></fieldset></div>
+    <div class="evermore-field full evermore-intake-actions"><button class="evermore-button" type="submit">PREVIEW MY REQUEST</button><button class="evermore-button secondary" type="reset">CLEAR PREVIEW</button></div>
+  </form>
+  <div class="evermore-preview-result" id="evermore-preview-result" role="status" aria-live="polite"></div>
+  <p class="evermore-preview-note"><strong>Our promise:</strong> We will not create an AI recreation from an upload alone. Real submissions will require a documented permission review, a secure upload destination, clear AI labeling, and a way to withdraw permission and request deletion where applicable.</p>
+</section>
+
+<section class="feature-panel" aria-labelledby="one-more-day-link"><p class="kicker">A NEW CHAPTER OF EVERMORE</p><h2 id="one-more-day-link">ONE MORE DAY</h2><p>Explore our vision for memory films, wedding and family tributes, screen and projection experiences, and a future immersive VR experience—plus practical steps for preparing a remembrance video today.</p><p><strong>Our promise:</strong> AI-created experiences will be clearly identified, consent-aware, and never presented as the actual person returning.</p><div class="evermore-actions" style="margin-bottom:12px"><a class="evermore-button" href="evermore-one-more-day.html">EXPLORE ONE MORE DAY ↗</a></div></section>
 <section class="feature-panel" aria-labelledby="respectful-magic-title"><p class="kicker">SHOW HOW THE MAGIC WORKS</p><h2 id="respectful-magic-title">Respectful Magic Demonstrations</h2><p>Explore two guided concepts: gently animating an authorized photograph, and turning permitted footage into a cinematic memory film. Both prioritize respect, original media, permission, and clear AI disclosure.</p><div class="evermore-actions" style="margin-bottom:12px"><a class="evermore-button" href="evermore-respectful-magic.html">EXPLORE THE DEMONSTRATIONS ↗</a></div><p class="evermore-preview-note">These are educational guides, not live AI generation. Evermore does not currently animate photos or edit uploaded videos.</p></section>
 <section class="feature-panel" aria-labelledby="evermore-tools-title">
 <p class="kicker">MAKE THE MOMENT YOURS</p><h2 id="evermore-tools-title">Plan it. Tell the story. Keep it close.</h2>
@@ -502,4 +554,38 @@ filter:blur(15px);mix-blend-mode:screen;animation:nebula-breathe 9s ease-in-out 
 })();
 </script>
 <script src="living-world.js"></script>
+
+<script>
+(function(){
+  const form=document.getElementById('evermore-intake-form');
+  if(!form)return;
+  const result=document.getElementById('evermore-preview-result');
+  const uploadPairs=[['evermore-photo','evermore-photo-name',20],['evermore-voice','evermore-voice-name',30],['evermore-video','evermore-video-name',100]];
+  uploadPairs.forEach(([inputId,labelId,maxMb])=>{
+    const input=document.getElementById(inputId),label=document.getElementById(labelId);
+    input.addEventListener('change',()=>{
+      const file=input.files&&input.files[0];
+      if(!file){label.textContent='';return;}
+      if(file.size>maxMb*1024*1024){label.textContent='File exceeds the '+maxMb+' MB preview limit. Choose a smaller file.';input.value='';return;}
+      label.textContent='Selected on this device only: '+file.name+' ('+(file.size/1024/1024).toFixed(1)+' MB). Not uploaded.';
+    });
+  });
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const required=['authority','photo-permission','voice-permission','ai-disclosure','privacy'];
+    const missing=required.filter(name=>!form.querySelector('[name="'+name+'"]:checked'));
+    const choices=[...form.querySelectorAll('[name="moment"]:checked')].map(item=>item.value);
+    const files=uploadPairs.map(([id])=>document.getElementById(id).files[0]).filter(Boolean);
+    result.dataset.visible='true';
+    if(missing.length){result.textContent='Preview only: review each permission statement and check the boxes to see the complete example. This does not grant legal rights or submit consent.';return;}
+    const name=document.getElementById('evermore-loved-name').value.trim()||'Your loved one';
+    result.textContent='Preview ready for '+name+'. Desired moments: '+(choices.length?choices.join(', '):'not selected')+'. Files selected on this device: '+files.length+'. Nothing has been uploaded, sent, or saved. This preview is not a legal consent record or a real submission.';
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  form.addEventListener('reset',()=>{
+    setTimeout(()=>{uploadPairs.forEach(([,labelId])=>document.getElementById(labelId).textContent='');result.dataset.visible='false';result.textContent='';},0);
+  });
+})();
+</script>
+
 </body></html>
