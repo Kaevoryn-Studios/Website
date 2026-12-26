@@ -10,6 +10,7 @@ on:
       - "content/**"
       - "projects/**"
       - "scripts/website_smoke_test.py"
+      - "scripts/404_recovery_smoke.py"
       - "scripts/website_browser_test.py"
       - "scripts/my_infinity_backup_test.py"
       - "scripts/evermore_family_story_smoke.py"
@@ -45,6 +46,8 @@ jobs:
           python-version: "3.x"
       - name: Run website smoke tests
         run: python scripts/website_smoke_test.py
+      - name: Run branded 404 recovery checks
+        run: python scripts/404_recovery_smoke.py
 
   browser-test:
     name: Responsive navigation and invitation interactions
