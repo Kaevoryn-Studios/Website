@@ -39,6 +39,10 @@
 .vault-memory p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:14px}
 .vault-memory footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#b7c5da;font-size:11px}
 .vault-hidden{display:none!important}
+.vault-timeline-item{border-left:2px solid rgba(241,203,114,.55);padding:3px 0 18px 16px;margin-left:7px}
+.vault-cinema{border:1px solid rgba(241,203,114,.28);border-radius:15px;padding:20px;background:rgba(5,9,20,.55);min-height:150px}
+.vault-cinema h3{margin:0 0 10px}.vault-cinema p{white-space:pre-wrap;color:var(--muted);line-height:1.65}
+.vault-tool-note{font-size:12px;color:var(--muted);line-height:1.6}
 @media(max-width:600px){.vault-form{grid-template-columns:1fr}.vault-field.full{grid-column:auto}.vault-wrap{padding-top:20px}}
 </style>
 </head>
@@ -85,12 +89,30 @@
 <form id="memory-form" class="vault-form">
 <div class="vault-field full"><label for="memory-collection">Collection (optional)</label><select id="memory-collection"><option value="">Keep outside a collection</option></select></div>
 <div class="vault-field"><label for="memory-title">Title</label><input id="memory-title" maxlength="120" required placeholder="A moment I'll always remember"></div>
-<div class="vault-field"><label for="memory-type">Memory type</label><select id="memory-type"><option value="story">Story</option><option value="letter">Letter</option><option value="tribute">Tribute</option><option value="favorite_saying">Favorite saying</option><option value="milestone">Milestone</option><option value="other">Other</option></select></div>
+<div class="vault-field"><label for="memory-type">Memory type</label><select id="memory-type"><option value="story">Story</option><option value="letter">Letter</option><option value="tribute">Tribute</option><option value="favorite_saying">Favorite saying</option><option value="milestone">Milestone</option><option value="family_interview">Family interview</option><option value="other">Other</option></select></div>
 <div class="vault-field"><label for="memory-date">Date (optional)</label><input id="memory-date" type="date"></div>
 <div class="vault-field full"><label for="memory-story">Your memory or words</label><textarea id="memory-story" maxlength="10000" placeholder="Write only what you feel comfortable storing in this early version."></textarea></div>
 <div class="vault-field full"><div class="vault-actions"><button class="vault-button" type="submit" id="save-memory-button">SAVE MEMORY</button><button class="vault-button secondary" type="button" id="cancel-memory-edit" hidden>CANCEL EDIT</button></div></div>
 </form></div>
 <div class="vault-panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Saved memories</h2><button class="vault-button secondary" id="export-backup" type="button">DOWNLOAD MY BACKUP</button></div><p style="color:var(--muted);font-size:12px">Your backup contains written collections and memories only. It downloads to this device; photos and voice recordings are not included.</p><div id="memory-list"><div class="vault-empty">Your private collection will appear here after you sign in.</div></div></div>
+<div class="vault-panel" id="evermore-story-studio">
+<h2>Life Story Timeline &amp; Memory Cinema</h2>
+<p class="vault-tool-note">Explore the written memories saved in this account. These views run in your browser and do not create or upload media.</p>
+<div class="vault-actions"><button class="vault-button secondary" id="show-timeline" type="button">OPEN LIFE STORY TIMELINE</button><button class="vault-button secondary" id="show-cinema" type="button">ENTER MEMORY CINEMA</button></div>
+<div id="timeline-view" class="vault-hidden" style="margin-top:18px" aria-live="polite"></div>
+<div id="cinema-view" class="vault-hidden" style="margin-top:18px" aria-live="polite">
+<div class="vault-cinema"><p class="kicker">EVERMORE · MEMORY CINEMA</p><h3 id="cinema-title">A moment to remember</h3><div class="vault-meta" id="cinema-meta"></div><p id="cinema-story"></p></div>
+<div class="vault-actions"><button class="vault-button secondary" id="cinema-prev" type="button">PREVIOUS</button><button class="vault-button" id="cinema-next" type="button">NEXT MEMORY</button><button class="vault-button secondary" id="cinema-close" type="button">CLOSE</button></div>
+</div></div>
+<div class="vault-panel" id="family-writing-studio"><h2>Letters &amp; family story interviews</h2>
+<p class="vault-tool-note">Guided starters help preserve stories in your own words. Nothing is generated in another person's voice.</p>
+<div class="vault-actions"><button class="vault-button secondary" id="start-letter" type="button">START A LETTER</button><button class="vault-button secondary" id="start-interview" type="button">START A FAMILY INTERVIEW</button></div>
+<p class="vault-tool-note">Your answers are saved only when you choose SAVE MEMORY above. You can edit or delete them later.</p></div>
+<div class="vault-panel" id="family-legacy-controls"><h2>Private family albums &amp; Legacy Vault Controls</h2>
+<p class="vault-tool-note"><strong>Private albums:</strong> Collections work like albums, but each is visible only to its signed-in owner. Family invitations and shared access are not enabled.</p>
+<p class="vault-tool-note"><strong>Your controls today:</strong> Download your written-memory backup, edit or delete individual memories, delete a collection and its memories, or sign out.</p>
+<p class="vault-tool-note"><strong>Not available yet:</strong> trusted-contact designation, beneficiary handoff, shared-family roles, account-level legacy transfer, and a verified full-account deletion workflow.</p>
+<div class="vault-actions"><button class="vault-button secondary" id="legacy-export" type="button">DOWNLOAD BACKUP</button><button class="vault-button secondary" id="legacy-signout" type="button">SIGN OUT</button></div></div>
 </section>
 <div class="vault-actions" style="justify-content:center"><a class="vault-button secondary" href="evermore.html" style="text-decoration:none">RETURN TO EVERMORE</a></div>
 </main>
@@ -258,6 +280,27 @@ document.body.append(link);link.click();link.remove();
 setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
 showStatus('Your written-memory backup has been downloaded to this device. Keep it somewhere private.','success');
 });
+
+function openTimeline(){
+const target=document.getElementById('timeline-view');document.getElementById('cinema-view').classList.add('vault-hidden');target.classList.remove('vault-hidden');target.replaceChildren();
+if(!memories.length){target.append(element('div','vault-empty','Your timeline will appear here after you save a written memory.'));return;}
+[...memories].sort((a,b)=>(a.memory_date||'9999-12-31').localeCompare(b.memory_date||'9999-12-31')||a.created_at.localeCompare(b.created_at)).forEach(m=>{
+const item=element('article','vault-timeline-item');item.append(element('time','',m.memory_date?safeDate(m.memory_date):'Date not provided'));item.append(element('h3','',m.title));item.append(element('div','vault-meta',m.memory_type.replaceAll('_',' ')));if(m.story)item.append(element('p','',m.story));target.append(item);
+});
+}
+let cinemaItems=[];let cinemaIndex=0;
+function renderCinema(){const m=cinemaItems[cinemaIndex];if(!m)return;document.getElementById('cinema-title').textContent=m.title;document.getElementById('cinema-meta').textContent=[m.memory_type.replaceAll('_',' '),safeDate(m.memory_date)].filter(Boolean).join(' · ')+' · '+(cinemaIndex+1)+' of '+cinemaItems.length;document.getElementById('cinema-story').textContent=m.story||'This memory has a title and date, but no written story yet.';document.getElementById('cinema-prev').disabled=cinemaIndex===0;document.getElementById('cinema-next').disabled=cinemaIndex===cinemaItems.length-1;}
+function openCinema(){cinemaItems=[...memories].sort((a,b)=>(a.memory_date||'9999-12-31').localeCompare(b.memory_date||'9999-12-31'));cinemaIndex=0;document.getElementById('timeline-view').classList.add('vault-hidden');document.getElementById('cinema-view').classList.remove('vault-hidden');if(!cinemaItems.length){document.getElementById('cinema-title').textContent='Your first memory is waiting';document.getElementById('cinema-meta').textContent='No saved memories yet';document.getElementById('cinema-story').textContent='Save a written memory to begin your personal Memory Cinema.';document.getElementById('cinema-prev').disabled=true;document.getElementById('cinema-next').disabled=true;return;}renderCinema();}
+
+document.getElementById('show-timeline').addEventListener('click',openTimeline);
+document.getElementById('show-cinema').addEventListener('click',openCinema);
+document.getElementById('cinema-prev').addEventListener('click',()=>{if(cinemaIndex>0){cinemaIndex--;renderCinema();}});
+document.getElementById('cinema-next').addEventListener('click',()=>{if(cinemaIndex<cinemaItems.length-1){cinemaIndex++;renderCinema();}});
+document.getElementById('cinema-close').addEventListener('click',()=>document.getElementById('cinema-view').classList.add('vault-hidden'));
+document.getElementById('start-letter').addEventListener('click',()=>{document.getElementById('memory-type').value='letter';document.getElementById('memory-title').value='A letter I want to leave';document.getElementById('memory-story').value='Dear ...\n\nI want you to know ...\n\nOne memory I will always carry is ...\n\nWhat I hope you remember is ...\n\nWith love,';document.getElementById('memory-form').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('memory-story').focus();});
+document.getElementById('start-interview').addEventListener('click',()=>{document.getElementById('memory-type').value='family_interview';document.getElementById('memory-title').value='Family story interview';document.getElementById('memory-story').value='Where did your story begin?\n\nWhat was home like when you were young?\n\nWho influenced you most, and why?\n\nWhat challenge taught you something important?\n\nWhat family tradition do you hope continues?\n\nWhat would you like future generations to know?';document.getElementById('memory-form').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('memory-story').focus();});
+document.getElementById('legacy-export').addEventListener('click',()=>document.getElementById('export-backup').click());
+document.getElementById('legacy-signout').addEventListener('click',()=>document.getElementById('sign-out').click());
 init().catch(()=>showStatus('The Memory Vault could not start. Please refresh and try again.','error'));
 })();
 </script>
