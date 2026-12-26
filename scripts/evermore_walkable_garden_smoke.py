@@ -11,7 +11,7 @@ checks = {
     "forward and backward inputs map to the correct movement direction": "Number(keys.forward)-Number(keys.back)" in page and "controls.moveForward(direction.z*speed)" in page,
     "touch movement controls are present": 'data-dir="forward"' in page and "pointerdown" in page,
     "headset support is capability checked": "isSessionSupported('immersive-vr')" in page and "requestSession('immersive-vr'" in page,
-    "headset controller locomotion is implemented and bounded": "gamepad.axes" in page and "setReferenceSpace" in page and "thumbstick" in page and "safe play area" in page,
+    "headset controller locomotion is implemented and bounded": "pad.axes" in page and "setReferenceSpace" in page and "thumbstick" in page and "safe play area" in page,
     "page does not accept personal uploads or capture media": 'type="file"' not in page.lower() and "getUserMedia" not in page and "mediaDevices" not in page,
     "page explains this is symbolic and not a person recreation": "not a recreation of a person" in page and "no real person's photo, voice, likeness, avatar" in page,
     "Family Home links to the walkable preview": 'href="evermore-walkable-garden.html"' in home,
