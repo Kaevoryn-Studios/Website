@@ -35,6 +35,21 @@ def main():
             assert page.locator(f'a[href="{href}"]').count() > 0, href
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
 
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for filename in (
+            "evermore.html",
+            "evermore-family-home.html",
+            "evermore-family-story-studio.html",
+            "evermore-memory-garden.html",
+            "evermore-family-story-review.html",
+            "evermore-legacy-controls.html",
+            "evermore-family-time-capsules.html",
+            "evermore-legacy-handoff.html",
+            "evermore-handoff-readiness.html",
+            "evermore-launch-readiness.html",
+        ):
+            assert f"/{filename}</loc>" in sitemap, f"sitemap includes {filename}"
+
         # Memory Garden: preview updates and clears locally without a submit
         # endpoint or a persistence mechanism.
         open_page(page, "evermore-memory-garden.html")
