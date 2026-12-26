@@ -244,5 +244,33 @@ with local_site() as url, sync_playwright() as p:
     require(not wilds_errors, f"Walkable Wilds has no uncaught browser errors during startup: {wilds_errors}")
     wilds.close()
 
+
+    # EVERMORE Living Memories: responsive intake preview, file selection, and explicit no-upload behavior.
+    evermore = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+    evermore_errors = []
+    evermore_requests = []
+    evermore.on("pageerror", lambda error: evermore_errors.append(str(error)))
+    evermore.on("request", lambda request: evermore_requests.append(request.url) if request.method != "GET" else None)
+    evermore.goto(url+"evermore.html", wait_until="networkidle")
+    require(evermore.locator("#living-memories-request").is_visible(), "EVERMORE exposes the Living Memories request section")
+    require(evermore.locator("#evermore-intake-form").is_visible(), "EVERMORE guided intake preview is visible")
+    require(evermore.locator("#evermore-intake-form button[type='submit']").inner_text() == "PREVIEW MY REQUEST", "EVERMORE labels the action as a preview, not a submission")
+    require("Not accepting uploads yet" in evermore.locator(".evermore-intake-status").inner_text(), "EVERMORE clearly states that real uploads are not open")
+    require(evermore.locator("#evermore-intake-form").get_attribute("action") is None, "EVERMORE preview form has no network submission target")
+    evermore.locator("#evermore-loved-name").fill("Sample Loved One")
+    evermore.locator("#evermore-story").fill("A sample memory for automated testing only.")
+    evermore.locator("#evermore-intake-form button[type='submit']").click()
+    require(evermore.locator("#evermore-preview-result").is_visible(), "EVERMORE explains that authorization acknowledgements are required")
+    for name in ("authority", "photo-permission", "voice-permission", "ai-disclosure", "privacy"):
+        evermore.locator(f"input[name='{name}']").check()
+    evermore.locator("input[name='moment'][value='Dance together']").check()
+    evermore.locator("#evermore-intake-form button[type='submit']").click()
+    require("Preview ready for Sample Loved One" in evermore.locator("#evermore-preview-result").inner_text(), "EVERMORE produces a local preview after permission acknowledgements")
+    require("Nothing has been uploaded, sent, or saved" in evermore.locator("#evermore-preview-result").inner_text(), "EVERMORE preview confirms no personal data is transmitted or stored")
+    require(not evermore_requests, f"EVERMORE preview makes no non-GET network requests: {evermore_requests}")
+    require(not evermore_errors, f"EVERMORE intake has no uncaught browser errors: {evermore_errors}")
+    evermore.close()
+
+
     browser.close()
 print("Multi-page browser checks completed.")
