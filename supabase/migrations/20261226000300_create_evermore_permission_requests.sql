@@ -20,12 +20,6 @@ create table if not exists public.evermore_permission_requests (
   constraint evermore_permission_withdrawal_consistent check (
     (status = 'submitted' and withdrawn_at is null)
     or (status = 'withdrawn' and withdrawn_at is not null)
-  ),
-  constraint evermore_permission_collection_owner check (
-    collection_id is null or exists (
-      select 1 from public.evermore_collections c
-      where c.id = collection_id and c.owner_id = owner_id
-    )
   )
 );
 
