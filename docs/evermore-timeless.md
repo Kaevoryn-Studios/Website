@@ -32,3 +32,11 @@ TIMELESS is the research and experience concept connecting the existing EVERMORE
 ## Science statement
 
 Biological cloning does not recreate an individual's memories or consciousness. No demonstrated technology resurrects a deceased person or enables human travel into the past. Time dilation is experimentally confirmed; backward time travel remains unproven. Future research can be monitored without presenting speculation as a capability.
+
+
+## Persistent evidence ledger (December 2026)
+
+- `evermore-evidence-ledger.html` is an authenticated, owner-private text notebook backed by `public.evermore_evidence_sources`.
+- Records include source title/type, person label, source date, origin/citation notes, evidence confidence, and a self-reported rights/permission note.
+- RLS is enabled with separate owner-scoped select, insert, update, and delete policies. Anonymous table privileges are revoked.
+- Rights labels are not legal proof or verified consent. No media upload, voice cloning, likeness generation, or AI processing is enabled.
