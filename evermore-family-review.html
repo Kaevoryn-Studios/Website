@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050711">
+<meta name="description" content="Private owner controls for reviewing shared family memories and managing album access in Kaevoryn Evermore.">
+<title>Family Review &amp; Legacy Controls | Kaevoryn Evermore</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.wrap{max-width:980px;margin:auto;padding:34px 18px 72px}.hero{text-align:center;padding:22px 0 28px}.hero h1{font-size:clamp(32px,7vw,58px);line-height:1.05;color:#f1d58e;margin:10px 0}.hero p,.note{color:var(--muted);font-size:13px;line-height:1.65}
+.panel,.album,.item{border:1px solid rgba(168,149,255,.25);border-radius:17px;padding:20px;margin:15px 0;background:linear-gradient(145deg,rgba(12,25,44,.92),rgba(34,22,55,.78))}
+.panel h2,.album h2{margin:0 0 9px;font-size:21px}.album h3{margin:0 0 8px}.item{margin:12px 0;background:rgba(5,9,20,.45);padding:15px}.item p{white-space:pre-wrap;overflow-wrap:anywhere}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.full{grid-column:1/-1}.field label{font-size:12px;color:#e6dcff}.field input,.field select,.field textarea{width:100%;min-width:0;padding:11px;border:1px solid rgba(126,234,255,.27);border-radius:10px;background:#080d1b;color:#fff;font:inherit}.field textarea{min-height:75px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 15px;border:1px solid #c5a85c;border-radius:24px;background:#29213a;color:#ffe9ad;font-weight:700;font-size:11px;letter-spacing:.5px;cursor:pointer;text-decoration:none}.btn.alt{border-color:#647a99;color:#dff7ff}.btn.danger{border-color:#a45b70;color:#ffd1dc}.btn:focus-visible,.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid #f1cb72;outline-offset:3px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.status{display:none;padding:12px;border-radius:10px;margin:12px 0;font-size:13px}.status[data-kind]{display:block;background:#17243b;color:#d8f8ff}.status[data-kind=error]{background:#421e2b;color:#ffd1dc}.hidden{display:none!important}.empty{border:1px dashed rgba(168,149,255,.35);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:13px}.meta{font-size:11px;color:#c8c0e7}.entry-story{font-size:14px;line-height:1.65}.pill{display:inline-block;border:1px solid rgba(241,203,114,.4);border-radius:30px;padding:4px 8px;color:#f6dfaa;font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+@media(max-width:640px){.form{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding-top:15px}.panel,.album{padding:16px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-wrap">
+<a class="brand" href="index.html" aria-label="Kaevoryn Studios home"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a>
+<nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="evermore.html">EVERMORE</a><a href="evermore-vault.html">MEMORY VAULT</a><a href="evermore-family-albums.html">SHARED ALBUMS</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<header class="hero"><p class="kicker">KAEVORYN EVERMORE · PRIVATE OWNER SPACE</p><h1>Family Review Center</h1><p>Review written-memory submissions before other album members can see them. Manage who can view or contribute to each shared album.</p></header>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<section id="auth-panel" class="panel"><h2>Sign in to your Kaevoryn Account</h2><p class="note">Only the owner of a shared album can review submissions or manage its members.</p>
+<form id="auth-form" class="form"><div class="field full"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" maxlength="254" required></div><div class="field full"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required></div><div class="field full"><button class="btn">SIGN IN</button></div></form></section>
+<section id="app" class="hidden">
+<div class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><div><h2>Your owner dashboard</h2><p id="account" class="note"></p></div><button id="signout" class="btn alt" type="button">SIGN OUT</button></div>
+<p class="note">New contributor entries start as pending. They remain visible only to the author and album owner until approved. Declined entries stay hidden from other members. Viewer and contributor access never exposes a member's personal Memory Vault.</p>
+<div id="albums"><div class="empty">Loading your albums…</div></div></div>
+<section class="panel"><h2>Legacy boundaries</h2><p class="note">These controls manage membership in shared written-memory albums. They do not transfer account ownership, designate a beneficiary or trusted contact, or delete a Kaevoryn Account. Account-wide deletion and estate/legacy transfer are not available in this early version. Owners can delete an entire shared album from the Shared Family Albums page.</p><div class="actions"><a class="btn alt" href="evermore-family-albums.html">OPEN SHARED FAMILY ALBUMS</a><a class="btn alt" href="evermore-vault.html">RETURN TO MY MEMORY VAULT</a></div></section>
+</section>
+<section class="panel"><h2>Privacy promise</h2><p class="note">This center handles written memories and album membership only. No photo, audio, video, voice recreation, likeness generation, AI processing, or public sharing is enabled. Review is a family moderation step, not a legal consent or identity-verification service.</p></section>
+</main>
+<footer class="site-footer"><div class="footer-brand">KAEVORYN STUDIOS</div><div class="footer-mantra">CREATE THE IMPOSSIBLE</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+'use strict';
+const db=window.supabase.createClient('https://pbapbzmkzfvjqcpdjhnq.supabase.co','sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);let user=null;
+function say(message,kind){$('status').textContent=message;$('status').dataset.kind=kind||'info';}
+function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function setState(next){user=next;$('auth-panel').classList.toggle('hidden',!!user);$('app').classList.toggle('hidden',!user);$('account').textContent=user?'Signed in as '+user.email:'';}
+function date(value){if(!value)return 'Date not provided';const d=new Date(value);return Number.isNaN(d.getTime())?'Date not provided':d.toLocaleString();}
+async function load(){
+ const host=$('albums');host.replaceChildren();
+ const {data:albums,error}=await db.from('evermore_shared_albums').select('id,title,description,created_at').eq('owner_id',user.id).order('created_at',{ascending:false});
+ if(error){host.append(node('div','empty','Your owner dashboard could not load. Please refresh and try again.'));return;}
+ if(!albums||!albums.length){host.append(node('div','empty','You do not own a shared album yet. Create one in Shared Family Albums to begin.'));return;}
+ for(const album of albums){
+  const card=node('article','album');card.append(node('h2','',album.title));if(album.description)card.append(node('p','note',album.description));
+  const pending=node('section','');pending.append(node('h3','','Pending memory submissions'));
+  const {data:entries,error:entryError}=await db.from('evermore_shared_album_entries').select('id,author_id,title,story,memory_date,memory_type,created_at').eq('album_id',album.id).eq('review_status','pending').order('created_at',{ascending:true});
+  if(entryError){pending.append(node('div','empty','The review queue could not be loaded.'));}else if(!entries||!entries.length){pending.append(node('div','empty','No memories are waiting for review.'));}
+  else for(const entry of entries){
+   const item=node('article','item');item.append(node('span','pill','Awaiting owner review'),node('h3','',entry.title),node('p','meta',(entry.memory_type||'story').replaceAll('_',' ')+' · '+date(entry.memory_date||entry.created_at)),node('p','entry-story',entry.story||'No story text was provided.'));
+   const noteField=node('div','field');const label=node('label','','Optional note for your family record');const note=node('textarea','');note.maxLength=1000;note.placeholder='Keep feedback kind and factual.';noteField.append(label,note);item.append(noteField);
+   const actions=node('div','actions');const approve=node('button','btn','APPROVE');approve.type='button';approve.addEventListener('click',async()=>{approve.disabled=true;const {error}=await db.rpc('evermore_review_shared_album_entry',{p_entry_id:entry.id,p_decision:'approved',p_note:note.value});if(error){approve.disabled=false;say('This memory could not be approved. Refresh and try again.','error');return;}say('Memory approved and now visible to album members.');await load();});
+   const decline=node('button','btn danger','DECLINE');decline.type='button';decline.addEventListener('click',async()=>{decline.disabled=true;const {error}=await db.rpc('evermore_review_shared_album_entry',{p_entry_id:entry.id,p_decision:'declined',p_note:note.value});if(error){decline.disabled=false;say('This memory could not be declined. Refresh and try again.','error');return;}say('Memory declined. It remains hidden from other album members.');await load();});
+   actions.append(approve,decline);item.append(actions);pending.append(item);
+  }
+  card.append(pending);
+  const memberSection=node('section','');memberSection.append(node('h3','','Member access'));
+  const {data:members,error:memberError}=await db.rpc('evermore_list_shared_album_members',{p_album_id:album.id});
+  if(memberError){memberSection.append(node('div','empty','Member access could not be loaded.'));}else if(!members||!members.length){memberSection.append(node('div','empty','No invited members have joined this album yet.'));}
+  else for(const member of members){
+   const item=node('div','item');item.append(node('strong','',member.email||'Account member'),node('p','meta','Joined '+date(member.joined_at)));
+   const form=node('form','form');const field=node('div','field');const label=node('label','','Album role');const select=node('select','');select.innerHTML='<option value="viewer">Viewer — read only</option><option value="contributor">Contributor — submit memories</option>';select.value=member.role;field.append(label,select);const actions=node('div','actions');const save=node('button','btn alt','SAVE ROLE');save.type='submit';const remove=node('button','btn danger','REMOVE ACCESS');remove.type='button';actions.append(save,remove);form.append(field,actions);
+   form.addEventListener('submit',async ev=>{ev.preventDefault();save.disabled=true;const {error}=await db.rpc('evermore_set_shared_album_member_role',{p_album_id:album.id,p_user_id:member.user_id,p_role:select.value});if(error){save.disabled=false;say('Member role could not be updated.','error');return;}say('Member role updated.');await load();});
+   remove.addEventListener('click',async()=>{if(!window.confirm('Remove this member from the shared album? Their access to this album will end.'))return;remove.disabled=true;const {error}=await db.rpc('evermore_remove_shared_album_member',{p_album_id:album.id,p_user_id:member.user_id});if(error){remove.disabled=false;say('Member access could not be removed.','error');return;}say('Member access removed.');await load();});
+   item.append(form);memberSection.append(item);
+  }
+  card.append(memberSection);const links=node('div','actions');const albumLink=node('a','btn alt','OPEN ALBUM & INVITATIONS');albumLink.href='evermore-family-albums.html';links.append(albumLink);card.append(links);host.append(card);
+ }
+}
+$('auth-form').addEventListener('submit',async ev=>{ev.preventDefault();const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){say('Sign-in failed. Check your email and password.','error');return;}setState(data.user);await load();say('Welcome to your Family Review Center.');});
+$('signout').addEventListener('click',async()=>{const {error}=await db.auth.signOut();if(error){say('Could not sign out.','error');return;}setState(null);say('You have signed out.');});
+db.auth.getSession().then(async({data,error})=>{if(error){say('Could not check your sign-in.','error');return;}setState(data.session?.user||null);if(user)await load();});
+db.auth.onAuthStateChange((_event,session)=>{setState(session?.user||null);if(session)setTimeout(load,0);});
+})();
+</script>
+</body></html>
