@@ -15,7 +15,9 @@ on:
       - "scripts/evermore_family_story_smoke.py"
       - "scripts/evermore_permission_center_smoke.py"
       - "scripts/evermore_human_review_smoke.py"
+      - "scripts/evermore_secure_media_smoke.py"
       - "docs/evermore-permission-requests.md"
+      - "docs/evermore-secure-media-intake.md"
       - "supabase/migrations/**"
       - ".github/workflows/website-smoke.yml"
       - "sitemap.xml"
@@ -62,6 +64,8 @@ jobs:
         run: python scripts/evermore_permission_center_smoke.py
       - name: Run EVERMORE human review console checks
         run: python scripts/evermore_human_review_smoke.py
+      - name: Run EVERMORE secure media foundation checks
+        run: python scripts/evermore_secure_media_smoke.py
       - name: Run responsive browser checks
         run: |
           python scripts/website_browser_test.py
