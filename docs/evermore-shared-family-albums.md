@@ -25,6 +25,11 @@ This migration adds shared written-memory albums, separate from existing owner-o
 - This is not estate/beneficiary transfer, trusted-contact service, or full-account deletion.
 - The private media bucket remains closed with no Storage access policies.
 
+## Owner invitation management
+- Album owners can review invitation email, role, status, and expiry through a protected RPC.
+- Owners can revoke pending invitations; invitation tokens are not returned by the listing function.
+- Accepted and revoked invitations remain as minimal audit records until the album is deleted.
+
 ## Operational limitations
 - Invitation codes are displayed for manual sharing; no email provider is wired up.
 - Email confirmation and account recovery depend on existing Supabase Auth email configuration.
