@@ -59,7 +59,8 @@ def main():
         assert page.locator("#count").inner_text() == "0 of 24 planning checks marked"
         boxes.nth(0).check()
         assert page.locator("#count").inner_text() == "1 of 24 planning checks marked"
-        assert page.locator("#bar").evaluate("(el) => el.style.width") == "4.16667%"
+        width = page.locator("#bar").evaluate("(el) => parseFloat(el.style.width)")
+        assert abs(width - (100 / 24)) < 0.001
         page.locator("#reset").click()
         assert page.locator("#count").inner_text() == "0 of 24 planning checks marked"
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
