@@ -45,6 +45,7 @@ class Probe(HTMLParser):
         self.controls = []
         self.labels_for = set()
         self.label_stack = []
+        self.wrapped_controls = set()
         self.links = []
         self.buttons = []
         self._text_stack = []
@@ -81,7 +82,7 @@ class Probe(HTMLParser):
         if tag == "a":
             self._text_stack.append({"tag": "a", "text": "", "aria": a.get("aria-label"),
                                      "href": a.get("href"), "classes": a.get("class", "")})
-            if "skip" in a.get("class", "").split():
+            if {"skip", "skip-link"} & set(a.get("class", "").split()):
                 self.skip_targets.append(a.get("href", ""))
         if tag == "button":
             self._text_stack.append({"tag": "button", "text": "", "aria": a.get("aria-label")})
@@ -90,7 +91,8 @@ class Probe(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "label" and self.label_stack:
-            self.label_stack.pop()
+            controls = self.label_stack.pop()
+            self.wrapped_controls.update(id(control) for control in controls)
         if tag in ("a", "button"):
             for i in range(len(self._text_stack) - 1, -1, -1):
                 if self._text_stack[i]["tag"] == tag:
@@ -125,10 +127,8 @@ for filename in PAGES:
                 for target in probe.skip_targets), f"{filename}: skip link points to an existing target")
     for control in probe.controls:
         named = bool(control["aria"] or control["labelledby"] or
-                     (control["id"] and control["id"] in probe.labels_for))
-        if not named:
-            # A control nested in a label is associated implicitly by HTML.
-            named = any(control in group for group in [])
+                     (control["id"] and control["id"] in probe.labels_for) or
+                     id(control) in probe.wrapped_controls)
         require(named, f"{filename}: {control['tag']} control has an accessible label")
     for link in probe.links:
         require(bool(link["aria"] or link["text"].strip()),
