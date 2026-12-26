@@ -2,13 +2,15 @@
 
 ## Current state
 
-The existing **Infinity Accounts** Supabase project now contains an empty Storage bucket named `evermore-private`.
+The active **Infinity Accounts** Supabase project is now the shared authentication and text-vault backend for EVERMORE and MY INFINITY. The earlier Vault page pointed to a separate Supabase project that is currently inactive; this change reconnects the Vault to the active Kaevoryn Account system. No data from the inactive project has been migrated or verified. The active project also contains an empty Storage bucket named `evermore-private`.
 
 - **Visibility:** private (`public = false`).
 - **Per-file cap:** 20 MiB.
 - **Allowed media types:** JPEG, PNG, WebP, MP3, WAV, M4A/MP4 audio, MP4 video, and QuickTime video.
 - **Access policies:** none have been added for this bucket.
 - **Uploads:** not enabled by the website. The current EVERMORE intake remains a local-only preview.
+- **Written Vault:** `evermore_collections` and `evermore_memories` tables now exist in Infinity Accounts with row-level security; each signed-in user can access only their own rows.
+- **Login:** the Vault uses the same Kaevoryn Account credentials as MY INFINITY.
 
 A private bucket is not enough by itself: Supabase Storage denies file operations until Storage RLS policies explicitly allow them. This bucket is intentionally left with no policies, so it is a reserved, inaccessible destination—not an active upload service.
 
@@ -28,7 +30,7 @@ A private bucket is not enough by itself: Supabase Storage denies file operation
 
 - No upload UI or network upload call.
 - No Storage RLS policies, signed URLs, or public access.
-- No consent or memorial metadata tables.
+- No consent, authorization-review, or media metadata tables.
 - No AI voice, image, or video generation.
 - No real submission endpoint.
 
@@ -37,3 +39,8 @@ The existing page must continue to say **“Not accepting uploads yet”** until
 ## Reproducible migration
 
 The companion SQL migration is in `supabase/migrations/20261226000100_create_evermore_private_bucket.sql`. It creates only the empty private bucket and deliberately adds no access policy.
+
+
+## Written Vault migration
+
+The active project has a text-only Vault schema with owner-scoped RLS. Its reproducible migration is `supabase/migrations/20261226000200_create_evermore_text_vault.sql`. The live `evermore-vault.html` now uses the active Infinity Accounts project and directs account recovery/management to the shared Account Center. The separate older Supabase project is inactive; its contents have not been inspected or migrated. Do not delete or restore it as part of this change.
