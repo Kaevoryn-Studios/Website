@@ -102,4 +102,25 @@ require("kaevoryn.infinityCompanion.plan.v1" in companion_source, "existing Infi
 require("kaevoryn.infinityExperiencePlan.v1" in center_source, "Experience Center itinerary storage key is versioned and separate")
 require("kaevoryn.infinityVRComfort.v1" in center_source, "VR comfort preferences use a versioned local key")
 
+
+# EVERMORE permission-request migration must remain metadata-only and owner-scoped.
+permission_migration = ROOT/"supabase/migrations/20261226000300_create_evermore_permission_requests.sql"
+require(permission_migration.is_file(), "EVERMORE permission-request migration exists")
+permission_sql = permission_migration.read_text(encoding="utf-8").lower()
+for phrase in (
+    "alter table public.evermore_permission_requests enable row level security",
+    "owners can view their own evermore permission requests",
+    "owners can submit their own evermore permission requests",
+    "owners can withdraw their own submitted evermore requests",
+    "grant select on public.evermore_permission_requests to authenticated",
+    "grant update (status, withdrawn_at)",
+    "status = 'withdrawn'",
+    "status = 'submitted'",
+):
+    require(phrase in permission_sql, f"EVERMORE permission migration includes safeguard: {phrase}")
+require("grant delete" not in permission_sql, "EVERMORE permission requests cannot be deleted by signed-in owners")
+require("to anon" not in permission_sql, "EVERMORE permission requests grant no anonymous access")
+require("storage.objects" not in permission_sql and "create policy" in permission_sql, "EVERMORE permission requests do not open media storage")
+require("not proof of legal authority or consent" in permission_sql, "EVERMORE permission schema documents its legal limitation")
+
 print(f"Static checks completed for {len(pages)} HTML pages.")
