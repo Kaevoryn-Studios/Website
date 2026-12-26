@@ -8,6 +8,7 @@ checks = {
     "walkable garden page exists": "Walkable Memory Garden" in page and "EVERMORE" in page,
     "three-dimensional scene uses pinned Three.js version": "three@0.166.1" in page and "THREE.WebGLRenderer" in page,
     "keyboard walking controls are present": "keydown" in page and "moveForward" in page and "moveRight" in page,
+    "forward and backward inputs map to the correct movement direction": "Number(keys.forward)-Number(keys.back)" in page and "controls.moveForward(direction.z*speed)" in page,
     "touch movement controls are present": 'data-dir="forward"' in page and "pointerdown" in page,
     "headset support is capability checked": "isSessionSupported('immersive-vr')" in page and "requestSession('immersive-vr'" in page,
     "headset limitations are disclosed": "Controller locomotion is not included yet" in page and "WebXR availability" in page,
