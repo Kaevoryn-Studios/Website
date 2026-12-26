@@ -52,7 +52,7 @@ def main():
                 "guest day outline reflects the selected activity")
 
         # Welcome desk: searchable directory and guided resource routing.
-        open_page(page, "guest-services.html")
+        open_page(page, url, "guest-services.html")
         page.locator("#directorySearch").fill("maps")
         require("matching resource" in page.locator("#searchCount").inner_text().lower(),
                 "guest services directory filters matching resources")
@@ -65,7 +65,7 @@ def main():
                 "guided guest help recommends the interactive map")
 
         # Interactive park map: selecting a place adds it to a local day plan.
-        open_page(page, "infinity-interactive-park-map.html")
+        open_page(page, url, "infinity-interactive-park-map.html")
         page.locator('.park[data-park="kingdoms"]').click()
         page.locator("#places [data-select]").first.click()
         selected_name = page.locator("#detailName").inner_text()
@@ -79,7 +79,7 @@ def main():
                 "map prevents adding the same stop twice")
 
         # Companion: local checklist saves, restores and clears without losing plan details.
-        open_page(page, "infinity-companion.html")
+        open_page(page, url, "infinity-companion.html")
         page.locator("#parkChoice").select_option(label="Kaevoryn Wilds")
         page.locator("#planName").fill("Family adventure")
         page.locator("#checklist input").first.check()
@@ -97,7 +97,7 @@ def main():
                 "clearing checklist preserves the plan name and destination")
 
         # Comfort Center: private local preferences and rest-stop planning.
-        open_page(page, "infinity-accessibility-center.html")
+        open_page(page, url, "infinity-accessibility-center.html")
         page.locator("#pace").select_option(label="Balanced day")
         page.locator("#save").click()
         profile = page.evaluate("JSON.parse(localStorage.getItem('kaevorynInfinityComfort.v1') || 'null')")
