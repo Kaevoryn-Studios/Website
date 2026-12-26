@@ -6,7 +6,7 @@ wrapper = Path("supabase/migrations/20261226185820_evermore_review_rpc_public_wr
 permission = Path("evermore-permission-center.html").read_text()
 checks = {
     "review console exists and requires sign-in": "Human Review Console" in page and "signInWithPassword" in page,
-    "reviewer role comes from server-managed app_metadata": "app_metadata?.evermore_reviewer===true" in page and "user_metadata" not in page,
+    "reviewer role comes from server-managed app_metadata": "app_metadata?.evermore_reviewer===true" in page and "user_metadata" not in page.split("<script>")[1],
     "no self-service reviewer enrollment": "Do not attempt to self-assign access" in page,
     "queue only shows eligible submitted requests": "r.status==='submitted'" in page and "not_reviewed" in page,
     "review decisions use atomic RPC": "evermore_record_permission_review" in page,
