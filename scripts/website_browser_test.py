@@ -304,5 +304,37 @@ with local_site() as url, sync_playwright() as p:
     require(not vault_errors, f"EVERMORE Vault has no uncaught browser errors while signed out: {vault_errors}")
     vault.close()
 
+
+    # EVERMORE signed-in demo state: exercise the new text-only story tools without real account data.
+    vault_demo = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+    demo_errors = []
+    vault_demo.on("pageerror", lambda error: demo_errors.append(str(error)))
+    vault_demo.route(
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js",
+        lambda route: route.fulfill(
+            status=200,
+            content_type="application/javascript",
+            body="""window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{id:'test-user',email:'demo@example.test'}}},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({error:null})},from:()=>({select:()=>({order:async()=>({data:[],error:null})})})})};""",
+        ),
+    )
+    vault_demo.goto(url+"evermore-vault.html", wait_until="networkidle")
+    require(vault_demo.locator("#app-panel").is_visible(), "EVERMORE demo account reveals the private Vault tools")
+    require(vault_demo.locator("#family-legacy-controls").is_visible(), "EVERMORE shows private album and Legacy Vault controls")
+    vault_demo.locator("#show-timeline").click()
+    require(vault_demo.locator("#timeline-view").is_visible(), "EVERMORE opens the Life Story Timeline")
+    require("timeline will appear" in vault_demo.locator("#timeline-view").inner_text(), "EVERMORE timeline explains its empty state")
+    vault_demo.locator("#show-cinema").click()
+    require(vault_demo.locator("#cinema-view").is_visible(), "EVERMORE opens text-only Memory Cinema")
+    require("Your first memory is waiting" in vault_demo.locator("#cinema-title").inner_text(), "EVERMORE Memory Cinema explains its empty state")
+    vault_demo.locator("#start-letter").click()
+    require(vault_demo.locator("#memory-type").input_value() == "letter", "EVERMORE letter starter selects the letter memory type")
+    require("Dear" in vault_demo.locator("#memory-story").input_value(), "EVERMORE letter starter provides a guided writing prompt")
+    vault_demo.locator("#start-interview").click()
+    require(vault_demo.locator("#memory-type").input_value() == "family_interview", "EVERMORE family interview starter selects its memory type")
+    require("future generations" in vault_demo.locator("#memory-story").input_value(), "EVERMORE family interview provides guided questions")
+    require(vault_demo.locator('input[type="file"]').count() == 0, "EVERMORE story tools still expose no media upload input")
+    require(not demo_errors, f"EVERMORE story tools have no uncaught browser errors: {demo_errors}")
+    vault_demo.close()
+
     browser.close()
 print("Multi-page browser checks completed.")
