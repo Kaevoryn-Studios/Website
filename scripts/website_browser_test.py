@@ -286,7 +286,13 @@ with local_site() as url, sync_playwright() as p:
         ),
     )
     vault.goto(url+"evermore-vault.html", wait_until="networkidle")
-    require(vault.locator("#auth-panel").is_visible(), "EVERMORE Vault shows sign-in while signed out")
+    
+    require(vault.locator("#privacy-center").is_visible(), "EVERMORE Privacy & Safety Center is visible before sign-in")
+    privacy_copy = vault.locator("#privacy-center").inner_text()
+    require("Media uploads are closed" in privacy_copy, "EVERMORE privacy center clearly says media uploads are closed")
+    require("published media-retention schedule" in privacy_copy, "EVERMORE privacy center discloses unfinished retention and withdrawal controls")
+    require("No photo, voice, or video upload" in privacy_copy, "EVERMORE privacy center confirms there is no media processing")
+require(vault.locator("#auth-panel").is_visible(), "EVERMORE Vault shows sign-in while signed out")
     require(vault.locator("#app-panel").is_hidden(), "EVERMORE Vault keeps private memories hidden while signed out")
     require("same sign-in used by MY INFINITY" in vault.locator(".vault-warning").inner_text(), "EVERMORE Vault explains the shared Kaevoryn account")
     config = vault.evaluate("() => window.__vaultConfig")
