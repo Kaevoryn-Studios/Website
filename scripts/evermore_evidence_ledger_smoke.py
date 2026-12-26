@@ -2,7 +2,7 @@ from pathlib import Path
 
 page = Path("evermore-evidence-ledger.html").read_text()
 timeless = Path("evermore-timeless.html").read_text()
-migration = Path("supabase/migrations/20261226000800_evermore_persistent_evidence_sources.sql").read_text()
+migration = Path("supabase/migrations/20261226164440_evermore_persistent_evidence_sources.sql").read_text()
 checks = {
     "persistent ledger page exists": "EVERMORE Evidence Ledger" in page,
     "requires authenticated account": "signInWithPassword" in page and "auth.getSession" in page,
