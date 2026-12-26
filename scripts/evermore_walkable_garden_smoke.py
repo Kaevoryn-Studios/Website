@@ -10,6 +10,7 @@ checks = {
     "keyboard walking controls are present": "keydown" in page and "moveForward" in page and "moveRight" in page,
     "forward and backward inputs map to the correct movement direction": "Number(keys.forward)-Number(keys.back)" in page and "controls.moveForward(direction.z*speed)" in page,
     "touch movement controls are present": 'data-dir="forward"' in page and "pointerdown" in page,
+    "analog virtual joystick is present and drives movement": 'id="virtual-stick"' in page and "updateStick(e)" in page and "analogX" in page and "analogY" in page,
     "headset support is capability checked": "isSessionSupported('immersive-vr')" in page and "requestSession('immersive-vr'" in page,
     "headset controller locomotion is implemented and bounded": "pad.axes" in page and "setReferenceSpace" in page and "thumbstick" in page and "safe play area" in page,
     "page does not accept personal uploads or capture media": 'type="file"' not in page.lower() and "getUserMedia" not in page and "mediaDevices" not in page,
