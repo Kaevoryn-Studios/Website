@@ -50,7 +50,7 @@
 </div></header>
 <main id="main-content" class="vault-wrap">
 <header class="vault-hero"><p class="kicker">KAEVORYN EVERMORE · PRIVATE SPACE</p><h1>Your Memory Vault</h1><p>A gentle place for written memories, meaningful dates, letters, and stories you choose to preserve.</p></header>
-<div class="vault-warning"><strong>Early text-only version.</strong> Do not enter highly sensitive information. Photo, audio, and video uploads are not supported. Use a unique password and sign out on shared devices. Your saved entries are designed to be visible only to your signed-in account.</div>
+<div class="vault-warning"><strong>Private text-only version.</strong> This Vault uses your Kaevoryn Account—the same sign-in used by MY INFINITY. An older Vault-only login may not work with this shared account system. <a href="infinity-auth.html">Open Account Center</a> to manage your account. Do not enter highly sensitive information. Photo, audio, and video uploads are not supported. Sign out on shared devices. Your saved entries are restricted to your signed-in account.</div>
 <div id="status" class="vault-status" role="status" aria-live="polite"></div>
 <section id="auth-panel" class="vault-panel" aria-labelledby="auth-title">
 <h2 id="auth-title">Enter your private space</h2>
@@ -154,7 +154,7 @@ collections=c.data||[];memories=m.data||[];render();
 }
 async function init(){
 if(!window.supabase||!window.supabase.createClient){showStatus('The secure sign-in service did not load. Check your connection and refresh.','error');return;}
-client=window.supabase.createClient('https://itcbyurixjfszmktlwnh.supabase.co','sb_publishable__R3Zpf4cjUo5zmqBzNK6lA_-quWDNJ_', {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+client=window.supabase.createClient('https://pbapbzmkzfvjqcpdjhnq.supabase.co','sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o', {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const {data,error}=await client.auth.getSession();
 if(error){showStatus('Could not check your sign-in session. Please refresh.','error');return;}
 setSignedIn(data.session?data.session.user:null);
@@ -176,7 +176,7 @@ setSignedIn(data.user);await loadData();showStatus('Welcome to your private Memo
 document.getElementById('sign-up').addEventListener('click',async()=>{
 clearStatus();const email=document.getElementById('email').value.trim();const password=document.getElementById('password').value;
 if(!email||password.length<8){showStatus('Enter a valid email and a password of at least 8 characters.','error');return;}
-const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
+const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+'/infinity-auth.html'}});
 if(error){showStatus('Account creation could not be completed. Please check the details and try again.','error');return;}
 if(data.session&&data.user){setSignedIn(data.user);await loadData();showStatus('Your account is ready.','success');}
 else showStatus('Check your email for a confirmation link before signing in. If the link does not return here, the site redirect settings may need updating.','success');
