@@ -22,3 +22,14 @@ No files, recordings, identity documents, evidence, or free-text claims are stor
 
 ## Release limitation
 No public intake UI is connected to this table. Do not enable media uploads or AI processing based on this schema. Before launch, add human review, verified authority evidence handling, published privacy terms, withdrawal and retention procedures, and independent security tests.
+
+
+## Permission Center (December 2026)
+
+- `evermore-permission-center.html` is the signed-in owner interface for recording separate requests for private family archiving, photo/likeness, voice, video, AI derivatives, private family sharing, and public/promotional sharing.
+- Each selected purpose creates a separate row in `public.evermore_permission_requests`. The owner can withdraw an individual submitted request; owners cannot delete requests or mark them approved.
+- Added `subject_label` (short label only), `authority_reference` (a pointer to a document held elsewhere, not proof), `review_status`, and `reviewed_at`.
+- `review_status` defaults to `not_reviewed` and is not writable by authenticated browser clients. A reviewer queue is not connected yet; the UI explicitly says no approval is granted.
+- The migration expands allowed scopes to `family_archive` and `family_sharing` while preserving separate image, voice, video, AI, and public-sharing requests.
+- No media, identity papers, estate documents, or evidence files are uploaded or stored. No AI processing is enabled.
+- Withdrawal records a state change only. It does not delete source media or automatically stop any separate downstream service.
