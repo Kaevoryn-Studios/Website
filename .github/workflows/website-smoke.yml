@@ -81,6 +81,8 @@ jobs:
         run: python scripts/evermore_final_quality_gate.py
       - name: Run EVERMORE walkable garden checks
         run: python scripts/evermore_walkable_garden_smoke.py
+      - name: Run Infinity guest journey checks
+        run: python scripts/infinity_guest_journey_smoke.py
       - name: Run responsive browser checks
         run: |
           python scripts/website_browser_test.py
