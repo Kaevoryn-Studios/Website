@@ -115,3 +115,26 @@ grant execute on function public.evermore_revoke_album_invitation(uuid) to authe
 comment on table public.evermore_shared_albums is 'Shared text-only family albums. Media uploads and legacy account transfer are not enabled.';
 comment on table public.evermore_shared_album_invitations is 'Private one-time email-bound invitation tokens; inaccessible directly to API roles.';
 comment on table public.evermore_shared_album_entries is 'Written entries only; access is enforced by album membership and role.';
+create or replace function public.evermore_list_album_invitations(p_album_id uuid)
+returns table(invitation_id uuid,invited_email text,role text,status text,expires_at timestamptz)
+language plpgsql security definer set search_path=pg_catalog,public,auth as $$
+begin
+ if auth.uid() is null then raise exception 'Authentication required'; end if;
+ if not private.evermore_is_shared_album_owner(p_album_id,auth.uid()) then raise exception 'Only the album owner can view invitations'; end if;
+ return query select i.id,i.invited_email,i.role,i.status,i.expires_at
+ from public.evermore_shared_album_invitations i where i.album_id=p_album_id order by i.created_at desc;
+end; $$;
+create or replace function public.evermore_revoke_album_invitation_by_id(p_invitation_id uuid)
+returns boolean language plpgsql security definer set search_path=pg_catalog,public,auth as $$
+begin
+ if auth.uid() is null then raise exception 'Authentication required'; end if;
+ update public.evermore_shared_album_invitations i set status='revoked',revoked_at=now()
+ where i.id=p_invitation_id and i.status='pending'
+ and private.evermore_is_shared_album_owner(i.album_id,auth.uid());
+ if not found then raise exception 'Pending invitation not found or not owned by this account'; end if;
+ return true;
+end; $$;
+revoke all on function public.evermore_list_album_invitations(uuid) from public,anon;
+revoke all on function public.evermore_revoke_album_invitation_by_id(uuid) from public,anon;
+grant execute on function public.evermore_list_album_invitations(uuid) to authenticated;
+grant execute on function public.evermore_revoke_album_invitation_by_id(uuid) to authenticated;
