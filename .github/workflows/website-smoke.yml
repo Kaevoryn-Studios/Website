@@ -24,6 +24,9 @@ on:
       - "supabase/migrations/**"
       - ".github/workflows/website-smoke.yml"
       - "sitemap.xml"
+      - "scripts/**"
+      - "docs/**"
+      - "supabase/**"
   workflow_dispatch:
 
 permissions:
