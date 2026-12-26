@@ -272,5 +272,29 @@ with local_site() as url, sync_playwright() as p:
     evermore.close()
 
 
+
+    # EVERMORE Memory Vault: shared Kaevoryn account connection and safe signed-out state.
+    vault = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+    vault_errors = []
+    vault.on("pageerror", lambda error: vault_errors.append(str(error)))
+    vault.route(
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js",
+        lambda route: route.fulfill(
+            status=200,
+            content_type="application/javascript",
+            body="""window.supabase={createClient:(url,key)=>{window.__vaultConfig={url,key};return {auth:{getSession:async()=>({data:{session:null},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signInWithPassword:async()=>({data:{},error:{message:'test stub'}}),signUp:async()=>({data:{},error:{message:'test stub'}}),signOut:async()=>({error:null})},from:()=>({select:()=>({order:async()=>({data:[],error:null})})})};}};""",
+        ),
+    )
+    vault.goto(url+"evermore-vault.html", wait_until="networkidle")
+    require(vault.locator("#auth-panel").is_visible(), "EVERMORE Vault shows sign-in while signed out")
+    require(vault.locator("#app-panel").is_hidden(), "EVERMORE Vault keeps private memories hidden while signed out")
+    require("same sign-in used by MY INFINITY" in vault.locator(".vault-warning").inner_text(), "EVERMORE Vault explains the shared Kaevoryn account")
+    config = vault.evaluate("() => window.__vaultConfig")
+    require(config["url"] == "https://pbapbzmkzfvjqcpdjhnq.supabase.co", "EVERMORE Vault connects to the active Infinity Accounts project")
+    require(config["key"] == "sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o", "EVERMORE Vault uses the active project's publishable key")
+    require(vault.locator('input[type="file"]').count() == 0, "EVERMORE Vault remains text-only with no media upload controls")
+    require(not vault_errors, f"EVERMORE Vault has no uncaught browser errors while signed out: {vault_errors}")
+    vault.close()
+
     browser.close()
 print("Multi-page browser checks completed.")
