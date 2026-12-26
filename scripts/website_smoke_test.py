@@ -137,3 +137,9 @@ for phrase in ("enable row level security", "evermore_is_shared_album_member", "
 require("grant insert on public.evermore_shared_album_members" not in shared_sql, "members cannot self-enroll by direct table insert")
 require("grant select,insert,update,delete on public.evermore_shared_album_invitations" not in shared_sql, "invitation tokens have no direct API table access")
 require("storage.objects" not in shared_sql, "shared albums do not open media storage")
+require("evermore_list_album_invitations" in shared_sql and "evermore_revoke_album_invitation_by_id" in shared_sql, "owners can review and revoke invitations")
+shared_page = (ROOT/"evermore-family-albums.html").read_text(encoding="utf-8")
+for phrase in ("evermore_create_album_invitation", "evermore_accept_album_invitation", "evermore_list_album_invitations", "evermore_revoke_album_invitation_by_id", "viewer", "contributor", "Privacy boundaries"):
+    require(phrase in shared_page, f"EVERMORE shared-album page includes: {phrase}")
+require('type="file"' not in shared_page, "shared family albums accept no media uploads")
+
