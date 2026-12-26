@@ -17,6 +17,7 @@ on:
       - "scripts/evermore_human_review_smoke.py"
       - "scripts/evermore_secure_media_smoke.py"
       - "scripts/evermore_album_rpc_security_smoke.py"
+      - "scripts/evermore_final_quality_gate.py"
       - "docs/evermore-permission-requests.md"
       - "docs/evermore-secure-media-intake.md"
       - "docs/evermore-album-rpc-security.md"
@@ -70,6 +71,8 @@ jobs:
         run: python scripts/evermore_secure_media_smoke.py
       - name: Run EVERMORE album RPC security checks
         run: python scripts/evermore_album_rpc_security_smoke.py
+      - name: Run EVERMORE final quality gate
+        run: python scripts/evermore_final_quality_gate.py
       - name: Run responsive browser checks
         run: |
           python scripts/website_browser_test.py
