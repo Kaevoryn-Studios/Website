@@ -360,5 +360,31 @@ with local_site() as url, sync_playwright() as p:
     require(not shared_errors, f"Shared album signed-out page has no uncaught browser errors: {shared_errors}")
     shared.close()
 
+
+    # EVERMORE Family Review Center: owner-only dashboard and review interactions.
+    review = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+    review_errors = []
+    review.on("pageerror", lambda error: review_errors.append(str(error)))
+    review.route(
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js",
+        lambda route: route.fulfill(
+            status=200,
+            content_type="application/javascript",
+            body="""window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{id:'owner-demo',email:'owner@example.test'}}},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({error:null})},from:(table)=>({select:()=>{const chain={eq:()=>chain,order:async()=>({data:table==='evermore_shared_albums'?[{id:'album-demo',title:'Family Stories',description:'A private album'}]:table==='evermore_shared_album_entries'?[{id:'entry-demo',author_id:'member-demo',title:'A childhood memory',story:'A sample story for browser testing.',memory_date:null,memory_type:'story',created_at:'2026-12-26T12:00:00Z'}]:[],error:null})};return chain;}}),rpc:async(name)=>({data:name==='evermore_list_shared_album_members'?[{user_id:'member-demo',email:'member@example.test',role:'viewer',joined_at:'2026-12-26T12:00:00Z'}]:true,error:null})})};""",
+        ),
+    )
+    review.goto(url+"evermore-family-review.html", wait_until="networkidle")
+    require(review.locator("h1").inner_text() == "Family Review Center", "EVERMORE Family Review Center opens")
+    require(review.locator("#app").is_visible(), "Signed-in album owner sees the Family Review dashboard")
+    require("A childhood memory" in review.locator("#albums").inner_text(), "Family Review Center displays pending written submissions")
+    require("member@example.test" in review.locator("#albums").inner_text(), "Family Review Center displays album member access")
+    require(review.locator('input[type="file"]').count() == 0, "Family Review Center has no media upload controls")
+    dims = review.evaluate("() => ({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth})")
+    require(dims["document"] <= dims["viewport"] + 1, f"Family Review Center fits a phone viewport ({dims})")
+    review.get_by_role("button", name="APPROVE").click()
+    require("Memory approved" in review.locator("#status").inner_text(), "Family Review Center can approve a pending memory through its RPC")
+    require(not review_errors, f"Family Review Center has no uncaught browser errors: {review_errors}")
+    review.close()
+
     browser.close()
 print("Multi-page browser checks completed.")

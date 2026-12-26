@@ -143,3 +143,30 @@ for phrase in ("evermore_create_album_invitation", "evermore_accept_album_invita
     require(phrase in shared_page, f"EVERMORE shared-album page includes: {phrase}")
 require('type="file"' not in shared_page, "shared family albums accept no media uploads")
 
+
+# EVERMORE Family Review Center and owner-controlled legacy access.
+review_migration = ROOT/"supabase/migrations/20261226000500_evermore_family_review_and_legacy_controls.sql"
+require(review_migration.is_file(), "EVERMORE family review and legacy-controls migration exists")
+review_sql = review_migration.read_text(encoding="utf-8").lower()
+for phrase in (
+    "review_status text not null default 'approved'",
+    "alter column review_status set default 'pending'",
+    "members see approved entries and owners or authors see their own review items",
+    "evermore_review_shared_album_entry",
+    "evermore_list_shared_album_members",
+    "evermore_set_shared_album_member_role",
+    "evermore_remove_shared_album_member",
+    "revoke insert, update on public.evermore_shared_album_entries from authenticated",
+    "grant execute on function public.evermore_review_shared_album_entry",
+):
+    require(phrase in review_sql, f"EVERMORE review migration includes safeguard: {phrase}")
+require("storage.objects" not in review_sql, "EVERMORE review migration does not open media storage")
+review_page = (ROOT/"evermore-family-review.html").read_text(encoding="utf-8")
+for phrase in ("Family Review Center", "evermore_review_shared_album_entry", "evermore_list_shared_album_members", "evermore_set_shared_album_member_role", "evermore_remove_shared_album_member", "APPROVE", "DECLINE", "REMOVE ACCESS", "Legacy boundaries"):
+    require(phrase in review_page, f"EVERMORE Family Review Center includes: {phrase}")
+require('type="file"' not in review_page, "EVERMORE Family Review Center has no media upload controls")
+shared_page = (ROOT/"evermore-family-albums.html").read_text(encoding="utf-8")
+require("evermore-family-review.html" in shared_page, "Shared Family Albums links owners to the Family Review Center")
+require("review_status" in shared_page and "submitted for owner review" in shared_page.lower(), "Shared Family Albums explains pending owner review")
+vault_page = (ROOT/"evermore-vault.html").read_text(encoding="utf-8")
+require("evermore-family-review.html" in vault_page, "Memory Vault links to Family Review Center")
