@@ -103,3 +103,29 @@ require("kaevoryn.infinityExperiencePlan.v1" in center_source, "Experience Cente
 require("kaevoryn.infinityVRComfort.v1" in center_source, "VR comfort preferences use a versioned local key")
 
 print(f"Static checks completed for {len(pages)} HTML pages.")
+
+# EVERMORE privacy, permission, and text-only memory experiences.
+permission_migration = ROOT/"supabase/migrations/20261226000300_create_evermore_permission_requests.sql"
+require(permission_migration.is_file(), "EVERMORE permission-request migration exists")
+permission_sql = permission_migration.read_text(encoding="utf-8").lower()
+for phrase in (
+    "alter table public.evermore_permission_requests enable row level security",
+    "owners can view their own evermore permission requests",
+    "owners can submit their own evermore permission requests",
+    "owners can withdraw their own submitted evermore requests",
+    "grant select on public.evermore_permission_requests to authenticated",
+    "grant update (status, withdrawn_at)",
+    "status = 'withdrawn'",
+    "status = 'submitted'",
+):
+    require(phrase in permission_sql, f"EVERMORE permission migration includes safeguard: {phrase}")
+require("grant delete" not in permission_sql, "EVERMORE permission requests cannot be deleted by signed-in owners")
+require("to anon" not in permission_sql, "EVERMORE permission requests grant no anonymous access")
+require("storage.objects" not in permission_sql and "create policy" in permission_sql, "EVERMORE permission requests do not open media storage")
+require("not proof of legal authority or consent" in permission_sql, "EVERMORE permission schema documents its legal limitation")
+
+evermore = (ROOT/"evermore-vault.html").read_text(encoding="utf-8")
+for phrase in ("id=\"privacy-center\"", "Life Story Timeline", "Memory Cinema", "START A FAMILY INTERVIEW",
+               "Private family albums", "Legacy Vault Controls", "not enabled"):
+    require(phrase in evermore, f"EVERMORE includes expected privacy or memory feature: {phrase}")
+require('type="file"' not in evermore, "EVERMORE Vault has no media file upload input")
