@@ -293,6 +293,8 @@ with local_site() as url, sync_playwright() as p:
     require(config["url"] == "https://pbapbzmkzfvjqcpdjhnq.supabase.co", "EVERMORE Vault connects to the active Infinity Accounts project")
     require(config["key"] == "sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o", "EVERMORE Vault uses the active project's publishable key")
     require(vault.locator('input[type="file"]').count() == 0, "EVERMORE Vault remains text-only with no media upload controls")
+    require(vault.locator("#export-backup").count() == 1, "EVERMORE Vault includes a personal written-memory backup control")
+    require(vault.locator("#cancel-memory-edit").count() == 1, "EVERMORE Vault includes a cancel control for memory editing")
     require(not vault_errors, f"EVERMORE Vault has no uncaught browser errors while signed out: {vault_errors}")
     vault.close()
 
