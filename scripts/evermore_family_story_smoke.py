@@ -1,3 +1,4 @@
+# Focused static safeguards for the text-only EVERMORE Family Story Studio.
 from pathlib import Path
 import re
 p=Path("evermore-family-story-studio.html")
