@@ -13,7 +13,9 @@
 .virtual-stick:before{content:"";position:absolute;width:68px;height:68px;border:1px solid #d7c18a44;border-radius:50%}
 .stick-knob{position:absolute;width:58px;height:58px;border:2px solid #f0dfb4;border-radius:50%;background:linear-gradient(145deg,#d7c18aee,#8e7546ee);box-shadow:0 4px 16px #0009;pointer-events:none;transform:translate(0,0)}
 .stick-label{position:absolute;top:9px;color:#f0dfb4;font-size:9px;font-weight:800;letter-spacing:1px;pointer-events:none}
-@media(max-width:700px){.virtual-stick{left:12px;bottom:12px;width:128px;height:128px}.stick-knob{width:54px;height:54px}}\n/* Touch devices use the analog joystick; keep the directional pad for desktop fallback only. */\n@media(hover:none) and (pointer:coarse){.move{display:none}}
+@media(max-width:700px){.virtual-stick{left:12px;bottom:12px;width:128px;height:128px}.stick-knob{width:54px;height:54px}}
+/* Touch devices use the analog joystick; keep the directional pad for desktop fallback only. */
+@media(hover:none) and (pointer:coarse){.move{display:none}}
 .info{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:14px}.panel{padding:17px;border:1px solid #d7c18a33;border-radius:15px;background:#0c1b26}.panel h2{margin:0 0 7px;font-size:16px;color:#f0dfb4}.panel p,.panel li{font-size:12px;line-height:1.7;color:#bfcbc8}.panel ul{padding-left:18px;margin:8px 0}.status{min-height:22px;text-align:center;color:#c8d8d0;font-size:12px;margin:10px 0}.notice{border-left:3px solid #d7c18a;padding:12px 14px;background:#392f1b55;border-radius:0 10px 10px 0;color:#e9dfc8;font-size:12px;line-height:1.7;margin-top:14px}.footer{text-align:center;padding:20px;color:#9baea9;font-size:11px}
 @media(max-width:700px){.scene-wrap{width:calc(100% - 18px);margin-top:10px}.stage{height:58vh;min-height:360px}.info{grid-template-columns:1fr}.hud{inset:8px 8px auto}.hud span{font-size:9px;padding:7px 9px}.intro{padding-top:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
