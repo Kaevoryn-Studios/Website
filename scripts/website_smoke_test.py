@@ -170,3 +170,11 @@ require("evermore-family-review.html" in shared_page, "Shared Family Albums link
 require("review_status" in shared_page and "submitted for owner review" in shared_page.lower(), "Shared Family Albums explains pending owner review")
 vault_page = (ROOT/"evermore-vault.html").read_text(encoding="utf-8")
 require("evermore-family-review.html" in vault_page, "Memory Vault links to Family Review Center")
+
+# Moderation notes are intentionally not selectable by ordinary album members.
+private_notes_migration = ROOT/"supabase/migrations/20261226000600_evermore_private_review_notes.sql"
+require(private_notes_migration.is_file(), "EVERMORE private review-note migration exists")
+private_notes_sql = private_notes_migration.read_text(encoding="utf-8").lower()
+require("revoke select on public.evermore_shared_album_entries from authenticated" in private_notes_sql, "EVERMORE revokes broad entry SELECT before column grants")
+require("review_note" not in private_notes_sql, "EVERMORE private review-note column is not re-granted to album members")
+require("grant select (" in private_notes_sql and "review_status" in private_notes_sql, "EVERMORE members retain only the approved review-state fields")
