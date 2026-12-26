@@ -34,3 +34,7 @@ This migration adds shared written-memory albums, separate from existing owner-o
 - Invitation codes are displayed for manual sharing; no email provider is wired up.
 - Email confirmation and account recovery depend on existing Supabase Auth email configuration.
 - Treat this as an early feature until multi-account browser tests and a privacy/security review are complete.
+
+## Owner review workflow
+
+New shared written-memory entries are created with a `pending` review state. Album owners can approve an entry for viewer access or request changes. Viewer-role members can read approved entries only; owners and contributors can see the review queue. Contributors cannot approve their own entries. The owner-only `evermore_review_shared_album_entry` RPC performs review decisions. This is a moderation workflow, not a legal consent or identity-verification system.
