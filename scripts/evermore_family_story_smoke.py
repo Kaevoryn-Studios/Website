@@ -7,7 +7,7 @@ checks={
  "private account sign-in": "signInWithPassword" in s and "auth.uid" not in s,
  "owner-scoped family tree query": "evermore_family_tree_people" in s and "owner_id:user.id" in s,
  "existing written memory types": all(x in s for x in ["'letter'","'tribute'","'family_interview'"]),
- "no media upload controls": not re.search(r'<input[^>]+type=["\\']file',s,re.I),
+ "no media upload controls": not re.search(r'type="file"',s,re.I),
  "privacy boundary disclosed": "voice recreation" in s and "media uploads" in s,
 }
 for label,ok in checks.items():
