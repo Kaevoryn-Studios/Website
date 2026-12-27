@@ -14,11 +14,13 @@ This is a verified snapshot of the active Supabase project and repository. It is
 - The private media registry and audit-event tables exist in the unexposed `private` schema. RLS is enabled and direct privileges for `PUBLIC`, `anon`, and `authenticated` are revoked.
 - No EVERMORE media Edge Functions are deployed.
 - The website's intake page is a local preview. File selection stays on the device; the preview form does not submit a real request or upload media.
-- Supabase Security Advisor currently reports the two private media registry tables as RLS-enabled with no policies. That is intentional because they are server-only and have no client grants. It also reports leaked-password protection disabled; this must be enabled in Auth settings before production account use. No supported Auth configuration action was available in this implementation session, so it has not been changed.
+- Supabase Security Advisor currently reports the two private media registry tables as RLS-enabled with no policies. That is intentional because they are server-only and have no client grants. It also reports leaked-password protection disabled.
+- The Supabase organization currently reports the **Free** plan. Supabase's current password-security documentation says leaked-password protection is available on the Pro plan and above. Do not upgrade or incur a charge without explicit approval. Because this control is unavailable on the current plan, Gate A remains blocked; do not use production family accounts for media intake.
+- No Auth configuration action was available through the connected tools, and no dashboard change was made. The setting must be enabled in an authorized admin session on an eligible plan and then independently verified.
 
 ## Release blockers
 
-1. **Account security:** enable and verify leaked-password protection; review MFA, session lifetime, recovery, rate limits, and abuse controls.
+1. **Account security:** the current organization is on Supabase Free, while leaked-password protection is documented as Pro-and-above. Keep the project on its current plan unless the owner explicitly approves a paid upgrade. Before production account use, enable and verify this control on an eligible plan; also review MFA, session lifetime, recovery, rate limits, and abuse controls.
 2. **Authority and permissions:** define purpose-specific, versioned permissions and an independently reviewed legal-authority process. A family relationship, submitted request, or limited reviewer decision is not proof of authority.
 3. **Server-side intake:** deploy a verified-JWT Edge Function. Derive owner identity from the verified token; never accept owner IDs, bucket names, or object paths from the browser.
 4. **Quarantine transfer:** generate random owner-prefixed object keys on the server, reserve a private registry row, enforce quota and rate limits, and issue only narrowly scoped, short-lived upload authorization. Keep quarantine inaccessible to family users.
