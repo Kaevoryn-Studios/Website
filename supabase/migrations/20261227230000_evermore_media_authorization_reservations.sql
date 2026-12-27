@@ -99,7 +99,6 @@ begin
     join private.evermore_media_authorizations z on z.asset_id = a.id
     join public.evermore_permission_requests p on p.id = a.permission_request_id
    where a.id = p_asset_id
-     and z.asset_id = a.id
      and z.authorized_user_id = p_actor_id
      and z.authorization_status = 'authorized'
      and z.revoked_at is null
@@ -150,7 +149,9 @@ end;
 $function$;
 
 revoke all on function private.evermore_create_media_upload_reservation(uuid,uuid,text)
-  from public, anon, authenticated, service_role;
+  from public, anon, authenticated;
+grant execute on function private.evermore_create_media_upload_reservation(uuid,uuid,text)
+  to service_role;
 
 create or replace function public.evermore_create_media_upload_reservation(
   p_actor_id uuid,
