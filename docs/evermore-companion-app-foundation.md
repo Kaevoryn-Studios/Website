@@ -76,3 +76,20 @@ A successful static-site deployment proves that the website built and deployed. 
 - MFA enrollment and mandatory MFA enforcement are not enabled across all protected EVERMORE pages. Do not imply that optional MFA alone protects every route.
 - Run independent cross-account, email-confirmation, recovery, invitation expiry/revocation, and access-removal tests before production release.
 - Family invitations and email confirmation are account/access controls, not legal identity or authority verification. Sensitive media and likeness processing remain disabled.
+
+
+## Step 2 — Private Media Security (verified foundation milestone)
+
+A live read-only audit of the connected Supabase project was performed on 2026-12-27 and recorded in \`docs/evermore-private-media-security-audit.md\`.
+
+- The \`evermore-private\` bucket is private, limited to 20 MiB per object, and configured with an explicit media MIME allowlist.
+- The bucket contains zero objects.
+- There are no policies on \`storage.objects\`; browser upload, listing, and download remain denied by default.
+- Both private media registry tables have RLS enabled and no direct table privileges for \`anon\` or \`authenticated\`.
+- No Supabase Edge Functions are deployed, so there is no upload endpoint, quarantine workflow, malware scanner, or signed retrieval service.
+- Supabase Security Advisor still reports leaked-password protection disabled. Do not claim the account layer is production-hardened or upgrade the plan without explicit approval.
+- A read-only preflight query is committed at \`docs/sql/evermore-private-media-preflight.sql\`.
+
+This is a verified fail-closed baseline, not a complete secure-media pipeline. Do not add upload controls or open Storage policies until server-side family authorization, one-time upload reservations, private quarantine, file-signature validation, malware scanning, human review, short-lived authorized retrieval, retention/deletion, incident response, and independent cross-account tests are implemented.
+
+A further hardening item is to remove unnecessary \`USAGE\` on the \`private\` schema from \`authenticated\` through a reviewed, version-controlled migration. No schema mutation was made during this audit. Do not leave untracked SQL drift.
