@@ -1,0 +1,15 @@
+{
+  "name": "EVERMORE Companion Preview",
+  "short_name": "EVERMORE",
+  "description": "An installable preview of the EVERMORE family companion experience.",
+  "start_url": "./evermore-companion-preview.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080b19",
+  "theme_color": "#080b19",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ]
+}
