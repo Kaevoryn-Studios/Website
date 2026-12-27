@@ -83,7 +83,7 @@ Every gate needs dated evidence, an owner, and an explicit approval. A passing w
 
 1. Select and approve the scanner service and its data-processing terms.
 2. Confirm the lawful authority/consent model and have it independently reviewed.
-3. Complete Supabase Auth hardening in an authorized admin session, including leaked-password protection, then capture verification evidence.
+3. Resolve the Auth plan blocker without an unapproved charge: the connected Supabase organization is currently Free, and current Supabase docs place leaked-password protection on Pro and above. Keep production media intake disabled unless the owner explicitly approves an eligible plan; then complete Auth hardening in an authorized admin session and capture verification evidence.
 4. Confirm retention periods, backup expiry, deletion service levels and incident contacts.
 5. Approve a separate non-production Supabase project/bucket for end-to-end security testing.
 
