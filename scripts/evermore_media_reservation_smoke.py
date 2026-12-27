@@ -8,7 +8,7 @@ docs = Path("docs/evermore-media-reservation-service.md").read_text(encoding="ut
 checks = {
     "asset authorization is per-asset and family-scoped": "private.evermore_media_authorizations" in migration and "asset_id uuid primary key" in migration and "family_id uuid not null" in migration,
     "authorization defaults to pending and supports revocation": "default 'pending'" in migration and "'authorized','revoked'" in migration,
-    "approval requires basis, evidence, reviewer, and timestamp": "authorization_basis is not null" in migration and "evidence_reference is not null" in migration and "authorized_by is not null" in migration and "authorized_at is not null" in migration,
+    "approval requires basis, evidence, reviewer, and timestamp": "authorization_basis is not null" in migration and "evidence_reference is not null" in migration and "authorized_by is not null" in migration and "authorized_by <> authorized_user_id" in migration and "authorized_at is not null" in migration,
     "reservation table stores only token hashes": "token_hash text not null unique" in migration and "token_hash ~ '^[0-9a-f]{64}$'" in migration,
     "both new tables enable RLS and deny browser roles": migration.count("enable row level security") == 2 and "revoke all on table private.evermore_media_authorizations from public, anon, authenticated" in migration and "revoke all on table private.evermore_media_upload_reservations from public, anon, authenticated" in migration,
     "trusted server role can execute the private function": "grant execute on function private.evermore_create_media_upload_reservation(uuid,uuid,text)\n  to service_role" in migration,
