@@ -81,6 +81,7 @@ declare
   v_asset record;
   v_reservation_id uuid;
   v_expires_at timestamptz;
+  v_expired_count integer := 0;
 begin
   if p_actor_id is null or p_asset_id is null
      or p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then
@@ -111,7 +112,7 @@ begin
      and private.is_infinity_family_member(z.family_id, p_actor_id)
    for update of a;
 
-  if not found or v_asset.lifecycle_status <> 'intake_disabled' then
+  if not found then
     raise exception 'Asset is not eligible for reservation' using errcode = '42501';
   end if;
 
@@ -120,12 +121,24 @@ begin
    where r.asset_id = p_asset_id
      and r.status = 'issued'
      and r.expires_at <= pg_catalog.clock_timestamp();
+  get diagnostics v_expired_count = row_count;
 
   if exists (
     select 1 from private.evermore_media_upload_reservations r
      where r.asset_id = p_asset_id and r.status = 'issued'
   ) then
     raise exception 'An active reservation already exists' using errcode = '55000';
+  end if;
+
+  if v_asset.lifecycle_status = 'awaiting_upload' and v_expired_count > 0 then
+    update private.evermore_media_assets
+       set lifecycle_status = 'intake_disabled', updated_at = pg_catalog.clock_timestamp()
+     where id = p_asset_id;
+    v_asset.lifecycle_status := 'intake_disabled';
+  end if;
+
+  if v_asset.lifecycle_status <> 'intake_disabled' then
+    raise exception 'Asset is not eligible for reservation' using errcode = '42501';
   end if;
 
   v_expires_at := pg_catalog.clock_timestamp() + interval '10 minutes';
