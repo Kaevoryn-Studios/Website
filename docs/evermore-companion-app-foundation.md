@@ -59,3 +59,20 @@ The secure-media bucket remains private, with no browser Storage object policies
 - [ ] Connected account, cloud sync, uploads, and AI likeness features remain clearly unavailable until their release gates pass.
 
 A successful static-site deployment proves that the website built and deployed. It is not a security certification and does not mean the connected family app is production-ready.
+
+
+## Step 1 — Family Account Center (implementation milestone)
+
+- Added `evermore-account-center.html` as the central account entry point for account creation, email/password sign-in, password-reset requests, profile display-name updates, password changes, and sign-out.
+- The account page uses the existing Supabase Auth project and publishable browser key only. It does not expose a service-role key or treat editable user metadata as authorization.
+- Email confirmation status is displayed from the authenticated user's provider-confirmed email timestamp. Confirmation proves control of that inbox only; it does not establish legal identity, family relationship, estate authority, or consent.
+- The page links to the existing protected Shared Family Albums workflow, which already supports one-time, email-bound invitation codes, viewer/contributor roles, expiry, revocation, and owner review of written submissions.
+- Added entry points from Family Home and the installable companion preview.
+
+### Remaining production gates for Step 1
+
+- Verify the hosted Auth email-confirmation, redirect allowlist, recovery, SMTP, password-strength, and rate-limit settings in the Supabase project before inviting public users. The static-site repository cannot verify or change all hosted Auth settings.
+- Supabase leaked-password protection is unavailable on the project's current Free plan. Do not claim this account center is production-hardened or upgrade without the owner's explicit approval.
+- MFA enrollment and mandatory MFA enforcement are not enabled across all protected EVERMORE pages. Do not imply that optional MFA alone protects every route.
+- Run independent cross-account, email-confirmation, recovery, invitation expiry/revocation, and access-removal tests before production release.
+- Family invitations and email confirmation are account/access controls, not legal identity or authority verification. Sensitive media and likeness processing remain disabled.

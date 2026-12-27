@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b19">
+<meta name="description" content="Manage your EVERMORE account, email verification, password recovery, and family invitations.">
+<title>EVERMORE Family Account Center — Kaevoryn Studios</title><link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:dark}body{background:#080b19}.wrap{width:min(1040px,calc(100% - 32px));margin:auto;padding:28px 0 70px}.hero{text-align:center;padding:38px 0 26px}.eyebrow{color:#f1d58e;letter-spacing:2px;font-size:10px;font-weight:900}.hero h1{font-size:clamp(36px,7vw,66px);line-height:1;margin:12px 0;background:linear-gradient(100deg,#fff0c4,#e5c36e 42%,#c9bbff 75%,#9beaff);color:transparent;background-clip:text}.lead{max-width:740px;margin:14px auto;color:#c6c6dd;font-size:14px;line-height:1.8}.panel{padding:clamp(17px,3vw,27px);margin:15px 0;border:1px solid rgba(169,151,255,.22);border-radius:19px;background:linear-gradient(145deg,rgba(14,24,46,.96),rgba(29,21,53,.86));box-shadow:0 16px 45px #0003}.panel h2{margin:0 0 8px;font-size:22px;color:#f5e4b7}.muted{color:#b9bdd3;font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#d9d2ed}.field input{box-sizing:border-box;width:100%;min-height:45px;padding:11px 12px;border:1px solid #7ed2ff44;border-radius:10px;background:#080f20;color:#fff;font:inherit}.field input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #f1cb72;outline-offset:3px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid #c5a85c;border-radius:99px;background:#29213a;color:#ffe9ad;font-size:10px;font-weight:900;letter-spacing:.6px;text-decoration:none;cursor:pointer}.btn.alt{border-color:#647a99;color:#dff7ff;background:#101a30}.btn:disabled{opacity:.55;cursor:wait}.status{padding:12px 14px;margin:12px 0;border-radius:11px;background:#17243b;color:#d8f8ff;font-size:12px;line-height:1.65}.status[data-kind=error]{background:#421e2b;color:#ffd1dc}.status[data-kind=success]{background:#143328;color:#c5f6dd}.hidden{display:none!important}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}.tile{padding:16px;border:1px solid #7ed2ff2b;border-radius:14px;background:#080f20}.tile h3{margin:0 0 6px;color:#f1d58e;font-size:15px}.tile p{margin:0;color:#b9bdd3;font-size:12px;line-height:1.65}.notice{padding:14px;border-left:3px solid #e7c66e;border-radius:0 11px 11px 0;background:#5f4a1f29;color:#eadfca;font-size:12px;line-height:1.7}.account-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{padding:6px 10px;border:1px solid #7ed2ff55;border-radius:99px;color:#c8f1ff;font-size:10px;font-weight:800}.footer{text-align:center;color:#9da6c0;font-size:11px;padding:20px 0}
+@media(max-width:620px){.grid,.tiles{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding-top:25px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="evermore.html">EVERMORE</a><a href="evermore-family-home.html">FAMILY HOME</a><a href="evermore-family-albums.html">FAMILY ALBUMS</a><a href="evermore-full-vision.html">THE VISION</a></nav></div></header>
+<main id="main" class="wrap">
+<header class="hero"><p class="eyebrow">EVERMORE · ACCOUNT & FAMILY ACCESS</p><h1>Family Account Center</h1><p class="lead">One account for your private written memories and family spaces. Create an account, sign in, confirm your email, recover access, and continue to the family invitation tools.</p></header>
+<div id="status" class="status" role="status" aria-live="polite">Checking your secure account session…</div>
+<section id="auth-panel" class="panel">
+<h2>Welcome to EVERMORE</h2><p class="muted">Use an email address you control. EVERMORE never asks you to share an account password with family members.</p>
+<div class="grid">
+<div class="field"><label for="display-name">DISPLAY NAME</label><input id="display-name" type="text" maxlength="60" autocomplete="nickname" placeholder="Your name"></div>
+<div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></div>
+<div class="field full"><label for="password">PASSWORD</label><input id="password" type="password" minlength="12" autocomplete="new-password" placeholder="Use at least 12 characters"></div>
+</div>
+<div class="actions"><button class="btn" id="create" type="button">CREATE ACCOUNT</button><button class="btn alt" id="signin" type="button">SIGN IN</button><button class="btn alt" id="reset" type="button">EMAIL ME A RESET LINK</button></div>
+<p class="muted">New accounts may need to confirm their email before signing in. If confirmation is enabled, check your inbox and spam folder. Password reset links return through the existing Kaevoryn account callback.</p>
+</section>
+<section id="account-panel" class="panel hidden">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Your account</h2><p class="muted" id="account-email"></p></div><button class="btn alt" id="signout" type="button">SIGN OUT</button></div>
+<div class="account-meta"><span class="pill" id="email-state">EMAIL STATUS</span><span class="pill">PRIVATE ACCOUNT</span></div>
+<div class="grid">
+<div class="field full"><label for="profile-name">DISPLAY NAME</label><input id="profile-name" type="text" maxlength="60" autocomplete="nickname"></div>
+<div class="field"><label for="new-password">CHANGE PASSWORD</label><input id="new-password" type="password" minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></div>
+<div class="field"><label for="confirm-password">CONFIRM NEW PASSWORD</label><input id="confirm-password" type="password" minlength="12" autocomplete="new-password" placeholder="Enter it again"></div>
+</div>
+<div class="actions"><button class="btn" id="save-profile" type="button">SAVE PROFILE</button><button class="btn alt" id="change-password" type="button">UPDATE PASSWORD</button></div>
+<div class="notice" style="margin-top:16px">Your email confirmation verifies control of that email inbox. It does not verify someone's legal identity, family relationship, estate role, or authority over another person's memories or likeness.</div>
+</section>
+<section class="panel">
+<h2>Your family spaces</h2><p class="muted">Use the existing protected family tools to create a shared album, invite relatives with one-time email-bound invitation codes, set viewer or contributor access, revoke invitations, and review written submissions.</p>
+<div class="tiles">
+<article class="tile"><h3>Shared Family Albums</h3><p>Create a shared written-memory space and issue a one-time invitation code to a specific email address.</p><div class="actions"><a class="btn alt" href="evermore-family-albums.html">OPEN FAMILY ALBUMS</a></div></article>
+<article class="tile"><h3>Permission Center</h3><p>Submit separate requests for each intended use and review or withdraw your own requests.</p><div class="actions"><a class="btn alt" href="evermore-permission-center.html">OPEN PERMISSIONS</a></div></article>
+<article class="tile"><h3>Family Review</h3><p>Album owners can review submitted stories and manage the membership roles for their albums.</p><div class="actions"><a class="btn alt" href="evermore-family-review.html">OPEN REVIEW CENTER</a></div></article>
+<article class="tile"><h3>Family Home</h3><p>Return to the private family dashboard and the tools available today.</p><div class="actions"><a class="btn alt" href="evermore-family-home.html">OPEN FAMILY HOME</a></div></article>
+</div>
+</section>
+<section class="panel">
+<h2>Account safety and release boundaries</h2>
+<ul class="muted">
+<li>Use a unique password and never send it to another family member.</li>
+<li>Use the email verification and password recovery messages sent by the account provider.</li>
+<li>Invitation codes are private, one-time, email-bound, and expire after seven days.</li>
+<li>Owners can choose viewer or contributor access and revoke a pending invitation or a joined member's access.</li>
+<li>Permission requests and family invitations do not independently prove legal authority or consent.</li>
+<li>Secure photo/video uploads, voice or likeness generation, and account/estate transfer remain disabled.</li>
+</ul>
+<p class="notice">Production release note: the Supabase project is currently on the Free plan, where Supabase's leaked-password protection is not available. This account center does not bypass that limitation. Public rollout still requires the Auth security configuration review, MFA enforcement strategy, and independent cross-account testing. No paid upgrade has been made.</p>
+</section>
+</main>
+<footer class="footer">© Kaevoryn Studios · EVERMORE · Love remembered. The truth respected.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+'use strict';
+const client=window.supabase.createClient('https://pbapbzmkzfvjqcpdjhnq.supabase.co','sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);let session=null;
+const callbackUrl=new URL('infinity-auth.html',window.location.href).toString();
+function say(message,kind){$('status').textContent=message;$('status').dataset.kind=kind||'info';}
+function render(next){session=next;$('auth-panel').classList.toggle('hidden',!!session);$('account-panel').classList.toggle('hidden',!session);if(!session)return;
+const user=session.user;$('account-email').textContent=user.email||'Signed-in account';const verified=!!user.email_confirmed_at;$('email-state').textContent=verified?'EMAIL CONFIRMED':'EMAIL NOT CONFIRMED';$('profile-name').value=user.user_metadata?.display_name||'';}
+async function act(button,work,success){button.disabled=true;try{await work();if(success)say(success,'success');}catch(error){say(error?.message||'The request could not be completed. Please try again.','error');}finally{button.disabled=false;}}
+$('create').addEventListener('click',()=>act($('create'),async()=>{
+const email=$('email').value.trim().toLowerCase(),password=$('password').value,name=$('display-name').value.trim();
+if(!email||password.length<12)throw new Error('Enter a valid email and a password of at least 12 characters.');
+const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:callbackUrl}});
+if(error)throw error;
+if(data.session){render(data.session);say('Your account was created. Confirm your email if a confirmation message was sent.','success');}
+else say('Account request received. Check your inbox for the confirmation link before signing in.','success');
+}));
+$('signin').addEventListener('click',()=>act($('signin'),async()=>{
+const email=$('email').value.trim().toLowerCase(),password=$('password').value;if(!email||!password)throw new Error('Enter your email and password.');
+const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw new Error('Sign-in failed. Check your email, password, and email-confirmation status.');
+render(data.session);say('You are signed in to EVERMORE.','success');
+}));
+$('reset').addEventListener('click',()=>act($('reset'),async()=>{
+const email=$('email').value.trim().toLowerCase();if(!email)throw new Error('Enter your email address first.');
+const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:callbackUrl});if(error)throw error;
+say('If this address has an account, a password reset message will be sent. Check your inbox.','success');
+}));
+$('save-profile').addEventListener('click',()=>act($('save-profile'),async()=>{
+if(!session)throw new Error('Sign in again before updating your profile.');
+const name=$('profile-name').value.trim();if(name.length>60)throw new Error('Display names must be 60 characters or fewer.');
+const {error}=await client.from('profiles').upsert({id:session.user.id,display_name:name,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;
+const {error:metaError}=await client.auth.updateUser({data:{display_name:name}});if(metaError)throw metaError;
+},'Your profile has been saved.'));
+$('change-password').addEventListener('click',()=>act($('change-password'),async()=>{
+if(!session)throw new Error('Sign in again before changing your password.');
+const password=$('new-password').value,confirm=$('confirm-password').value;if(password.length<12)throw new Error('Use a new password with at least 12 characters.');if(password!==confirm)throw new Error('The new passwords do not match.');
+const {error}=await client.auth.updateUser({password});if(error)throw error;$('new-password').value='';$('confirm-password').value='';
+},'Your password has been updated.'));
+$('signout').addEventListener('click',()=>act($('signout'),async()=>{const {error}=await client.auth.signOut();if(error)throw error;render(null);},'You are signed out.'));
+client.auth.onAuthStateChange((_event,next)=>{render(next);});
+client.auth.getSession().then(({data,error})=>{if(error){say('The account session could not be checked. Refresh and try again.','error');return;}render(data.session);say(data.session?'Your account session is active.':'Sign in or create your private EVERMORE account.');}).catch(()=>say('The account service is temporarily unavailable.','error'));
+})();
+</script>
+</body></html>
