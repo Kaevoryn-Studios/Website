@@ -42,9 +42,9 @@ with local_site() as url, sync_playwright() as p, TemporaryDirectory() as tmp:
     page.evaluate("""() => {
       localStorage.setItem('kaevorynInfinityGuestProfile.v1', JSON.stringify({name:'Backup Tester'}));
       localStorage.setItem('kaevorynInfinityJourney', JSON.stringify({stops:[{name:'Castle'}]}));
-      localStorage.setItem('kaevoryn.infinityPassport.v1', JSON.stringify({stamps:['entry']}));
+      localStorage.setItem('kaevorynInfinityParty.v1', JSON.stringify({members:[{name:'Family Tester'}]}));
+      localStorage.setItem('kaevorynInfinityVacationDraft.v1', JSON.stringify({destination:'Wilds'}));
       localStorage.setItem('kaevoryn.infinityCompanion.plan.v1', JSON.stringify({plan:['show']}));
-      localStorage.setItem('kaevoryn.infinityVRComfort.v1', JSON.stringify({movement:'teleport'}));
     }""")
     page.reload(wait_until="networkidle")
     require(page.locator(".record").count() == 5, "backup center lists supported local records")
@@ -62,6 +62,7 @@ with local_site() as url, sync_playwright() as p, TemporaryDirectory() as tmp:
       localStorage.setItem('kaevorynInfinityJourney', JSON.stringify({stops:[{name:'Keep Existing'}]}));
     }""")
     page.locator("#backupFile").set_input_files(str(backup_path))
+    page.locator("#preview").get_by_text("Valid MY INFINITY backup").wait_for(timeout=5000)
     require(page.locator("#restore").is_enabled(), "valid backup can be previewed before restore")
     require("A saved record already exists here" in page.locator("#preview").inner_text(), "preview warns about records already on this device")
     page.locator("#restore").click()
