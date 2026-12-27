@@ -22,7 +22,8 @@ create table if not exists private.evermore_media_authorizations (
   constraint evermore_media_authorization_approval_complete check (
     authorization_status <> 'authorized'
     or (authorization_basis is not null and evidence_reference is not null
-        and authorized_by is not null and authorized_at is not null and revoked_at is null)
+        and authorized_by is not null and authorized_by <> authorized_user_id
+        and authorized_at is not null and revoked_at is null)
   ),
   constraint evermore_media_authorization_revocation_complete check (
     authorization_status <> 'revoked' or revoked_at is not null
