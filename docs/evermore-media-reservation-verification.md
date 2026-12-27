@@ -1,0 +1,22 @@
+# EVERMORE reservation service verification checklist
+
+- [ ] Edge Function deployment keeps platform JWT verification enabled.
+- [ ] Missing/invalid bearer token returns 401.
+- [ ] Unconfirmed account returns 401.
+- [ ] Malformed JSON, oversized body, unexpected fields, and invalid UUID are rejected.
+- [ ] Browser Origin outside the explicit allowlist is rejected.
+- [ ] Actor ID is derived only from verified Supabase Auth identity.
+- [ ] Non-member, different-family member, and removed member all receive the same generic denial.
+- [ ] Asset without an authorization row is denied.
+- [ ] Pending or revoked authorization is denied.
+- [ ] Authorization for another user, family, asset, or scope is denied.
+- [ ] Permission request owner mismatch or withdrawal is denied.
+- [ ] An `approved_limited` review decision without a separate authorization row is denied.
+- [ ] An asset not in `intake_disabled` is denied.
+- [ ] First eligible reservation succeeds and returns one token; database stores only its SHA-256 hash.
+- [ ] Second active reservation for the same asset is denied.
+- [ ] Expired reservation can be superseded; consumed/revoked reservation cannot be replayed.
+- [ ] Audit event is written transactionally; audit failure rolls back reservation and lifecycle update.
+- [ ] No Storage object, upload URL, download URL, or object path is created or returned.
+- [ ] Private registry, authorization, and reservation tables remain inaccessible to anon/authenticated.
+- [ ] Existing album RPC wrappers continue to work.
