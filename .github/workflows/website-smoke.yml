@@ -78,6 +78,8 @@ jobs:
         run: python scripts/evermore_human_review_smoke.py
       - name: Run EVERMORE secure media foundation checks
         run: python scripts/evermore_secure_media_smoke.py
+      - name: Run EVERMORE media intake release gate
+        run: python scripts/evermore_media_intake_release_gate.py
       - name: Run EVERMORE album RPC security checks
         run: python scripts/evermore_album_rpc_security_smoke.py
       - name: Run EVERMORE final quality gate
