@@ -1,5 +1,4 @@
 from pathlib import Path
-import re
 
 migration = Path("supabase/migrations/20261227230000_evermore_media_authorization_reservations.sql").read_text(encoding="utf-8").lower()
 function = Path("supabase/functions/evermore-media-reservation/index.ts").read_text(encoding="utf-8").lower()
@@ -19,11 +18,13 @@ checks = {
     "reservation is ten minutes and only one active per asset": "interval '10 minutes'" in migration and "where status = 'issued'" in migration,
     "audit event is part of reservation transaction": "'intake_reserved'" in migration and "no upload url created" in migration,
     "function verifies the bearer token with Supabase Auth": "auth.getuser(accesstoken)" in function,
+    "function parses bearer tokens using whitespace correctly": "authorization.match(/^bearer\\s+(.+)$/i)" in function,
     "function requires confirmed email": "actor.email_confirmed_at" in function,
     "actor identity comes from verified auth user": "p_actor_id: actor.id" in function,
     "token is random and only hash is sent to database": "crypto.getrandomvalues" in function and "crypto.subtle.digest" in function and "p_token_hash: tokenhash" in function,
     "request accepts only asset_id": "object.keys(body).length !== 1" in function and "typeof body.asset_id !== \"string\"" in function,
-    "function returns no upload URL": "upload_url_created: false" in function and "createSignedUploadUrl" not in function and "uploadToSignedUrl" not in function,
+    "request body is streamed with a hard byte limit": "readlimitedbody(req, 2048)" in function and "reader.cancel()" in function and "req.text()" not in function,
+    "function returns no upload URL": "upload_url_created: false" in function and "createsigneduploadurl" not in function and "uploadtosignedurl" not in function,
     "service-role key stays server-side": "deno.env.get(\"supabase_service_role_key\")" in function and "service_role_key" not in function.split("return json(201", 1)[-1],
     "docs clearly state no upload feature is enabled": "this is not an upload feature" in docs and "does not create a storage signed upload url" in docs,
 }
