@@ -26,6 +26,34 @@ function toBase64Url(bytes: Uint8Array) {
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }
 
+async function readLimitedBody(req: Request, limit: number): Promise<string | null> {
+  const reader = req.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > limit) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(merged);
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (origin && !allowedOrigins.has(origin)) return json(403, { error: "Origin is not allowed." }, origin);
@@ -51,10 +79,11 @@ Deno.serve(async (req: Request) => {
     return json(503, { error: "Reservation service is not configured." }, origin);
   }
 
+  const raw = await readLimitedBody(req, 2048);
+  if (raw === null) return json(413, { error: "Request is too large." }, origin);
+
   let body: { asset_id?: unknown };
   try {
-    const raw = await req.text();
-    if (raw.length > 2048) return json(413, { error: "Request is too large." }, origin);
     body = JSON.parse(raw);
   } catch {
     return json(400, { error: "Invalid JSON request." }, origin);
