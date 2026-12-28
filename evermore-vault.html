@@ -94,7 +94,8 @@
 <div class="vault-field full"><label for="memory-story">Your memory or words</label><textarea id="memory-story" maxlength="10000" placeholder="Write only what you feel comfortable storing in this early version."></textarea></div>
 <div class="vault-field full"><div class="vault-actions"><button class="vault-button" type="submit" id="save-memory-button">SAVE MEMORY</button><button class="vault-button secondary" type="button" id="cancel-memory-edit" hidden>CANCEL EDIT</button></div></div>
 </form></div>
-<div class="vault-panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Saved memories</h2><button class="vault-button secondary" id="export-backup" type="button">DOWNLOAD MY BACKUP</button></div><p style="color:var(--muted);font-size:12px">Your backup contains written collections and memories only. It downloads to this device; photos and voice recordings are not included.</p><div id="memory-list"><div class="vault-empty">Your private collection will appear here after you sign in.</div></div></div>
+<div class="vault-panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>Saved memories</h2><div class="vault-actions"><button class="vault-button secondary" id="sync-vault" type="button">SYNC NOW</button><button class="vault-button secondary" id="export-backup" type="button">DOWNLOAD MY BACKUP</button></div></div><p style="color:var(--muted);font-size:12px">Your backup contains written collections and memories only. It downloads to this device; photos and voice recordings are not included.</p>
+<p id="vault-sync-status" class="vault-tool-note" role="status" aria-live="polite">Sign in to load your private cloud records.</p><div id="memory-list"><div class="vault-empty">Your private collection will appear here after you sign in.</div></div></div>
 <div class="vault-panel" id="evermore-story-studio">
 <h2>Life Story Timeline &amp; Memory Cinema</h2>
 <p class="vault-tool-note">Explore the written memories saved in this account. These views run in your browser and do not create or upload media.</p>
@@ -191,13 +192,33 @@ card.append(footer);return card;
 }
 async function loadData(){
 if(!currentUser)return;
+window.evermoreVaultSyncState={state:'syncing'};
+window.dispatchEvent(new CustomEvent('evermore-vault-sync',{detail:{state:'syncing'}}));
+try{
 const [c,m]=await Promise.all([
 client.from('evermore_collections').select('id,title,description,occasion,memory_date,created_at').order('updated_at',{ascending:false}),
 client.from('evermore_memories').select('id,collection_id,title,story,memory_date,memory_type,created_at').order('created_at',{ascending:false})
 ]);
-if(c.error||m.error){showStatus('Your vault could not be loaded. Please refresh or sign in again.','error');return;}
-collections=c.data||[];memories=m.data||[];render();
+if(c.error||m.error){
+window.evermoreVaultSyncState={state:'error'};
+window.dispatchEvent(new CustomEvent('evermore-vault-sync',{detail:{state:'error'}}));
+showStatus('Your vault could not be refreshed. Your saved cloud records were not changed. Please try again.','error');
+return;
 }
+collections=c.data||[];memories=m.data||[];render();
+const at=new Date().toISOString();
+window.evermoreVaultSyncState={state:'synced',at};
+window.dispatchEvent(new CustomEvent('evermore-vault-sync',{detail:{state:'synced',at}}));
+}catch(error){
+window.evermoreVaultSyncState={state:'error'};
+window.dispatchEvent(new CustomEvent('evermore-vault-sync',{detail:{state:'error'}}));
+showStatus('Your vault could not be refreshed. Your saved cloud records were not changed. Please try again.','error');
+}
+}
+window.evermoreVaultSyncNow=async function(){
+if(!currentUser){showStatus('Please sign in before refreshing your private cloud records.','error');return;}
+await loadData();
+};
 async function init(){
 if(!window.supabase||!window.supabase.createClient){showStatus('The secure sign-in service did not load. Check your connection and refresh.','error');return;}
 client=window.supabase.createClient('https://pbapbzmkzfvjqcpdjhnq.supabase.co','sb_publishable_okGe0nwpgc8C7qRBrnHUBw_Q5n4ic2o', {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -304,5 +325,6 @@ document.getElementById('legacy-signout').addEventListener('click',()=>document.
 init().catch(()=>showStatus('The Memory Vault could not start. Please refresh and try again.','error'));
 })();
 </script>
+<script src="evermore-vault-sync.js" defer></script>
 <script src="living-world.js"></script>
 </body></html>

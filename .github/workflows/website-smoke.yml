@@ -88,6 +88,8 @@ jobs:
         run: python scripts/evermore_quarantine_release_contract.py
       - name: Run EVERMORE album RPC security checks
         run: python scripts/evermore_album_rpc_security_smoke.py
+      - name: Run EVERMORE connected Memory Vault sync checks
+        run: python scripts/evermore_connected_vault_sync_smoke.py
       - name: Run EVERMORE final quality gate
         run: python scripts/evermore_final_quality_gate.py
       - name: Run EVERMORE walkable garden checks
