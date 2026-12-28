@@ -14,7 +14,7 @@ CREATE TEMP TABLE test_ids(name text primary key, id uuid not null);
 RESET ROLE;
 
 -- Browser roles must never receive direct access to invitation rows or bearer tokens.
-DO $$$
+DO $
 BEGIN
   IF has_table_privilege('anon','public.evermore_shared_album_invitations','SELECT')
      OR has_table_privilege('authenticated','public.evermore_shared_album_invitations','SELECT')
@@ -23,7 +23,7 @@ BEGIN
      OR has_table_privilege('authenticated','public.evermore_shared_album_invitations','DELETE') THEN
     RAISE EXCEPTION 'FAIL: browser role has direct invitation-table access';
   END IF;
-END $$;
+END $;
 
 -- Account A creates the album and invites Account B as a viewer.
 SET ROLE authenticated;
@@ -40,7 +40,7 @@ RESET ROLE;
 -- Account C is not a member and cannot see the album or its contents.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000f';
-DO $$
+DO $
 DECLARE n integer; denied boolean := false;
 BEGIN
   SELECT count(*) INTO n FROM public.evermore_shared_albums;
@@ -53,7 +53,7 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: outsider created an invitation'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 -- Account B accepts the email-bound invitation. Reuse must fail.
@@ -61,7 +61,7 @@ SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000e';
 SELECT public.evermore_accept_album_invitation(token)
 FROM test_invitation_tokens WHERE name='member';
-DO $$
+DO $
 DECLARE denied boolean := false; v_token uuid;
 BEGIN
   SELECT token INTO v_token FROM test_invitation_tokens WHERE name='member';
@@ -70,9 +70,9 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: accepted invitation was reusable'; END IF;
-END $$;
+END $;
 -- A viewer can read the album and membership, but cannot submit entries.
-DO $$
+DO $
 DECLARE n integer; denied boolean := false;
 BEGIN
   SELECT count(*) INTO n FROM public.evermore_shared_albums;
@@ -86,20 +86,20 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: viewer inserted an entry'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 -- Account A can list invitations/members and promote B to contributor.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000d';
-DO $$
+DO $
 DECLARE n integer;
 BEGIN
   SELECT count(*) INTO n FROM public.evermore_list_album_invitations('10000000-0000-4000-8000-000000000001');
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: owner cannot list its invitation'; END IF;
   SELECT count(*) INTO n FROM public.evermore_list_shared_album_members('10000000-0000-4000-8000-000000000001');
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: owner cannot list its member'; END IF;
-END $$;
+END $;
 SELECT public.evermore_set_shared_album_member_role(
   '10000000-0000-4000-8000-000000000001',
   '00000000-0000-4000-8000-00000000000e','contributor');
@@ -116,7 +116,7 @@ WITH new_entry AS (
   RETURNING id
 )
 INSERT INTO test_ids SELECT 'entry',id FROM new_entry;
-DO $$
+DO $
 DECLARE n integer; denied boolean := false; v_entry_id uuid;
 BEGIN
   SELECT id INTO v_entry_id FROM test_ids WHERE name='entry';
@@ -130,13 +130,13 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: contributor self-approved an entry'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 -- Outsider cannot review, list owner-only data, or change member roles.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000f';
-DO $$
+DO $
 DECLARE denied boolean; v_entry_id uuid;
 BEGIN
   SELECT id INTO v_entry_id FROM test_ids WHERE name='entry';
@@ -170,7 +170,7 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: outsider changed a member role'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 -- Only the owner can approve; approval makes the contributor entry visible to members.
@@ -181,14 +181,14 @@ SELECT public.evermore_review_shared_album_entry(
 RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000e';
-DO $$
+DO $
 DECLARE n integer; v_entry_id uuid;
 BEGIN
   SELECT id INTO v_entry_id FROM test_ids WHERE name='entry';
   SELECT count(*) INTO n FROM public.evermore_shared_album_entries
     WHERE id=v_entry_id AND review_status='approved';
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: approved entry is not visible to member'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 -- Wrong-email, revoked, and expired invitations must not be accepted.
@@ -212,7 +212,7 @@ RESET ROLE;
 
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000f';
-DO $$
+DO $
 DECLARE denied boolean := false; v_token uuid;
 BEGIN
   SELECT token INTO v_token FROM test_invitation_tokens WHERE name='wrong_email';
@@ -229,7 +229,7 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: revoked invitation was accepted'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 UPDATE public.evermore_shared_album_invitations
@@ -237,7 +237,7 @@ UPDATE public.evermore_shared_album_invitations
  WHERE token=(SELECT token FROM test_invitation_tokens WHERE name='expired');
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000f';
-DO $$
+DO $
 DECLARE denied boolean := false; v_token uuid;
 BEGIN
   SELECT token INTO v_token FROM test_invitation_tokens WHERE name='expired';
@@ -246,7 +246,7 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: expired invitation was accepted'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 -- An account with the matching but unconfirmed email must not accept an invitation.
@@ -261,7 +261,7 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: unconfirmed email accepted a family invitation'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 -- Owner removal immediately revokes B's album and entry visibility.
@@ -273,14 +273,14 @@ SELECT public.evermore_remove_shared_album_member(
 RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000e';
-DO $$
+DO $
 DECLARE n integer;
 BEGIN
   SELECT count(*) INTO n FROM public.evermore_shared_albums;
   IF n <> 0 THEN RAISE EXCEPTION 'FAIL: removed member still sees album'; END IF;
   SELECT count(*) INTO n FROM public.evermore_shared_album_entries;
   IF n <> 0 THEN RAISE EXCEPTION 'FAIL: removed member still sees album entries'; END IF;
-END $$;
+END $;
 RESET ROLE;
 
 \echo 'PASS: isolated shared-album owner/member/outsider, invitation, role, review, and removal checks.'
