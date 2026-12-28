@@ -9,6 +9,8 @@ required = [
     "from anon, authenticated",
     "alter default privileges for role postgres in schema public",
     "revoke truncate, references, trigger on tables from anon, authenticated",
+    "alter default privileges for role postgres in schema public",
+    "revoke execute on functions from public, anon, authenticated",
 ]
 for token in required:
     if token not in sql:
@@ -22,6 +24,7 @@ for forbidden in [
     "drop policy",
     "disable row level security",
     "grant all",
+    "revoke execute on functions from service_role",
 ]:
     if forbidden in sql:
         raise SystemExit(f"Unexpected broad access change in migration: {forbidden}")
