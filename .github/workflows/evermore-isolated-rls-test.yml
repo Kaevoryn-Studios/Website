@@ -1,0 +1,64 @@
+name: EVERMORE isolated database privacy test
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "supabase/migrations/**"
+      - "scripts/evermore_rls_test_bootstrap.sql"
+      - "scripts/evermore_two_account_rls_test.sql"
+      - ".github/workflows/evermore-isolated-rls-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-two-account-rls:
+    name: EVERMORE isolated two-account RLS test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: evermore-ci-only
+          POSTGRES_DB: evermore_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d evermore_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Bootstrap disposable auth schema
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
+            -f scripts/evermore_rls_test_bootstrap.sql
+      - name: Apply production EVERMORE text-vault migration to disposable database
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
+            -f supabase/migrations/20261226000200_create_evermore_text_vault.sql
+      - name: Apply production EVERMORE Family Tree migration to disposable database
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
+            -f supabase/migrations/20261226000700_evermore_private_family_tree.sql
+      - name: Run synthetic two-account privacy tests
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
+            -f scripts/evermore_two_account_rls_test.sql
