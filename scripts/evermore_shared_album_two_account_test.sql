@@ -61,7 +61,7 @@ SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000e';
 SELECT public.evermore_accept_album_invitation(token)
 FROM test_invitation_tokens WHERE name='member';
-DO $
+DO $verify$
 DECLARE denied boolean := false; v_token uuid;
 BEGIN
   SELECT token INTO v_token FROM test_invitation_tokens WHERE name='member';
@@ -261,7 +261,7 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: unconfirmed email accepted a family invitation'; END IF;
-END $;
+END $verify$;
 RESET ROLE;
 
 -- Owner removal immediately revokes B's album and entry visibility.
