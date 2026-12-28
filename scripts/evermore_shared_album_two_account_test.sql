@@ -2,10 +2,10 @@
 -- Runs only in the disposable PostgreSQL service from evermore-isolated-rls-test.yml.
 \set ON_ERROR_STOP on
 
-INSERT INTO auth.users (id,email) VALUES
- ('00000000-0000-4000-8000-00000000000d','album-owner@example.invalid'),
- ('00000000-0000-4000-8000-00000000000e','album-member@example.invalid'),
- ('00000000-0000-4000-8000-00000000000f','album-outsider@example.invalid'),
+INSERT INTO auth.users (id,email,email_confirmed_at) VALUES
+ ('00000000-0000-4000-8000-00000000000d','album-owner@example.invalid',now()),
+ ('00000000-0000-4000-8000-00000000000e','album-member@example.invalid',now()),
+ ('00000000-0000-4000-8000-00000000000f','album-outsider@example.invalid',now()),
  ('00000000-0000-4000-8000-000000000010','unverified@example.invalid',NULL);
 
 SET ROLE authenticated;
