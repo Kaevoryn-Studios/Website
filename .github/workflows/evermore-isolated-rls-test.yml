@@ -75,6 +75,12 @@ jobs:
         run: |
           psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
             -f supabase/migrations/20261226192200_evermore_album_rpc_security_invoker_wrappers.sql
+      - name: Apply verified-email invitation acceptance migration to disposable database
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \\
+            -f supabase/migrations/20261227235900_evermore_require_confirmed_invitation_email.sql
       - name: Run synthetic shared-album two-account authorization tests
         env:
           PGPASSWORD: evermore-ci-only
