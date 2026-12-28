@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111d">
+<meta name="description" content="Walk through the four Kaevoryn virtual parks in an interactive 3D browser world, with keyboard, touch and supported VR controls.">
+<title>Infinity Park Explorer — Kaevoryn Studios</title>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:dark;--cyan:#83eaff;--gold:#f4d38d;--panel:#0a1425}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#07111d;color:#f5f8ff;font-family:system-ui, sans-serif}
+body{overflow-x:hidden}.explorer-head{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;background:#07111deF;border-bottom:1px solid #8cecff33}
+.brand{color:#fff;text-decoration:none;font-weight:950;letter-spacing:1.5px;font-size:12px}.brand small{display:block;color:var(--cyan);font-size:8px;letter-spacing:2px}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{color:#c6d6e8;text-decoration:none;font-size:10px;padding:8px 10px;border:1px solid #ffffff20;border-radius:99px}
+main{max-width:1320px;margin:auto;padding:18px}.intro{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:8px 0 16px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--cyan)}h1{font-size:clamp(30px,5vw,56px);line-height:1;margin:6px 0 10px;letter-spacing:-1.5px}.intro p{max-width:690px;color:#b8c8dc;font-size:13px;line-height:1.6;margin:0}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar label{font-size:9px;letter-spacing:1px;color:#c7d7e8;font-weight:900}.toolbar select,.toolbar button{min-height:40px;border:1px solid #8cecff55;border-radius:10px;background:#101e32;color:#f4f8ff;padding:9px 12px;font:inherit;font-size:11px;font-weight:800}.toolbar button{cursor:pointer}.toolbar button.primary{background:linear-gradient(100deg,#14647a,#5c4699);border-color:#b9a4ff}
+#world{position:relative;height:min(70vh,720px);min-height:420px;border:1px solid #8cecff55;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#294b66,#07111d 75%);box-shadow:0 22px 70px #0008;touch-action:none}
+#world canvas{display:block;width:100%;height:100%;outline:none}
+.hud{position:absolute;z-index:2;left:14px;top:14px;max-width:min(340px,calc(100% - 28px));padding:12px 14px;border:1px solid #ffffff30;border-radius:14px;background:#07111dcc;backdrop-filter:blur(12px);pointer-events:none}
+.hud strong{display:block;color:#fff;font-size:12px;letter-spacing:1px}.hud span{display:block;color:#b9ccdf;font-size:10px;margin-top:4px;line-height:1.45}
+.toast{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);padding:11px 15px;border:1px solid #f4d38d66;border-radius:12px;background:#111b2beF;color:#fff1c8;font-size:11px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+.crosshair{position:absolute;left:50%;top:50%;width:9px;height:9px;border:1px solid #ffffffaa;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.65}
+.mobile-pad{position:absolute;z-index:3;left:14px;bottom:18px;display:none;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:5px}
+.mobile-pad button{border:1px solid #ffffff55;border-radius:12px;background:#09172bcc;color:white;font-size:17px;touch-action:none}
+.mobile-pad button[data-dir=up]{grid-column:2;grid-row:1}.mobile-pad button[data-dir=left]{grid-column:1;grid-row:2}.mobile-pad button[data-dir=down]{grid-column:2;grid-row:2}.mobile-pad button[data-dir=right]{grid-column:3;grid-row:2}
+.look-hint{position:absolute;z-index:2;right:14px;bottom:18px;max-width:170px;padding:9px 11px;border-radius:11px;background:#07111dcc;color:#c4d4e7;font-size:9px;text-align:right;pointer-events:none}
+.info-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin:14px 0 28px}.info{padding:17px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#111d32,#0a1323)}.info h2{margin:0 0 7px;font-size:16px}.info p,.info li{font-size:11px;line-height:1.6;color:#b8c8dc}.info ul{padding-left:18px;margin:8px 0}
+.destination-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.destination{padding:12px;border:1px solid #ffffff20;border-radius:13px;background:#101b30;color:#fff;text-align:left;cursor:pointer}.destination[aria-pressed=true]{border-color:var(--cyan);background:#123248}.destination b{display:block;font-size:11px}.destination small{display:block;color:#aebfd4;font-size:9px;margin-top:4px}
+.status{min-height:18px;color:#9deeff;font-size:10px;margin-top:8px}
+footer{text-align:center;padding:22px;color:#8193aa;font-size:10px;border-top:1px solid #ffffff18}
+@media(max-width:700px){main{padding:13px}.info-grid{grid-template-columns:1fr}.destination-row{grid-template-columns:repeat(2,minmax(0,1fr))}#world{height:66vh;min-height:440px}.mobile-pad{display:grid}.look-hint{max-width:125px;font-size:8px}.toolbar{width:100%}.toolbar label{flex:1}.toolbar select{width:100%}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="explorer-head"><a class="brand" href="index.html">KAEVORYN STUDIOS<small>CREATE THE IMPOSSIBLE</small></a><nav class="navlinks" aria-label="Park navigation"><a href="parks.html">All Parks</a><a href="interactive-maps.html">Maps</a><a href="infinity-guest-app.html">My Infinity</a><a href="infinity-living-park.html">Living Park</a></nav></header>
+<main>
+<section class="intro"><div><p class="eyebrow">INFINITY INTERACTIVE · WALKABLE WORLD</p><h1>STEP INSIDE THE PARK.</h1><p>Explore a continuous 3D park space. Walk the paths, approach the landmarks, and move between all four destinations without leaving the world. Use a keyboard, touch controls, or a supported VR headset.</p></div>
+<div class="toolbar"><label>DESTINATION<br><select id="parkSelect"><option value="kingdoms">🏰 Kaevoryn Kingdoms</option><option value="beyond">🌀 Kaevoryn Beyond</option><option value="afterdark">🌙 Kaevoryn Afterdark</option><option value="wilds">🌿 Kaevoryn Wilds</option></select></label><button id="reset" type="button">↺ Reset position</button><button id="vr" class="primary" type="button">🥽 Enter VR</button></div></section>
+<div class="destination-row" aria-label="Choose a park">
+<button class="destination" data-park="kingdoms" aria-pressed="true"><b>🏰 KINGDOMS</b><small>Castle gardens & lantern lake</small></button>
+<button class="destination" data-park="beyond" aria-pressed="false"><b>🌀 BEYOND</b><small>Portal plaza & floating worlds</small></button>
+<button class="destination" data-park="afterdark" aria-pressed="false"><b>🌙 AFTERDARK</b><small>Moonlit ruins & spectral grove</small></button>
+<button class="destination" data-park="wilds" aria-pressed="false"><b>🌿 WILDS</b><small>Jungle trail & waterfall</small></button>
+</div>
+<section id="world" aria-label="Interactive 3D park world">
+<div class="hud"><strong id="hudTitle">KAEVORYN KINGDOMS</strong><span id="hudHint">Walk toward the castle or explore the lantern lake. Approach glowing markers to discover places.</span></div>
+<div class="crosshair" aria-hidden="true"></div>
+<div class="mobile-pad" aria-label="Movement controls"><button data-dir="up" aria-label="Move forward">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move backward">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+<div class="look-hint">DRAG TO LOOK AROUND<br>WASD / ARROWS TO WALK</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</section>
+<p class="status" id="status" role="status" aria-live="polite">Loading the 3D park…</p>
+<section class="info-grid"><article class="info"><h2>How to explore</h2><ul><li><b>Desktop:</b> click inside the world to capture the mouse, then use WASD or arrow keys to walk. Press Escape to release.</li><li><b>Phone / tablet:</b> use the directional pad and drag anywhere in the scene to look around.</li><li><b>VR:</b> select Enter VR on a compatible HTTPS browser and headset. If WebXR is unavailable, the screen-based world remains playable.</li><li>Walk close to a glowing landmark to reveal its name and story.</li></ul></article><article class="info"><h2>One connected collection</h2><p>The same explorer carries you between Kingdoms, Beyond, Afterdark, and Wilds. Each destination changes its atmosphere, architecture, and discoveries. This is a browser-based 3D prototype; online multiplayer, live performers, production ride systems, and a complete headset-specific art pass are separate future integrations.</p><p><a href="infinity-underground.html">Explore the conceptual staff-only underground network ↗</a></p></article></section>
+</main><footer>KAEVORYN STUDIOS · IMAGINATION MADE POSSIBLE · <a href="parks.html">Return to all parks</a></footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.getElementById('world'),status=document.getElementById('status'),toast=document.getElementById('toast');
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0a1722,.012);
+const camera=new THREE.PerspectiveCamera(72,host.clientWidth/host.clientHeight,.1,500);camera.position.set(0,2.2,13);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(host.clientWidth,host.clientHeight);renderer.xr.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;host.prepend(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xc8e9ff,0x25351f,2.0));const sun=new THREE.DirectionalLight(0xffe3b0,2.3);sun.position.set(-18,32,15);scene.add(sun);
+const mats={};const makeMat=(color,roughness=.86)=>new THREE.MeshStandardMaterial({color,roughness});
+const groundMat=makeMat(0x285444),pathMat=makeMat(0xc5b58d),stoneMat=makeMat(0x9caec0),roofMat=makeMat(0x4d5c8c),leafMat=makeMat(0x28674a),waterMat=new THREE.MeshStandardMaterial({color:0x268ba5,roughness:.22,metalness:.12});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.15;scene.add(ground);
+function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m}
+function tree(x,z,s=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16*s,.24*s,1.6*s,7),makeMat(0x694b32));trunk.position.set(x,.65*s,z);scene.add(trunk);for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.ConeGeometry((1.05-i*.12)*s,1.7*s,8),leafMat);crown.position.set(x,(1.75+i*.52)*s,z);scene.add(crown)}}
+function path(points,width=3){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,90,width,8,false),pathMat);mesh.scale.y=.09;mesh.position.y=.015;scene.add(mesh)}
+function arch(x,z,color=0x8cecff){const glow=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.2});const left=box(.35,4,.4,stoneMat,x-1.65,2,z),right=box(.35,4,.4,stoneMat,x+1.65,2,z);const top=box(3.65,.35,.4,glow,x,4,z);return [left,right,top]}
+function castle(x,z){for(let i=-1;i<=1;i++){const h=i===0?8:5.6,w=i===0?4.8:2.1;box(w,h,3,stoneMat,x+i*2.5,h/2,z);const roof=new THREE.Mesh(new THREE.ConeGeometry(i===0?3.2:1.7,2.5,4),roofMat);roof.position.set(x+i*2.5,h+1,z);roof.rotation.y=Math.PI/4;scene.add(roof)}box(1.5,2.5,.2,makeMat(0x1b2843),x,1.25,z-1.62)}
+function portal(x,z,c){const glow=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.7,roughness:.3});const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.18,12,48),glow);ring.position.set(x,2.6,z);scene.add(ring);box(.22,5,.3,stoneMat,x-2.1,2.5,z);box(.22,5,.3,stoneMat,x+2.1,2.5,z)}
+function waterfall(x,z){const water=new THREE.Mesh(new THREE.PlaneGeometry(5,8),new THREE.MeshBasicMaterial({color:0x73dfff,transparent:true,opacity:.8,side:THREE.DoubleSide}));water.position.set(x,4,z);scene.add(water);box(6,.6,2,stoneMat,x,7.8,z)}
+function landmark(name,x,z,detail,color=0x9deeff){const orb=new THREE.Mesh(new THREE.SphereGeometry(.42,20,16),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:2}));orb.position.set(x,1.4,z);scene.add(orb);const ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.045,8,32),new THREE.MeshBasicMaterial({color}));ring.position.set(x,1.4,z);scene.add(ring);landmarks.push({name,x,z,detail,orb,ring})}
+const landmarks=[];const scenery=[];
+function clearWorld(){for(const obj of scenery){scene.remove(obj);obj.geometry?.dispose();if(obj.material&&!Array.isArray(obj.material))obj.material.dispose()}scenery.length=0;landmarks.length=0;while(scene.children.length>3){const o=scene.children[3];scene.remove(o)}scene.add(ground,sun);scene.children.filter(o=>o.isLight).forEach(()=>{});}
+function buildPark(id){while(scene.children.length>0)scene.remove(scene.children[0]);scene.add(new THREE.HemisphereLight(0xc8e9ff,0x25351f,2));scene.add(sun);scene.add(ground);const cfg={
+kingdoms:{title:'KAEVORYN KINGDOMS',sky:0x182d4a,ground:0x285444,accent:0x82eaff,land:'Castle of Dreams',detail:'The heart of Kingdoms: a welcoming castle plaza surrounded by gardens and lantern paths.'},
+beyond:{title:'KAEVORYN BEYOND',sky:0x261c4a,ground:0x34305c,accent:0xc2a4ff,land:'Portal of Possibility',detail:'A gateway to worlds unwritten. Follow the portal lights and discover the floating-world overlook.'},
+afterdark:{title:'KAEVORYN AFTERDARK',sky:0x100f25,ground:0x29283b,accent:0xff8bb9,land:'Moonlit Citadel',detail:'A mysterious moonlit district of old stone, spectral light, and quiet discoveries.'},
+wilds:{title:'KAEVORYN WILDS',sky:0x173b31,ground:0x285b3e,accent:0x9be7a5,land:'Emerald Falls',detail:'A lush expedition trail winds through giant trees toward the waterfall lookout.'}}[id];
+scene.background=new THREE.Color(cfg.sky);scene.fog=new THREE.FogExp2(cfg.sky,.012);ground.material=makeMat(cfg.ground);pathMat.color.set(id==='afterdark'?0x6c637a:0xc5b58d);leafMat.color.set(id==='afterdark'?0x242b3f:id==='beyond'?0x5b4b86:id==='wilds'?0x2d7b4a:0x28674a);
+path([[-2,0,13],[-2,0,7],[0,0,2],[0,0,-4],[2,0,-10]],2.3);
+path([[-2,0,7],[-8,0,4],[-13,0,0]],1.5);path([[0,0,-4],[7,0,-6],[12,0,-1]],1.5);
+for(let i=0;i<32;i++){const a=i*2.399,r=16+(i%5)*2;tree(Math.cos(a)*r,Math.sin(a)*r,.75+(i%3)*.18)}
+if(id==='kingdoms'){castle(0,-17);arch(0,-7,cfg.accent);landmark('Castle of Dreams',0,-11,'The grand castle plaza. '+cfg.detail,cfg.accent);landmark('Lantern Lake',-12,1,'A peaceful waterfront with glowing lanterns.',0x7be5ef);landmark('Starlight Garden',12,-3,'A quiet garden beneath the stars.',0xe8c58a)}
+if(id==='beyond'){portal(0,-14,cfg.accent);for(let i=0;i<6;i++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5+(i%3)*.45,1),makeMat(0x7765b5));b.position.set(-12+i*4,5+(i%2)*2,-24-(i%3)*3);scene.add(b)}landmark('Portal of Possibility',0,-10,'Step toward the shimmering gateway to the unknown.',cfg.accent);landmark('Floating Worlds',10,-23,'Fragments of distant worlds drift above the valley.',0xe4c7ff);landmark('Whispering Ruins',-12,-3,'Ancient symbols glow between the stones.',0x8bcfff)}
+if(id==='afterdark'){castle(0,-18);arch(0,-7,cfg.accent);for(let i=0;i<12;i++){const p=new THREE.PointLight(cfg.accent,1.4,10);p.position.set(Math.sin(i*2)*12,2,Math.cos(i*2)*13-4);scene.add(p)}landmark('Moonlit Citadel',0,-12,'The old citadel stands beneath a watchful moon.',cfg.accent);landmark('Spectral Grove',-12,0,'A grove of strange lights and forgotten stories.',0xa99cff);landmark('The Silent Gate',12,-4,'A mysterious threshold at the edge of the park.',0xffa0c6)}
+if(id==='wilds'){waterfall(0,-19);arch(0,-7,cfg.accent);for(let i=0;i<15;i++)tree(Math.sin(i*1.8)*13, -10-(i%5)*4,1.1+(i%3)*.2);landmark('Emerald Falls',0,-12,'Water spills into a luminous jungle pool.',cfg.accent);landmark('Ancient Temple',-12,-2,'A forgotten temple waits behind the vines.',0xe2ca83);landmark('Canopy Lookout',12,-5,'A high overlook above the forest canopy.',0x8df4b1)}
+landmark(cfg.land,0,-17,cfg.detail,cfg.accent);document.getElementById('hudTitle').textContent=cfg.title;document.getElementById('hudHint').textContent='Explore the paths. Move close to the glowing beacons to discover each landmark.';status.textContent=cfg.title+' loaded. Use WASD or touch controls to explore.';document.querySelectorAll('[data-park]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.park===id)));camera.position.set(0,2.2,13);yaw=0;pitch=-.04;}
+let yaw=0,pitch=-.04;const keys=new Set();let last=performance.now(),toastTimer=0;
+function announce(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3600)}
+function move(dt){const speed=keys.has('shift')?9:5;let f=(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0);let side=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);if(!f&&!side)return;const len=Math.hypot(f,side)||1;f/=len;side/=len;camera.position.x+=(-Math.sin(yaw)*f+Math.cos(yaw)*side)*speed*dt;camera.position.z+=(-Math.cos(yaw)*f-Math.sin(yaw)*side)*speed*dt;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-28,28);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-34,22);camera.position.y=2.2;}
+function look(dx,dy){yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.003,-1.05,.65)}
+let dragging=false,lastX=0,lastY=0;host.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragging=true;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture?.(e.pointerId)});host.addEventListener('pointermove',e=>{if(!dragging)return;look(e.clientX-lastX,e.clientY-lastY);lastX=e.clientX;lastY=e.clientY});host.addEventListener('pointerup',()=>dragging=false);host.addEventListener('pointercancel',()=>dragging=false);
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)){keys.add(k);if(k.startsWith('arrow'))e.preventDefault()}});document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));document.addEventListener('visibilitychange',()=>{if(document.hidden)keys.clear()});
+document.querySelectorAll('[data-dir]').forEach(b=>{const k={up:'w',down:'s',left:'a',right:'d'}[b.dataset.dir];const on=e=>{e.preventDefault();keys.add(k)},off=e=>{e.preventDefault();keys.delete(k)};b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,off))});
+document.getElementById('parkSelect').addEventListener('change',e=>buildPark(e.target.value));document.querySelectorAll('[data-park]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('parkSelect').value=b.dataset.park;buildPark(b.dataset.park)}));document.getElementById('reset').addEventListener('click',()=>{camera.position.set(0,2.2,13);yaw=0;pitch=-.04;announce('Back at the arrival plaza.')});
+document.getElementById('vr').addEventListener('click',async()=>{try{if(!navigator.xr){announce('WebXR is not available in this browser. Keep exploring on screen.');return}const ok=await navigator.xr.isSessionSupported('immersive-vr');if(!ok){announce('No immersive VR session is available. Screen and touch controls still work.');return}const session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']});await renderer.xr.setSession(session);announce('VR session started. Use your headset controllers or gaze to explore.')}catch(err){announce('VR could not start here. The normal 3D park remains available.')}});
+function animate(now){const dt=Math.min((now-last)/1000,.05);last=now;if(!renderer.xr.isPresenting){move(dt);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0)}const p=camera.position;for(const l of landmarks){const d=Math.hypot(p.x-l.x,p.z-l.z);l.orb.scale.setScalar(1+Math.sin(now*.003)*.1);l.ring.rotation.z=now*.0005;if(d<4.2&&d>1.2){announce(l.name+' — '+l.detail);l.x+=9999}}renderer.render(scene,camera)}
+renderer.setAnimationLoop(animate);
+const resize=new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)});resize.observe(host);
+buildPark('kingdoms');
+</script>
+</body></html>
