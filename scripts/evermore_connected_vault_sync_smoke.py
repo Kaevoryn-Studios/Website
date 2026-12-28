@@ -28,7 +28,7 @@ for phrase in (
     require(phrase in page, f"Vault exposes connected cloud sync contract: {phrase}")
 
 for phrase in (
-    "navigator.online",
+    "navigator.onLine",
     "addEventListener('online'",
     "addEventListener('offline'",
     "detail.state === 'syncing'",
