@@ -8,7 +8,7 @@ This migration adds shared written-memory albums, separate from existing owner-o
 - The database creates a random UUID invitation code valid for seven days.
 - The owner shares the code privately outside the site; this feature does not send email.
 - The recipient signs in to the same Kaevoryn Account with the exact invited email and submits the code.
-- The database checks account email, expiry, one-time pending status, then adds membership and marks the invitation accepted.
+- The database requires a provider-confirmed account email that exactly matches the invited address, then checks expiry and one-time pending status before adding membership and marking the invitation accepted.
 - Only the owner can create or revoke pending invitations. Invitation rows have no direct API grants or RLS access.
 
 ## Roles
@@ -32,5 +32,5 @@ This migration adds shared written-memory albums, separate from existing owner-o
 
 ## Operational limitations
 - Invitation codes are displayed for manual sharing; no email provider is wired up.
-- Email confirmation and account recovery depend on existing Supabase Auth email configuration.
+- Email confirmation and account recovery depend on existing Supabase Auth email configuration. An unconfirmed account cannot accept an invitation.
 - Treat this as an early feature until multi-account browser tests and a privacy/security review are complete.
