@@ -5,7 +5,8 @@
 INSERT INTO auth.users (id,email) VALUES
  ('00000000-0000-4000-8000-00000000000d','album-owner@example.invalid'),
  ('00000000-0000-4000-8000-00000000000e','album-member@example.invalid'),
- ('00000000-0000-4000-8000-00000000000f','album-outsider@example.invalid');
+ ('00000000-0000-4000-8000-00000000000f','album-outsider@example.invalid'),
+ ('00000000-0000-4000-8000-000000000010','unverified@example.invalid',NULL);
 
 SET ROLE authenticated;
 CREATE TEMP TABLE test_invitation_tokens(name text primary key, token uuid not null);
@@ -202,6 +203,9 @@ SELECT 'revoked',public.evermore_create_album_invitation(
 INSERT INTO test_invitation_tokens
 SELECT 'expired',public.evermore_create_album_invitation(
   '10000000-0000-4000-8000-000000000001','album-outsider@example.invalid','viewer');
+INSERT INTO test_invitation_tokens
+SELECT 'unverified',public.evermore_create_album_invitation(
+  '10000000-0000-4000-8000-000000000001','unverified@example.invalid','viewer');
 SELECT public.evermore_revoke_album_invitation(token)
 FROM test_invitation_tokens WHERE name='revoked';
 RESET ROLE;
@@ -243,6 +247,21 @@ BEGIN
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: expired invitation was accepted'; END IF;
 END $$;
+RESET ROLE;
+
+-- An account with the matching but unconfirmed email must not accept an invitation.
+SET ROLE authenticated;
+SET request.jwt.claim.sub = '00000000-0000-4000-8000-000000000010';
+DO $
+DECLARE denied boolean := false; v_token uuid;
+BEGIN
+  SELECT token INTO v_token FROM test_invitation_tokens WHERE name='unverified';
+  BEGIN
+    PERFORM public.evermore_accept_album_invitation(v_token);
+  EXCEPTION WHEN OTHERS THEN denied := true;
+  END;
+  IF NOT denied THEN RAISE EXCEPTION 'FAIL: unconfirmed email accepted a family invitation'; END IF;
+END $;
 RESET ROLE;
 
 -- Owner removal immediately revokes B's album and entry visibility.
