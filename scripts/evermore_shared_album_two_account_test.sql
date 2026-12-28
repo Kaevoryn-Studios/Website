@@ -14,7 +14,7 @@ CREATE TEMP TABLE test_ids(name text primary key, id uuid not null);
 RESET ROLE;
 
 -- Browser roles must never receive direct access to invitation rows or bearer tokens.
-DO $$
+DO $$$
 BEGIN
   IF has_table_privilege('anon','public.evermore_shared_album_invitations','SELECT')
      OR has_table_privilege('authenticated','public.evermore_shared_album_invitations','SELECT')
@@ -261,7 +261,7 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: unconfirmed email accepted a family invitation'; END IF;
-END $;
+END $$;
 RESET ROLE;
 
 -- Owner removal immediately revokes B's album and entry visibility.
