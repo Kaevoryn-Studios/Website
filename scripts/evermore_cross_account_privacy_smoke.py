@@ -57,7 +57,8 @@ require("grant insert (album_id,author_id,title,story,memory_date,memory_type)" 
 require(any("revoke all on" in line and "public.evermore_shared_album_invitations" in line and "from anon,authenticated" in line
              for line in albums.splitlines()),
         "invitation emails and bearer tokens are not directly accessible to browser roles")
-require("on public.evermore_shared_album_invitations" not in albums.split("create policy", 1)[-1],
+require(not any("create policy" in line and "on public.evermore_shared_album_invitations" in line
+             for line in albums.splitlines()),
         "invitation table has no direct browser RLS policy")
 
 # Reservation boundary: current authorization and identity must be checked server-side.
