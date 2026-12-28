@@ -112,18 +112,25 @@ $('saveName').addEventListener('click',()=>{profile.name=$('guestName').value.tr
 $('resetName').addEventListener('click',()=>{profile.name='';$('guestName').value='';try{localStorage.removeItem(PROFILE_KEY);}catch(e){}$('profileStatus').textContent='Display name cleared.';greet();});
 function renderTimeline(stops,plan){
 const target=$('dayTimeline');if(!target)return;
-if(!stops.length){target.innerHTML='<p class="muted">Your timeline will appear here after you add stops to your day.</p>';return;}
-const start=(plan&&plan.start)||'09:00',parts=start.split(':').map(Number);let clock=(parts[0]||9)*60+(parts[1]||0),previous=null,rows='';
+target.replaceChildren();
+if(!stops.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Your timeline will appear here after you add stops to your day.';target.append(empty);return;}
+const start=(plan&&typeof plan.start==='string'?plan.start:'09:00').split(':').map(Number);
+let clock=(Number.isFinite(start[0])?start[0]:9)*60+(Number.isFinite(start[1])?start[1]:0),previous=null;
 const parks={kingdoms:'Kingdoms',beyond:'Beyond',afterdark:'Afterdark',wilds:'Wilds',all:'Shared'};
 stops.slice(0,8).forEach(s=>{
-if(previous&&s.park&&previous!==s.park&&s.park!=='all'&&previous!=='all')clock+=Math.max(0,Math.min(180,Number(plan.hopBuffer)||20));
+const park=parks[s&&s.park]||'Personal stop';
+if(previous&&s.park&&previous!==s.park&&s.park!=='all'&&previous!=='all')clock+=Math.max(0,Math.min(180,Number(plan&&plan.hopBuffer)||20));
 const time=String(Math.floor(clock/60)%24).padStart(2,'0')+':'+String(clock%60).padStart(2,'0');
-const duration=Math.max(5,Math.min(360,Number(s.duration)||20));
-const name=String(s.name||'Personal stop').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-rows+='<div class="timeline-row"><div class="timeline-time">'+time+'</div><div class="timeline-card"><strong>'+name+'</strong><small>'+(parks[s.park]||'Personal stop')+' · '+duration+' min</small></div></div>';
-clock+=duration;if(s.park&&s.park!=='all')previous=s.park;
+const duration=Math.max(5,Math.min(360,Number(s&&s.duration)||20));
+const row=document.createElement('div');row.className='timeline-row';
+const timeLabel=document.createElement('div');timeLabel.className='timeline-time';timeLabel.textContent=time;
+const card=document.createElement('div');card.className='timeline-card';
+const name=document.createElement('strong');name.textContent=String(s&&s.name||'Personal stop');
+const detail=document.createElement('small');detail.textContent=park+' · '+duration+' min';
+card.append(name,detail);row.append(timeLabel,card);target.append(row);
+clock+=duration;if(s&&s.park&&s.park!=='all')previous=s.park;
 });
-target.innerHTML=rows+(stops.length>8?'<p class="muted">+'+(stops.length-8)+' more stops continue in your full itinerary.</p>':'');
+if(stops.length>8){const more=document.createElement('p');more.className='muted';more.textContent='+'+(stops.length-8)+' more stops continue in your full itinerary.';target.append(more);}
 }
 function refresh(){
 let plan=null;try{plan=JSON.parse(localStorage.getItem(JOURNEY_KEY)||'null');}catch(e){}
@@ -132,7 +139,7 @@ const parks=[...new Set(stops.map(s=>s.park).filter(p=>p&&p!=='all'))];
 $('stopCount').textContent=stops.length;$('parkCount').textContent=parks.length;
 $('journeySummary').textContent=stops.length?'Your saved plan'+(plan.date?' for '+plan.date:'')+' is ready. '+(plan.partyName?'Party: '+plan.partyName+'. ':'')+'Your itinerary is stored in this browser.':'Your saved itinerary will appear here when you build it in the Journey Planner.';
 renderTimeline(stops,plan);
-$('journeyPreview').innerHTML=stops.slice(0,4).map(s=>'<div class="journey-stop"><span>'+String(s.name||'Personal stop').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</span><small>'+(Number(s.duration)||0)+' min</small></div>').join('');
+const preview=$('journeyPreview');preview.replaceChildren();stops.slice(0,4).forEach(s=>{const row=document.createElement('div');row.className='journey-stop';const name=document.createElement('span');name.textContent=String(s&&s.name||'Personal stop');const duration=document.createElement('small');duration.textContent=(Number(s&&s.duration)||0)+' min';row.append(name,duration);preview.append(row);});
 if(stops.length>4){const more=document.createElement('p');more.className='muted';more.textContent='+'+(stops.length-4)+' more planned stops';$('journeyPreview').append(more);}
 let passport={stamps:[]};try{passport=JSON.parse(localStorage.getItem(PASSPORT_KEY)||'{"stamps":[]}')||passport;}catch(e){}
 const count=Array.isArray(passport.stamps)?passport.stamps.length:0;
