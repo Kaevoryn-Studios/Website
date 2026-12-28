@@ -14,7 +14,14 @@ to control row access.
 
 It also changes default privileges for future public tables created by
 `postgres`, the role used for normal project migrations, so the same three
-privileges are not automatically granted to browser roles.
+privileges are not automatically granted to browser roles. New public
+functions created by `postgres` also no longer automatically grant execution
+to `PUBLIC`, `anon`, or `authenticated`; each callable RPC must receive an
+intentional explicit grant. Existing function permissions are unchanged.
+
+The live function audit confirmed that current public functions already deny
+`anon` execution and only the intended RPC wrappers allow `authenticated`
+execution. The new default affects future functions only.
 
 ## Verification
 After applying the migration to the live Infinity Accounts project:
