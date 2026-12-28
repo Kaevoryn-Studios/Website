@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050711">
+<meta name="description" content="Find every Kaevoryn Studios park, attraction, show, app, game, film, creative project and EVERMORE experience in one searchable directory.">
+<title>Everything at Kaevoryn Studios — Find Your Way</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.directory-hero{max-width:1100px;margin:0 auto;padding:clamp(3rem,8vw,6rem) 1.25rem 2rem;text-align:center}
+.directory-hero h1{font-size:clamp(2.3rem,7vw,5rem);margin:.4rem 0}
+.directory-hero p{max-width:720px;margin:1rem auto;color:#c6c9dd;line-height:1.7}
+.directory-search{position:sticky;top:0;z-index:5;padding:1rem;background:rgba(5,7,17,.94);backdrop-filter:blur(14px);border-block:1px solid rgba(121,232,255,.2)}
+.directory-search-inner{max-width:1000px;margin:auto;display:flex;gap:.7rem;align-items:center}
+.directory-search input{width:100%;min-width:0;padding:1rem 1.1rem;border-radius:14px;border:1px solid #547187;background:#10182a;color:white;font:inherit}
+.directory-search input:focus{outline:3px solid #79e8ff;outline-offset:2px}
+.directory-count{color:#b8c6d9;white-space:nowrap;font-size:.9rem}
+.directory-wrap{max-width:1200px;margin:0 auto;padding:2rem 1.25rem 5rem}
+.directory-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1rem 0 3rem}
+.directory-shortcut,.directory-card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(121,232,255,.22);background:linear-gradient(145deg,rgba(20,31,55,.95),rgba(10,14,28,.95));border-radius:16px;padding:1.1rem;transition:transform .18s,border-color .18s}
+.directory-shortcut:hover,.directory-card:hover{transform:translateY(-3px);border-color:#79e8ff}
+.directory-shortcut strong,.directory-card strong{display:block;color:#fff;margin:.2rem 0 .45rem}
+.directory-shortcut span,.directory-card span{color:#b9c5d8;font-size:.92rem;line-height:1.5}
+.directory-section{margin:2.8rem 0}
+.directory-section h2{font-size:1.5rem;margin-bottom:.35rem}
+.directory-section>p{color:#b9c5d8;margin:.3rem 0 1rem}
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.85rem}
+.directory-card{min-height:95px}
+.directory-card[hidden],.directory-section[hidden]{display:none}
+.directory-empty{display:none;text-align:center;padding:3rem 1rem;color:#d7e5f5}
+.directory-empty.visible{display:block}
+.directory-top{display:inline-block;margin:1rem 0;color:#9beeff}
+@media(max-width:600px){.directory-search-inner{display:block}.directory-count{display:block;margin:.5rem .2rem 0}.directory-shortcuts{grid-template-columns:1fr 1fr}.directory-shortcut{padding:.85rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#directory-content">Skip to directory</a>
+<header class="site-header"><div class="nav-wrap">
+<a class="brand" href="index.html" aria-label="Kaevoryn Studios home"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a>
+<nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="everything.html" aria-current="page">EVERYTHING</a><a href="projects.html">PROJECTS</a><a href="parks.html">PARKS</a><a href="shows.html">SHOWS</a><a href="evermore.html">EVERMORE</a><a href="contact.html">CONNECT</a></nav>
+</div></header>
+<main id="directory-content">
+<section class="directory-hero"><p class="eyebrow">YOUR WAY INTO THE UNIVERSE</p><h1>FIND YOUR NEXT WORLD.</h1><p>Every destination, attraction, show, game, film, app and creative experience—organized in one place. Search by name or browse a category. If you know what you want, you should be able to get there quickly.</p></section>
+<div class="directory-search"><div class="directory-search-inner"><label for="directoryQuery" class="skip-link">Search everything at Kaevoryn Studios</label><input id="directoryQuery" type="search" placeholder="Search parks, rides, shows, apps, EVERMORE…" autocomplete="off"><span class="directory-count" id="directoryCount" aria-live="polite">Browse all destinations</span></div></div>
+<div class="directory-wrap">
+<h2>Start here</h2>
+<div class="directory-shortcuts">
+<a class="directory-shortcut" href="parks.html"><strong>🎢 Explore the parks</strong><span>Four themed destinations and their worlds.</span></a>
+<a class="directory-shortcut" href="interactive-maps.html"><strong>🗺️ Maps & navigation</strong><span>Find lands, routes and park locations.</span></a>
+<a class="directory-shortcut" href="shows.html"><strong>🎭 Shows & entertainment</strong><span>Discover stories, events and spectaculars.</span></a>
+<a class="directory-shortcut" href="infinity-guest-app.html"><strong>📱 My Infinity app</strong><span>Your companion for a park visit.</span></a>
+<a class="directory-shortcut" href="projects.html"><strong>✨ All creative projects</strong><span>Games, software, films and new ideas.</span></a>
+<a class="directory-shortcut" href="evermore.html"><strong>💜 EVERMORE</strong><span>Family memories and lasting legacies.</span></a>
+</div>
+<div id="directorySections">
+<section class="directory-section" data-category="parks"><h2>🎢 Parks, lands & attractions</h2><p>Choose a destination or jump straight to a featured attraction.</p><div class="directory-grid">
+<a class="directory-card" href="parks.html"><strong>Kaevoryn Parks</strong><span>All four park destinations</span></a>
+<a class="directory-card" href="kingdoms.html"><strong>Kaevoryn Kingdoms</strong><span>Fantasy realms and adventures</span></a>
+<a class="directory-card" href="beyond.html"><strong>Beyond</strong><span>Worlds beyond the ordinary</span></a>
+<a class="directory-card" href="afterdark.html"><strong>Afterdark</strong><span>Nightlife and after-hours experiences</span></a>
+<a class="directory-card" href="wilds.html"><strong>The Wilds</strong><span>Explore the walkable wilds</span></a>
+<a class="directory-card" href="interactive-maps.html"><strong>Interactive Park Maps</strong><span>Browse park maps and locations</span></a>
+<a class="directory-card" href="infinity-park-explorer.html"><strong>3D Park Explorer</strong><span>Walk through connected park spaces</span></a>
+<a class="directory-card" href="infinity-living-park.html"><strong>Infinity Living Park</strong><span>Walkable world and VR concept</span></a>
+<a class="directory-card" href="infinity-worlds.html"><strong>Infinity Worlds</strong><span>Explore the connected destinations</span></a>
+<a class="directory-card" href="infinity-world-directory.html"><strong>Park World Directory</strong><span>Find lands, attractions, shows and characters</span></a>
+<a class="directory-card" href="attractions.html"><strong>All Attractions</strong><span>Browse featured rides and experiences</span></a>
+<a class="directory-card" href="attractions/golden-gateway.html"><strong>Golden Gateway</strong><span>Featured attraction</span></a>
+<a class="directory-card" href="guest-experience.html"><strong>Guest Experience Center</strong><span>Guides, dining, shopping and planning</span></a>
+<a class="directory-card" href="guest-services.html"><strong>Guest Services</strong><span>Help and visitor information</span></a>
+<a class="directory-card" href="character-encounters.html"><strong>Character Encounters</strong><span>Meet the original park characters</span></a>
+<a class="directory-card" href="infinity-underground.html"><strong>Infinity Underground</strong><span>Hidden network concept and story</span></a>
+<a class="directory-card" href="infinity-resort-experience.html"><strong>Resort Experience</strong><span>Extend the visit beyond the parks</span></a>
+<a class="directory-card" href="infinity-transportation.html"><strong>Transportation</strong><span>Move between destinations</span></a>
+<a class="directory-card" href="infinity-dining-center.html"><strong>Dining Center</strong><span>Food and dining concepts</span></a>
+<a class="directory-card" href="infinity-queue-center.html"><strong>Queue Center</strong><span>Queue and wait-time experience concept</span></a>
+</div></section>
+<section class="directory-section" data-category="shows"><h2>🎬 Shows, films, music & events</h2><p>Find something to watch, hear or experience live.</p><div class="directory-grid">
+<a class="directory-card" href="shows.html"><strong>Shows & Series</strong><span>Original stories and series</span></a>
+<a class="directory-card" href="watch.html"><strong>Kaevoryn Watch</strong><span>Films and video destination</span></a>
+<a class="directory-card" href="films.html"><strong>Films</strong><span>Film projects and concepts</span></a>
+<a class="directory-card" href="music.html"><strong>Music</strong><span>Music and sound experiences</span></a>
+<a class="directory-card" href="entertainment.html"><strong>Entertainment Empire</strong><span>Concerts, parades and spectaculars</span></a>
+<a class="directory-card" href="events.html"><strong>Events & Itinerary</strong><span>Seasonal events and visit planning</span></a>
+<a class="directory-card" href="night-spectacular.html"><strong>Night Spectacular</strong><span>Evening show experience</span></a>
+<a class="directory-card" href="night-spectacular-blueprint.html"><strong>Night Spectacular Blueprint</strong><span>Show design and planning</span></a>
+<a class="directory-card" href="park-show.html"><strong>Park Show</strong><span>Featured park performance</span></a>
+<a class="directory-card" href="welcome-spectacle.html"><strong>Welcome Spectacle</strong><span>Opening welcome experience</span></a>
+<a class="directory-card" href="events/infinite-horizons.html"><strong>Infinite Horizons</strong><span>Special event</span></a>
+<a class="directory-card" href="events/lantern-lake.html"><strong>Lantern Lake</strong><span>Special event</span></a>
+<a class="directory-card" href="events/midnight-masquerade.html"><strong>Midnight Masquerade</strong><span>Special event</span></a>
+<a class="directory-card" href="events/portal-sessions.html"><strong>Portal Sessions</strong><span>Special event</span></a>
+<a class="directory-card" href="events/wilds-expedition.html"><strong>Wilds Expedition</strong><span>Special event</span></a>
+</div></section>
+<section class="directory-section" data-category="apps"><h2>📱 Apps, guest tools & planning</h2><p>Practical tools to prepare, navigate and personalize a visit.</p><div class="directory-grid">
+<a class="directory-card" href="infinity-guest-app.html"><strong>My Infinity App</strong><span>Personal park companion</span></a>
+<a class="directory-card" href="infinity-companion.html"><strong>Infinity Companion</strong><span>Companion experience and saved plans</span></a>
+<a class="directory-card" href="infinity-guest-journey.html"><strong>Guest Journey Planner</strong><span>Build a day across the parks</span></a>
+<a class="directory-card" href="infinity-vacation-hub.html"><strong>Vacation Hub</strong><span>Plan a full visit</span></a>
+<a class="directory-card" href="infinity-arrival-terminal.html"><strong>Arrival Terminal</strong><span>Start your journey</span></a>
+<a class="directory-card" href="infinity-passport.html"><strong>Infinity Passport</strong><span>Collect discoveries and keepsakes</span></a>
+<a class="directory-card" href="infinity-ticket-wallet.html"><strong>Ticket Wallet</strong><span>Ticket and pass concept</span></a>
+<a class="directory-card" href="infinity-live-guide.html"><strong>Live Guide</strong><span>Guest information hub</span></a>
+<a class="directory-card" href="infinity-live-park-companion.html"><strong>Live Park Companion</strong><span>On-the-day companion tools</span></a>
+<a class="directory-card" href="infinity-navigation-hub.html"><strong>Navigation Hub</strong><span>Find your way around</span></a>
+<a class="directory-card" href="infinity-accessibility-center.html"><strong>Accessibility Center</strong><span>Accessibility information</span></a>
+<a class="directory-card" href="infinity-guest-help-desk.html"><strong>Guest Help Desk</strong><span>Find support</span></a>
+<a class="directory-card" href="infinity-account-center.html"><strong>Account Center</strong><span>Account tools</span></a>
+<a class="directory-card" href="infinity-notifications.html"><strong>Notifications</strong><span>Updates and reminders</span></a>
+<a class="directory-card" href="infinity-party-hub.html"><strong>Party Hub</strong><span>Group and family planning</span></a>
+</div></section>
+<section class="directory-section" data-category="projects"><h2>🧪 Games, software & creative projects</h2><p>Explore what Kaevoryn Studios is building.</p><div class="directory-grid">
+<a class="directory-card" href="projects.html"><strong>All Projects</strong><span>Main project catalogue</span></a>
+<a class="directory-card" href="games.html"><strong>Games</strong><span>Interactive game projects</span></a>
+<a class="directory-card" href="software.html"><strong>Software</strong><span>Tools and applications</span></a>
+<a class="directory-card" href="projects/escape-from-the-nightmare-forge.html"><strong>Nightmare Forge</strong><span>First-person horror game</span></a>
+<a class="directory-card" href="projects/infinity-vision-ai.html"><strong>Infinity Vision AI</strong><span>Creative visual experience</span></a>
+<a class="directory-card" href="projects/infinity-motion-studio.html"><strong>Infinity Motion Studio</strong><span>Motion and creative tools</span></a>
+<a class="directory-card" href="projects/portal-quest.html"><strong>Portal Quest</strong><span>Adventure project</span></a>
+<a class="directory-card" href="projects/dream-parade-interactive-worlds.html"><strong>Dream Parade</strong><span>Interactive worlds project</span></a>
+<a class="directory-card" href="projects/kaevoryn-holiday-magic.html"><strong>Kaevoryn Holiday Magic</strong><span>Seasonal creative project</span></a>
+<a class="directory-card" href="creator-realm/"><strong>Creator’s Realm</strong><span>Private creation space</span></a>
+<a class="directory-card" href="infinity-experience-center.html"><strong>Experience Center</strong><span>Explore interactive concepts</span></a>
+<a class="directory-card" href="infinity-ai.html"><strong>Infinity AI</strong><span>AI-powered creative concept</span></a>
+</div></section>
+<section class="directory-section" data-category="evermore"><h2>💜 EVERMORE — Family memories & legacy</h2><p>Explore memory preservation, family storytelling and legacy tools.</p><div class="directory-grid">
+<a class="directory-card" href="evermore.html"><strong>EVERMORE Home</strong><span>Love remembered. Moments treasured.</span></a>
+<a class="directory-card" href="evermore-how-it-works.html"><strong>How EVERMORE Works</strong><span>Understand the experience</span></a>
+<a class="directory-card" href="evermore-voice-memory.html"><strong>Voice Memory Preservation</strong><span>Keep original voice recordings close</span></a>
+<a class="directory-card" href="evermore-memory-garden.html"><strong>Memory Garden</strong><span>A place for treasured memories</span></a>
+<a class="directory-card" href="evermore-walkable-garden.html"><strong>Walkable Garden</strong><span>Explore a memory garden</span></a>
+<a class="directory-card" href="evermore-vault.html"><strong>Memory Vault</strong><span>Private memory space concept</span></a>
+<a class="directory-card" href="evermore-family-home.html"><strong>Family Home</strong><span>Family memory space</span></a>
+<a class="directory-card" href="evermore-family-albums.html"><strong>Family Albums</strong><span>Organize shared memories</span></a>
+<a class="directory-card" href="evermore-family-story-studio.html"><strong>Family Story Studio</strong><span>Create a family story</span></a>
+<a class="directory-card" href="evermore-family-time-capsules.html"><strong>Family Time Capsules</strong><span>Preserve messages for the future</span></a>
+<a class="directory-card" href="evermore-memory-film.html"><strong>Memory Film</strong><span>Turn memories into a tribute film</span></a>
+<a class="directory-card" href="evermore-tribute-planner.html"><strong>Tribute Planner</strong><span>Plan a personal tribute</span></a>
+<a class="directory-card" href="evermore-one-more-day.html"><strong>One More Day</strong><span>Explore the remembrance experience</span></a>
+<a class="directory-card" href="evermore-timeless.html"><strong>EVERMORE Timeless</strong><span>Explore the timeless experience</span></a>
+<a class="directory-card" href="evermore-permission-center.html"><strong>Permission Center</strong><span>Review permissions and boundaries</span></a>
+<a class="directory-card" href="evermore-account-center.html"><strong>Account Center</strong><span>Account and family settings</span></a>
+</div></section>
+<section class="directory-section" data-category="about"><h2>🌟 About Kaevoryn & connect</h2><p>Learn about the studio, explore its vision or get in touch.</p><div class="directory-grid">
+<a class="directory-card" href="explore.html"><strong>Explore the Universe</strong><span>Browse the creative worlds</span></a>
+<a class="directory-card" href="worlds.html"><strong>Worlds</strong><span>Creative universes</span></a>
+<a class="directory-card" href="vision.html"><strong>Our Vision</strong><span>The philosophy behind the studio</span></a>
+<a class="directory-card" href="invitation.html"><strong>Golden Invitation</strong><span>Begin your next idea</span></a>
+<a class="directory-card" href="contact.html"><strong>Connect</strong><span>Contact Kaevoryn Studios</span></a>
+<a class="directory-card" href="https://goofytechwiz.github.io/TikNation/" target="_blank" rel="noopener noreferrer"><strong>TikNation</strong><span>Creator community platform</span></a>
+</div></section>
+</div>
+<p class="directory-empty" id="directoryEmpty">No exact matches. Try a shorter search term or browse the categories above.</p>
+<a class="directory-top" href="#directory-content">↑ Back to top</a>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-brand">KAEVORYN STUDIOS</div><div class="footer-mantra">CREATE THE IMPOSSIBLE</div><nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="parks.html">Parks</a><a href="shows.html">Shows</a><a href="evermore.html">EVERMORE</a><a href="contact.html">Connect</a></nav><p>Imagination Made Possible.</p></footer>
+<script>
+(function(){
+ const input=document.getElementById('directoryQuery');
+ const cards=Array.from(document.querySelectorAll('.directory-card'));
+ const sections=Array.from(document.querySelectorAll('.directory-section'));
+ const count=document.getElementById('directoryCount');
+ const empty=document.getElementById('directoryEmpty');
+ function search(){
+  const q=input.value.trim().toLocaleLowerCase();
+  let visible=0;
+  cards.forEach(card=>{
+   const match=!q||card.textContent.toLocaleLowerCase().includes(q);
+   card.hidden=!match;
+   if(match)visible++;
+  });
+  sections.forEach(section=>{section.hidden=!section.querySelector('.directory-card:not([hidden])');});
+  count.textContent=q?visible+' result'+(visible===1?'':'s'):'Browse all destinations';
+  empty.classList.toggle('visible',Boolean(q)&&visible===0);
+ }
+ input.addEventListener('input',search);
+ document.addEventListener('keydown',event=>{
+  if(event.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){event.preventDefault();input.focus();}
+  if(event.key==='Escape'&&document.activeElement===input){input.value='';search();input.blur();}
+ });
+})();
+</script>
+</body></html>
