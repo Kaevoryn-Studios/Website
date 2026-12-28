@@ -258,7 +258,7 @@ BEGIN
   SELECT token INTO v_token FROM test_invitation_tokens WHERE name='unverified';
   BEGIN
     PERFORM public.evermore_accept_album_invitation(v_token);
-  END;
+  EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: unconfirmed email accepted a family invitation'; END IF;
 END $block$;
