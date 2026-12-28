@@ -1,6 +1,9 @@
 from pathlib import Path
+import re
 
 doc = Path("docs/evermore-quarantine-review-release.md").read_text(encoding="utf-8").lower()
+# Normalize Markdown emphasis/code markers so formatting cannot break phrase checks.
+doc = re.sub(r"[*_`]", "", doc)
 checks = {
     "uploads remain disabled": "uploads remain disabled" in doc,
     "quarantine intake is server controlled": "server-controlled intake service" in doc,
