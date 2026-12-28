@@ -83,7 +83,7 @@
 <label for="planName">PLAN NAME</label>
 <input id="planName" type="text" maxlength="48" placeholder="My day at Kaevoryn">
 <p class="statusline" id="saveStatus" aria-live="polite">Your itinerary is stored locally on this device.</p>
-<div class="bottom-links"><button class="action primary" id="savePlan" type="button">SAVE MY PLAN</button><button class="action" id="clearPlan" type="button">CLEAR CHECKLIST</button></div>
+<div class="bottom-links"><button class="action primary" id="savePlan" type="button">SAVE MY PLAN</button><button class="action" id="exportPlan" type="button">EXPORT PLAN</button><button class="action" id="importPlan" type="button">IMPORT PLAN</button><button class="action" id="printPlan" type="button">PRINT PLAN</button><button class="action" id="clearPlan" type="button">CLEAR CHECKLIST</button><input id="planFile" type="file" accept="application/json,.json" hidden></div>
 </div>
 <div class="panel">
 <h3>Today's adventure checklist</h3>
@@ -128,10 +128,17 @@ var checks=Array.from(document.querySelectorAll('#checklist input[type="checkbox
 var park=document.getElementById('parkChoice'),name=document.getElementById('planName'),status=document.getElementById('saveStatus');
 function paint(){var done=checks.filter(function(x){return x.checked}).length;document.getElementById('progressText').textContent=done+' of '+checks.length+' planned';document.getElementById('progressBar').style.width=(done/checks.length*100)+'%';checks.forEach(function(x){x.closest('.task').classList.toggle('done',x.checked)});}
 function load(){try{var saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){if(saved.park)park.value=saved.park;if(saved.name)name.value=saved.name;checks.forEach(function(x){x.checked=Array.isArray(saved.tasks)&&saved.tasks.includes(x.value)});status.textContent='Your saved park-day plan has been restored.'}}catch(e){status.textContent='Local plan storage is unavailable in this browser.'}paint();}
-function save(){try{localStorage.setItem(key,JSON.stringify({park:park.value,name:name.value,tasks:checks.filter(function(x){return x.checked}).map(function(x){return x.value}),updatedAt:new Date().toISOString()}));status.textContent='Saved on this device · '+park.value+'.';}catch(e){status.textContent='Could not save locally. Check browser storage settings.'}}
+function snapshot(){return {format:'kaevoryn-infinity-plan',version:1,park:park.value,name:name.value,tasks:checks.filter(function(x){return x.checked}).map(function(x){return x.value}),updatedAt:new Date().toISOString()}}
+function save(){try{localStorage.setItem(key,JSON.stringify(snapshot()));status.textContent='Saved on this device · '+park.value+'.';}catch(e){status.textContent='Could not save locally. Check browser storage settings.'}}
+function downloadPlan(){try{var data=JSON.stringify(snapshot(),null,2),url=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='my-infinity-park-plan.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);status.textContent='Your park plan was exported as a JSON file.'}catch(e){status.textContent='Could not export this plan in the current browser.'}}
+function importPlan(file){if(!file)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(String(reader.result||''));if(!data||data.format!=='kaevoryn-infinity-plan'||data.version!==1||!Array.isArray(data.tasks))throw new Error('Invalid plan');var parks=Array.from(park.options).map(function(o){return o.value});if(data.park&&parks.includes(data.park))park.value=data.park;name.value=typeof data.name==='string'?data.name.slice(0,48):'';checks.forEach(function(x){x.checked=data.tasks.includes(x.value)});paint();save();status.textContent='Park plan imported and saved on this device.'}catch(e){status.textContent='That file is not a valid My Infinity park plan.'}};reader.onerror=function(){status.textContent='Could not read that plan file.'};reader.readAsText(file)}
 checks.forEach(function(x){x.addEventListener('change',function(){paint();save()})});
 park.addEventListener('change',save);name.addEventListener('change',save);
 document.getElementById('savePlan').addEventListener('click',save);
+document.getElementById('exportPlan').addEventListener('click',downloadPlan);
+document.getElementById('importPlan').addEventListener('click',function(){document.getElementById('planFile').click()});
+document.getElementById('planFile').addEventListener('change',function(e){importPlan(e.target.files&&e.target.files[0]);e.target.value=''});
+document.getElementById('printPlan').addEventListener('click',function(){save();window.print()});
 document.getElementById('clearPlan').addEventListener('click',function(){checks.forEach(function(x){x.checked=false});paint();save();status.textContent='Checklist cleared. Your destination and plan name remain saved.'});
 load();
 })();

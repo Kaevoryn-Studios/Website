@@ -14,6 +14,8 @@ checks = {
     "companion uses all four park names": all(x in companion for x in ("Kaevoryn Kingdoms", "Kaevoryn Beyond", "Kaevoryn Afterdark", "Kaevoryn Wilds")),
     "companion links to explorer": 'href="infinity-park-explorer.html"' in companion,
     "companion checklist count is accurate": "0 of 10 planned" in companion and "checks.length" in companion,
+    "companion itinerary export and import": all(x in companion for x in ("exportPlan", "importPlan", "downloadPlan", "importPlan(file)", "application/json")),
+    "companion print itinerary action": 'id="printPlan"' in companion and "window.print()" in companion,
     "underground is clearly conceptual": "not a real or currently walkable underground tunnel system" in underground,
     "underground has all stations": all(x in underground for x in ("KINGDOMS STATION", "BEYOND STATION", "AFTERDARK STATION", "WILDS STATION", "INFINITY OPERATIONS HUB")),
     "homepage links to explorer": "infinity-park-explorer.html" in index,
