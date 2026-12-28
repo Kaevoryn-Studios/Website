@@ -56,6 +56,8 @@ jobs:
         run: python scripts/evermore_accessibility_smoke.py
       - name: Run My Infinity guest-data privilege checks
         run: python scripts/infinity_guest_data_privileges_smoke.py
+      - name: Run public table DDL privilege checks
+        run: python scripts/public_table_privileges_smoke.py
 
   browser-test:
     name: Responsive navigation and invitation interactions
