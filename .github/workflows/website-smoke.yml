@@ -9,6 +9,7 @@ on:
       - "*.js"
       - "content/**"
       - "projects/**"
+      - "parks/**"
       - "scripts/website_smoke_test.py"
       - "scripts/404_recovery_smoke.py"
       - "scripts/website_browser_test.py"

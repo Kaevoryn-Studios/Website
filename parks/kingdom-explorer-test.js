@@ -760,7 +760,16 @@ cockpitStyle.textContent=`
 `;
 document.head.append(cockpitStyle);
 const utility=document.getElementById('cockpitUtility'),utilityContent=document.getElementById('cockpitUtilityContent'),cockpitReadout=document.getElementById('cockpitReadout'),stage=document.querySelector('.stage');
-function showCockpitPanel(html,status){utilityContent.innerHTML=html;utility.hidden=false;cockpitReadout.textContent=status}
+function showCockpitPanel(title,message,status,showScanPulse=false,signalStrength=''){
+ utilityContent.replaceChildren();
+ const heading=document.createElement('strong');
+ if(showScanPulse){const pulse=document.createElement('span');pulse.className='scan-pulse';pulse.setAttribute('aria-hidden','true');heading.append(pulse);}
+ heading.append(document.createTextNode(title));
+ const body=document.createElement('div');body.textContent=message;
+ utilityContent.append(heading,body);
+ if(signalStrength){const meta=document.createElement('div');meta.textContent='Threat level: unknown · Signal strength: '+signalStrength;utilityContent.append(meta);}
+ utility.hidden=false;cockpitReadout.textContent=status;
+}
 function closeCockpitPanel(){utility.hidden=true}
 utility.querySelector('.utility-close').addEventListener('click',closeCockpitPanel);
 cockpit.addEventListener('click',e=>{
@@ -769,12 +778,12 @@ cockpit.addEventListener('click',e=>{
  if(action==='map'){closeCockpitPanel();openKingdomMap();}else if(action==='scan'){
   const discoveries=['A faint blue signal is strongest ahead','Ancient energy traces detected along your route','A hidden kingdom structure is registering nearby','The crystal heart is emitting a measurable pulse','The kingdom energy network is active'];
   const discovery=chapter===0?discoveries[0]:chapter===1?discoveries[1]:chapter===2?discoveries[2]:chapter===4?discoveries[3]:discoveries[4];
-  showCockpitPanel('<strong><span class="scan-pulse"></span>SCAN COMPLETE · '+c.tag+'</strong><div>'+discovery+'</div><div>Threat level: unknown · Signal strength: '+(72+chapter*5)+'%</div>','SCANNER · DISCOVERY FOUND');
+  showCockpitPanel('SCAN COMPLETE · '+c.tag,discovery,'SCANNER · DISCOVERY FOUND',true,(72+chapter*5)+'%');
  }else if(action==='lights'){
   const on=!stage.classList.contains('lights-on');stage.classList.toggle('lights-on',on);b.setAttribute('aria-pressed',String(on));b.textContent='LIGHTS · '+(on?'ON':'OFF');
   cockpitReadout.textContent='EXTERIOR LIGHTS · '+(on?'ILLUMINATED':'DIMMED');
  }else if(action==='comms'){
-  showCockpitPanel('<strong>INCOMING · KINGDOM CONTROL</strong><div>'+c.text+'</div><div>Channel 07 · Signal secure</div>','COMMS · MESSAGE RECEIVED');
+  showCockpitPanel('INCOMING · KINGDOM CONTROL',c.text,'COMMS · MESSAGE RECEIVED');
  }
 });
 
