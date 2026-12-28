@@ -1,5 +1,11 @@
 # Public table least-privilege hardening
 
+## Applied migrations
+- `20261228025512_restrict_public_table_ddl_privileges`
+- `20261228025804_restrict_public_function_default_execute`
+
+These versions match the live Supabase migration history.
+
 ## Change
 The live Infinity Accounts database review found that browser roles had unnecessary
 `TRUNCATE`, `TRIGGER`, and `REFERENCES` privileges on several public tables.
