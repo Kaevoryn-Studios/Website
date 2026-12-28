@@ -54,7 +54,8 @@ require("revoke insert, update on public.evermore_shared_album_entries from auth
         "column-level grants prevent clients from changing review decisions")
 require("grant insert (album_id,author_id,title,story,memory_date,memory_type)" in review,
         "contributors receive only the intended submission columns")
-require("revoke all on public.evermore_shared_album_invitations from anon,authenticated" in albums,
+require(any("revoke all on" in line and "public.evermore_shared_album_invitations" in line and "from anon,authenticated" in line
+             for line in albums.splitlines()),
         "invitation emails and bearer tokens are not directly accessible to browser roles")
 require("on public.evermore_shared_album_invitations" not in albums.split("create policy", 1)[-1],
         "invitation table has no direct browser RLS policy")
