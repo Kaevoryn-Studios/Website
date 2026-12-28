@@ -7,11 +7,10 @@ INSERT INTO auth.users (id,email) VALUES
  ('00000000-0000-4000-8000-00000000000b','album-member@example.invalid'),
  ('00000000-0000-4000-8000-00000000000c','album-outsider@example.invalid');
 
+SET ROLE authenticated;
 CREATE TEMP TABLE test_invitation_tokens(name text primary key, token uuid not null);
 CREATE TEMP TABLE test_ids(name text primary key, id uuid not null);
-GRANT USAGE ON SCHEMA pg_temp TO authenticated;
-GRANT SELECT, INSERT ON test_invitation_tokens TO authenticated;
-GRANT SELECT, INSERT ON test_ids TO authenticated;
+RESET ROLE;
 
 -- Browser roles must never receive direct access to invitation rows or bearer tokens.
 DO $$
