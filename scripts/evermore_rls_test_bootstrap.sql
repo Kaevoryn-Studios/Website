@@ -6,7 +6,8 @@ CREATE SCHEMA auth;
 CREATE SCHEMA private;
 CREATE TABLE auth.users (
   id uuid PRIMARY KEY,
-  email text UNIQUE NOT NULL
+  email text UNIQUE NOT NULL,
+  email_confirmed_at timestamptz DEFAULT now()
 );
 CREATE OR REPLACE FUNCTION auth.uid()
 RETURNS uuid
