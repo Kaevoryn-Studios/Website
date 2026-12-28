@@ -7,6 +7,8 @@ INSERT INTO auth.users (id,email) VALUES
  ('00000000-0000-4000-8000-00000000000b','album-member@example.invalid'),
  ('00000000-0000-4000-8000-00000000000c','album-outsider@example.invalid');
 
+CREATE TEMP TABLE test_invitation_tokens(name text primary key, token uuid not null);
+
 -- Browser roles must never receive direct access to invitation rows or bearer tokens.
 DO $$
 BEGIN
@@ -22,12 +24,13 @@ END $$;
 -- Account A creates the album and invites Account B as a viewer.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000a';
-INSERT INTO public.evermore_shared_albums(owner_id,title,description)
-VALUES ('00000000-0000-4000-8000-00000000000a','Synthetic family album','Isolated authorization test')
-RETURNING id AS test_album_id \gset
-SELECT public.evermore_create_album_invitation(
-  :'test_album_id'::uuid,'album-member@example.invalid','viewer'
-) AS member_invite_token \gset
+INSERT INTO public.evermore_shared_albums(id,owner_id,title,description)
+VALUES ('10000000-0000-4000-8000-000000000001',
+        '00000000-0000-4000-8000-00000000000a',
+        'Synthetic family album','Isolated authorization test');
+INSERT INTO test_invitation_tokens
+SELECT 'member',public.evermore_create_album_invitation(
+  '10000000-0000-4000-8000-000000000001','album-member@example.invalid','viewer');
 RESET ROLE;
 
 -- Account C is not a member and cannot see the album or its contents.
@@ -52,13 +55,14 @@ RESET ROLE;
 -- Account B accepts the email-bound invitation. Reuse must fail.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000b';
-SELECT public.evermore_accept_album_invitation(:'member_invite_token'::uuid);
+SELECT public.evermore_accept_album_invitation(token)
+FROM test_invitation_tokens WHERE name='member';
 DO $$
-DECLARE denied boolean := false;
+DECLARE denied boolean := false; v_token uuid;
 BEGIN
+  SELECT token INTO v_token FROM test_invitation_tokens WHERE name='member';
   BEGIN
-    PERFORM public.evermore_accept_album_invitation(
-      :'member_invite_token'::uuid);
+    PERFORM public.evermore_accept_album_invitation(v_token);
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: accepted invitation was reusable'; END IF;
@@ -73,52 +77,55 @@ BEGIN
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: invited viewer cannot read membership'; END IF;
   BEGIN
     INSERT INTO public.evermore_shared_album_entries(album_id,author_id,title,story)
-    VALUES (:'test_album_id'::uuid,'00000000-0000-4000-8000-00000000000b','Viewer attempt','Must be rejected');
+    VALUES ('10000000-0000-4000-8000-000000000001',
+            '00000000-0000-4000-8000-00000000000b','Viewer attempt','Must be rejected');
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: viewer inserted an entry'; END IF;
 END $$;
 RESET ROLE;
 
--- Account A can list invitations/members, promote B to contributor, and review submissions.
+-- Account A can list invitations/members and promote B to contributor.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000a';
 DO $$
 DECLARE n integer;
 BEGIN
-  SELECT count(*) INTO n FROM public.evermore_list_album_invitations(:'test_album_id'::uuid);
+  SELECT count(*) INTO n FROM public.evermore_list_album_invitations('10000000-0000-4000-8000-000000000001');
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: owner cannot list its invitation'; END IF;
-  SELECT count(*) INTO n FROM public.evermore_list_shared_album_members(:'test_album_id'::uuid);
+  SELECT count(*) INTO n FROM public.evermore_list_shared_album_members('10000000-0000-4000-8000-000000000001');
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: owner cannot list its member'; END IF;
 END $$;
 SELECT public.evermore_set_shared_album_member_role(
-  :'test_album_id'::uuid,'00000000-0000-4000-8000-00000000000b','contributor');
+  '10000000-0000-4000-8000-000000000001',
+  '00000000-0000-4000-8000-00000000000b','contributor');
 RESET ROLE;
 
 -- Account B as contributor may submit a pending entry, but cannot self-approve it.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000b';
-INSERT INTO public.evermore_shared_album_entries(album_id,author_id,title,story)
-VALUES (:'test_album_id'::uuid,'00000000-0000-4000-8000-00000000000b',
-        'Contributor submission','Pending until owner review')
-RETURNING id AS test_entry_id \gset
+INSERT INTO public.evermore_shared_album_entries(id,album_id,author_id,title,story)
+VALUES ('20000000-0000-4000-8000-000000000001',
+        '10000000-0000-4000-8000-000000000001',
+        '00000000-0000-4000-8000-00000000000b',
+        'Contributor submission','Pending until owner review');
 DO $$
 DECLARE n integer; denied boolean := false;
 BEGIN
   SELECT count(*) INTO n FROM public.evermore_shared_album_entries
-    WHERE id=:'test_entry_id'::uuid AND review_status='pending';
+    WHERE id='20000000-0000-4000-8000-000000000001' AND review_status='pending';
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: contributor cannot see own pending entry'; END IF;
   BEGIN
     UPDATE public.evermore_shared_album_entries
        SET review_status='approved'
-     WHERE id=:'test_entry_id'::uuid;
+     WHERE id='20000000-0000-4000-8000-000000000001';
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: contributor self-approved an entry'; END IF;
 END $$;
 RESET ROLE;
 
--- Outsider cannot review, list owner-only data, revoke, or change member roles.
+-- Outsider cannot review, list owner-only data, or change member roles.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000c';
 DO $$
@@ -126,21 +133,22 @@ DECLARE denied boolean;
 BEGIN
   denied := false;
   BEGIN
-    PERFORM public.evermore_list_album_invitations(:'test_album_id'::uuid);
+    PERFORM public.evermore_list_album_invitations('10000000-0000-4000-8000-000000000001');
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: outsider listed invitations'; END IF;
 
   denied := false;
   BEGIN
-    PERFORM public.evermore_list_shared_album_members(:'test_album_id'::uuid);
+    PERFORM public.evermore_list_shared_album_members('10000000-0000-4000-8000-000000000001');
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: outsider listed members'; END IF;
 
   denied := false;
   BEGIN
-    PERFORM public.evermore_review_shared_album_entry(:'test_entry_id'::uuid,'approved','');
+    PERFORM public.evermore_review_shared_album_entry(
+      '20000000-0000-4000-8000-000000000001','approved','');
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: outsider reviewed an entry'; END IF;
@@ -148,7 +156,8 @@ BEGIN
   denied := false;
   BEGIN
     PERFORM public.evermore_set_shared_album_member_role(
-      :'test_album_id'::uuid,'00000000-0000-4000-8000-00000000000b','viewer');
+      '10000000-0000-4000-8000-000000000001',
+      '00000000-0000-4000-8000-00000000000b','viewer');
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: outsider changed a member role'; END IF;
@@ -158,7 +167,8 @@ RESET ROLE;
 -- Only the owner can approve; approval makes the contributor entry visible to members.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000a';
-SELECT public.evermore_review_shared_album_entry(:'test_entry_id'::uuid,'approved','Synthetic test approval');
+SELECT public.evermore_review_shared_album_entry(
+  '20000000-0000-4000-8000-000000000001','approved','Synthetic test approval');
 RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000b';
@@ -166,57 +176,60 @@ DO $$
 DECLARE n integer;
 BEGIN
   SELECT count(*) INTO n FROM public.evermore_shared_album_entries
-    WHERE id=:'test_entry_id'::uuid AND review_status='approved';
+    WHERE id='20000000-0000-4000-8000-000000000001' AND review_status='approved';
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: approved entry is not visible to member'; END IF;
 END $$;
 RESET ROLE;
 
--- The wrong signed-in email cannot accept an invitation addressed to another user.
+-- Wrong-email, revoked, and expired invitations must not be accepted.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000a';
-SELECT public.evermore_create_album_invitation(
-  :'test_album_id'::uuid,'someone-else@example.invalid','viewer'
-) AS wrong_email_token \gset
-SELECT public.evermore_create_album_invitation(
-  :'test_album_id'::uuid,'album-outsider@example.invalid','viewer'
-) AS revoke_token \gset
-SELECT public.evermore_create_album_invitation(
-  :'test_album_id'::uuid,'album-outsider@example.invalid','viewer'
-) AS expire_token \gset
-SELECT public.evermore_revoke_album_invitation(:'revoke_token'::uuid);
+INSERT INTO test_invitation_tokens
+SELECT 'wrong_email',public.evermore_create_album_invitation(
+  '10000000-0000-4000-8000-000000000001','someone-else@example.invalid','viewer');
+INSERT INTO test_invitation_tokens
+SELECT 'revoked',public.evermore_create_album_invitation(
+  '10000000-0000-4000-8000-000000000001','album-outsider@example.invalid','viewer');
+INSERT INTO test_invitation_tokens
+SELECT 'expired',public.evermore_create_album_invitation(
+  '10000000-0000-4000-8000-000000000001','album-outsider@example.invalid','viewer');
+SELECT public.evermore_revoke_album_invitation(token)
+FROM test_invitation_tokens WHERE name='revoked';
 RESET ROLE;
 
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000c';
 DO $$
-DECLARE denied boolean := false;
+DECLARE denied boolean := false; v_token uuid;
 BEGIN
+  SELECT token INTO v_token FROM test_invitation_tokens WHERE name='wrong_email';
   BEGIN
-    PERFORM public.evermore_accept_album_invitation(:'wrong_email_token'::uuid);
+    PERFORM public.evermore_accept_album_invitation(v_token);
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: invitation accepted by wrong email'; END IF;
 
   denied := false;
+  SELECT token INTO v_token FROM test_invitation_tokens WHERE name='revoked';
   BEGIN
-    PERFORM public.evermore_accept_album_invitation(:'revoke_token'::uuid);
+    PERFORM public.evermore_accept_album_invitation(v_token);
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: revoked invitation was accepted'; END IF;
 END $$;
 RESET ROLE;
 
--- Expired invitations must fail even when the account email matches.
 UPDATE public.evermore_shared_album_invitations
    SET expires_at=now()-interval '1 minute'
- WHERE token=:'expire_token'::uuid;
+ WHERE token=(SELECT token FROM test_invitation_tokens WHERE name='expired');
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000c';
 DO $$
-DECLARE denied boolean := false;
+DECLARE denied boolean := false; v_token uuid;
 BEGIN
+  SELECT token INTO v_token FROM test_invitation_tokens WHERE name='expired';
   BEGIN
-    PERFORM public.evermore_accept_album_invitation(:'expire_token'::uuid);
+    PERFORM public.evermore_accept_album_invitation(v_token);
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: expired invitation was accepted'; END IF;
@@ -227,7 +240,8 @@ RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000a';
 SELECT public.evermore_remove_shared_album_member(
-  :'test_album_id'::uuid,'00000000-0000-4000-8000-00000000000b');
+  '10000000-0000-4000-8000-000000000001',
+  '00000000-0000-4000-8000-00000000000b');
 RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000b';
