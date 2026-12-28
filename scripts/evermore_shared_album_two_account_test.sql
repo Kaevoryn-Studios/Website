@@ -8,6 +8,9 @@ INSERT INTO auth.users (id,email) VALUES
  ('00000000-0000-4000-8000-00000000000c','album-outsider@example.invalid');
 
 CREATE TEMP TABLE test_invitation_tokens(name text primary key, token uuid not null);
+CREATE TEMP TABLE test_ids(name text primary key, id uuid not null);
+GRANT SELECT, INSERT ON test_invitation_tokens TO authenticated;
+GRANT SELECT, INSERT ON test_ids TO authenticated;
 
 -- Browser roles must never receive direct access to invitation rows or bearer tokens.
 DO $$
@@ -104,21 +107,25 @@ RESET ROLE;
 -- Account B as contributor may submit a pending entry, but cannot self-approve it.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000b';
-INSERT INTO public.evermore_shared_album_entries(id,album_id,author_id,title,story)
-VALUES ('20000000-0000-4000-8000-000000000001',
-        '10000000-0000-4000-8000-000000000001',
-        '00000000-0000-4000-8000-00000000000b',
-        'Contributor submission','Pending until owner review');
-DO $$
-DECLARE n integer; denied boolean := false;
+WITH new_entry AS (
+  INSERT INTO public.evermore_shared_album_entries(album_id,author_id,title,story)
+  VALUES ('10000000-0000-4000-8000-000000000001',
+          '00000000-0000-4000-8000-00000000000b',
+          'Contributor submission','Pending until owner review')
+  RETURNING id
+)
+INSERT INTO test_ids SELECT 'entry',id FROM new_entry;
+DO $
+DECLARE n integer; denied boolean := false; v_entry_id uuid;
 BEGIN
+  SELECT id INTO v_entry_id FROM test_ids WHERE name='entry';
   SELECT count(*) INTO n FROM public.evermore_shared_album_entries
-    WHERE id='20000000-0000-4000-8000-000000000001' AND review_status='pending';
+    WHERE id=v_entry_id AND review_status='pending';
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: contributor cannot see own pending entry'; END IF;
   BEGIN
     UPDATE public.evermore_shared_album_entries
        SET review_status='approved'
-     WHERE id='20000000-0000-4000-8000-000000000001';
+     WHERE id=v_entry_id;
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: contributor self-approved an entry'; END IF;
@@ -129,8 +136,9 @@ RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000c';
 DO $$
-DECLARE denied boolean;
+DECLARE denied boolean; v_entry_id uuid;
 BEGIN
+  SELECT id INTO v_entry_id FROM test_ids WHERE name='entry';
   denied := false;
   BEGIN
     PERFORM public.evermore_list_album_invitations('10000000-0000-4000-8000-000000000001');
@@ -148,7 +156,7 @@ BEGIN
   denied := false;
   BEGIN
     PERFORM public.evermore_review_shared_album_entry(
-      '20000000-0000-4000-8000-000000000001','approved','');
+      v_entry_id,'approved','');
   EXCEPTION WHEN OTHERS THEN denied := true;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: outsider reviewed an entry'; END IF;
@@ -168,15 +176,16 @@ RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000a';
 SELECT public.evermore_review_shared_album_entry(
-  '20000000-0000-4000-8000-000000000001','approved','Synthetic test approval');
+  (SELECT id FROM test_ids WHERE name='entry'),'approved','Synthetic test approval');
 RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000b';
-DO $$
-DECLARE n integer;
+DO $
+DECLARE n integer; v_entry_id uuid;
 BEGIN
+  SELECT id INTO v_entry_id FROM test_ids WHERE name='entry';
   SELECT count(*) INTO n FROM public.evermore_shared_album_entries
-    WHERE id='20000000-0000-4000-8000-000000000001' AND review_status='approved';
+    WHERE id=v_entry_id AND review_status='approved';
   IF n <> 1 THEN RAISE EXCEPTION 'FAIL: approved entry is not visible to member'; END IF;
 END $$;
 RESET ROLE;
