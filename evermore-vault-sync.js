@@ -61,8 +61,11 @@
     announce('Cloud records refreshed · ' + when, 'synced');
   } else if (initial && initial.state === 'error') {
     announce('Refresh failed. Your saved cloud records were not changed. Please try again.', 'error');
+  } else if (initial && initial.state === 'syncing') {
+    button.disabled = true;
+    announce('Checking your private cloud records…', 'syncing');
   } else {
     announce(navigator.onLine ? 'Sign in to load your private cloud records.' : 'Offline — reconnect to refresh your private cloud records.', navigator.onLine ? 'info' : 'offline');
   }
-  refreshAvailability();
+  if (!initial || initial.state !== 'syncing') refreshAvailability();
 })();
