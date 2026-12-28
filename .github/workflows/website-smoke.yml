@@ -50,6 +50,8 @@ jobs:
         run: python scripts/github_actions_pinning_smoke.py
       - name: Run website smoke tests
         run: python scripts/website_smoke_test.py
+      - name: Run Infinity Vision AI accessibility and sitemap checks
+        run: python scripts/infinity_ai_accessibility_sitemap_smoke.py
       - name: Run branded 404 recovery checks
         run: python scripts/404_recovery_smoke.py
       - name: Run EVERMORE accessibility checks
