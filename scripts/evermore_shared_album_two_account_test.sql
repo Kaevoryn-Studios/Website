@@ -252,13 +252,13 @@ RESET ROLE;
 -- An account with the matching but unconfirmed email must not accept an invitation.
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-000000000010';
-DO $
+DO $verify$
 DECLARE denied boolean := false; v_token uuid;
 BEGIN
   SELECT token INTO v_token FROM test_invitation_tokens WHERE name='unverified';
   BEGIN
     PERFORM public.evermore_accept_album_invitation(v_token);
-  EXCEPTION WHEN OTHERS THEN denied := true;
+END $verify$;
   END;
   IF NOT denied THEN RAISE EXCEPTION 'FAIL: unconfirmed email accepted a family invitation'; END IF;
 END $verify$;
