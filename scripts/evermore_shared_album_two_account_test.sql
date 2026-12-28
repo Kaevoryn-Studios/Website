@@ -11,9 +11,6 @@ CREATE TEMP TABLE test_invitation_tokens(name text primary key, token uuid not n
 CREATE TEMP TABLE test_ids(name text primary key, id uuid not null);
 GRANT SELECT, INSERT ON test_invitation_tokens TO authenticated;
 GRANT SELECT, INSERT ON test_ids TO authenticated;
-CREATE TEMP TABLE test_ids(name text primary key, id uuid not null);
-GRANT SELECT, INSERT ON test_invitation_tokens TO authenticated;
-GRANT SELECT, INSERT ON test_ids TO authenticated;
 
 -- Browser roles must never receive direct access to invitation rows or bearer tokens.
 DO $$
