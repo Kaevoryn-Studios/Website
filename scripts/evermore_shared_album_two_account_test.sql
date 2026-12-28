@@ -116,7 +116,7 @@ WITH new_entry AS (
   RETURNING id
 )
 INSERT INTO test_ids SELECT 'entry',id FROM new_entry;
-DO $
+DO $$
 DECLARE n integer; denied boolean := false; v_entry_id uuid;
 BEGIN
   SELECT id INTO v_entry_id FROM test_ids WHERE name='entry';
@@ -181,7 +181,7 @@ SELECT public.evermore_review_shared_album_entry(
 RESET ROLE;
 SET ROLE authenticated;
 SET request.jwt.claim.sub = '00000000-0000-4000-8000-00000000000b';
-DO $
+DO $$
 DECLARE n integer; v_entry_id uuid;
 BEGIN
   SELECT id INTO v_entry_id FROM test_ids WHERE name='entry';
