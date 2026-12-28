@@ -7,6 +7,7 @@ on:
       - "supabase/migrations/**"
       - "scripts/evermore_rls_test_bootstrap.sql"
       - "scripts/evermore_two_account_rls_test.sql"
+      - "scripts/evermore_shared_album_two_account_test.sql"
       - ".github/workflows/evermore-isolated-rls-test.yml"
   workflow_dispatch:
 
@@ -56,6 +57,30 @@ jobs:
         run: |
           psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
             -f supabase/migrations/20261226000700_evermore_private_family_tree.sql
+      - name: Apply production EVERMORE shared-album migration to disposable database
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
+            -f supabase/migrations/20261226000400_create_evermore_shared_albums.sql
+      - name: Apply production EVERMORE family review and membership migration to disposable database
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
+            -f supabase/migrations/20261226000500_evermore_family_review_and_legacy_controls.sql
+      - name: Apply production EVERMORE shared-album invoker-wrapper migration to disposable database
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
+            -f supabase/migrations/20261226192200_evermore_album_rpc_security_invoker_wrappers.sql
+      - name: Run synthetic shared-album two-account authorization tests
+        env:
+          PGPASSWORD: evermore-ci-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d evermore_ci -v ON_ERROR_STOP=1 \
+            -f scripts/evermore_shared_album_two_account_test.sql
       - name: Run synthetic two-account privacy tests
         env:
           PGPASSWORD: evermore-ci-only
