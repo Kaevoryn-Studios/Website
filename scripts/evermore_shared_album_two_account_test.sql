@@ -9,6 +9,7 @@ INSERT INTO auth.users (id,email) VALUES
 
 CREATE TEMP TABLE test_invitation_tokens(name text primary key, token uuid not null);
 CREATE TEMP TABLE test_ids(name text primary key, id uuid not null);
+GRANT USAGE ON SCHEMA pg_temp TO authenticated;
 GRANT SELECT, INSERT ON test_invitation_tokens TO authenticated;
 GRANT SELECT, INSERT ON test_ids TO authenticated;
 
