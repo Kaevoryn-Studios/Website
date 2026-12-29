@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11111d">
+<meta name="description" content="EVERMORE Talking Portrait Studio — a private, local-only preparation preview for preserving a loved one's photograph and authentic voice recording.">
+<title>Talking Portrait Studio · EVERMORE</title>
+<style>
+:root{color-scheme:dark;--bg:#10111b;--panel:#191b29;--line:#34364a;--ink:#f5f0e8;--muted:#b9b4c4;--gold:#d9bd83;--lav:#b9a8e8;--good:#9dd4b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#39304d 0,transparent 48%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--gold)}.wrap{width:min(1100px,92vw);margin:auto}.top{padding:22px 0;border-bottom:1px solid #ffffff18}.brand{letter-spacing:.22em;font-size:.78rem;color:var(--gold);font-weight:800}.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.88rem}.hero{padding:64px 0 38px;text-align:center}.eyebrow{color:var(--gold);letter-spacing:.2em;font-size:.74rem;font-weight:800}.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.7rem,7vw,5rem);line-height:1.04;margin:12px 0}.hero p{max-width:720px;margin:16px auto;color:var(--muted);font-size:1.08rem}.status{display:inline-flex;gap:9px;align-items:center;border:1px solid #9dd4b255;border-radius:99px;padding:7px 13px;color:var(--good);font-size:.8rem;margin-top:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:25px 0}.panel{background:linear-gradient(145deg,#202132,#171925);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 55px #0003}.panel h2{font:500 1.55rem Georgia,serif;margin:0 0 8px}.muted{color:var(--muted)}label{display:block;font-weight:650;margin:17px 0 7px}input[type=text],input[type=file]{width:100%;padding:12px;background:#10121c;border:1px solid #494b61;border-radius:10px;color:var(--ink)}input[type=file]{font-size:.9rem}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--lav);outline-offset:3px}.help{font-size:.84rem;color:var(--muted)}.preview{min-height:290px;border:1px dashed #69627f;border-radius:16px;display:grid;place-items:center;text-align:center;padding:16px;background:radial-gradient(circle at 50% 30%,#443a59,#171925 68%);overflow:hidden}.preview img{max-width:100%;max-height:330px;object-fit:contain;border-radius:12px}.portrait-placeholder{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#78678f,#28273a);font-size:3rem;margin:0 auto 14px}.audio{width:100%;margin-top:15px}.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--muted);margin:12px 0}.consent input{margin-top:5px;accent-color:var(--gold)}button{border:0;border-radius:999px;padding:12px 19px;background:var(--gold);color:#1c1920;font-weight:800;cursor:pointer}button.secondary{background:transparent;color:var(--ink);border:1px solid #66627a}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{border-left:3px solid var(--gold);padding:12px 16px;background:#d9bd8310;color:#e9dfcc;border-radius:0 10px 10px 0;margin:22px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{border:1px solid var(--line);border-radius:14px;padding:18px}.step b{color:var(--gold);font-size:.78rem;letter-spacing:.12em}.step h3{font:500 1.2rem Georgia,serif;margin:8px 0}.footer{padding:35px 0 55px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid #ffffff18;margin-top:45px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding-top:42px}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">KAEVORYN STUDIOS · EVERMORE</div><nav class="nav" aria-label="EVERMORE navigation"><a href="evermore.html">EVERMORE HOME</a><a href="evermore-voice-memory.html">VOICE MEMORY GUIDE</a><a href="evermore-family-home.html">FAMILY HOME</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">A VOICE WORTH REMEMBERING</div><h1>Talking Portrait Studio</h1><p>Prepare a photograph and an authentic recording for a future remembrance experience. Start by previewing your own files privately on this device.</p><div class="status">● LOCAL PREVIEW ONLY · NO UPLOADS</div></section>
+<div class="notice"><strong>Please know:</strong> This is a preparation prototype, not the finished AI animation service. It does not make the person speak, move their lips, clone a voice, upload files, or save anything to EVERMORE. Your original files remain unchanged on your device.</div>
+<section class="grid" aria-label="Local media preparation">
+<article class="panel"><h2>01 · Choose a photograph</h2><p class="muted">Use an image you have permission and authority to use. A clear, front-facing portrait is usually easiest to prepare.</p>
+<label for="portrait-name">Memory name (optional)</label><input id="portrait-name" type="text" maxlength="70" placeholder="e.g. Grandma's garden stories">
+<label for="portrait-file">Select a photo</label><input id="portrait-file" type="file" accept="image/jpeg,image/png,image/webp">
+<p id="photo-status" class="help" aria-live="polite">Nothing selected. Your photo is not sent anywhere.</p></article>
+<article class="panel"><h2>02 · Choose an authentic voice recording</h2><p class="muted">Use an original recording of the person, shared with appropriate family authority. Do not upload a recording that you are not permitted to use.</p>
+<label for="voice-file">Select an audio recording</label><input id="voice-file" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/x-wav,audio/ogg,audio/webm">
+<p id="audio-status" class="help" aria-live="polite">Nothing selected. Your audio is not sent anywhere.</p><audio id="audio-preview" class="audio" controls hidden></audio></article>
+</section>
+<section class="panel"><h2>03 · Review your local preview</h2><p class="muted">This preview only confirms that your browser can display the selected photo and play the selected audio. It is not an animated portrait.</p><div class="preview" id="portrait-preview"><div><div class="portrait-placeholder" aria-hidden="true">♡</div><strong>Your portrait preview will appear here</strong><p class="help">Select a photo above to preview it on this device.</p></div></div>
+<label class="consent"><input type="checkbox" id="authority-check"> I understand that I must have appropriate authority and permissions for the photograph and recording. This checkbox is a personal reminder, not legal verification or a consent record.</label>
+<label class="consent"><input type="checkbox" id="disclosure-check"> I understand that any future AI animation must be clearly disclosed as a reconstruction and must never be presented as the person actually returning or speaking new words.</label>
+<div class="actions"><button id="review-button" type="button">REVIEW MY PREVIEW</button><button id="clear-button" class="secondary" type="button">CLEAR LOCAL PREVIEW</button></div><p id="review-status" class="help" role="status" aria-live="polite">Your selections stay in this browser tab only. Nothing is uploaded or saved by this page.</p></section>
+<section style="margin-top:34px"><div class="eyebrow">THE ROAD TO A REAL REMEMBRANCE FILM</div><h2 style="font:500 2rem Georgia,serif">What the complete experience will do</h2><div class="steps"><article class="step"><b>01 · PRESERVE</b><h3>Protect the originals</h3><p class="muted">Secure private upload, permission checks, original-file preservation, and family controls.</p></article><article class="step"><b>02 · ANIMATE</b><h3>Synchronize respectfully</h3><p class="muted">A future animation engine will synchronize gentle facial motion to the authentic recording, with clear AI disclosure.</p></article><article class="step"><b>03 · KEEP</b><h3>Create a memory film</h3><p class="muted">Preview, approve, export, share only with authorized family, and retain deletion and withdrawal controls.</p></article></div></section>
+<section class="notice"><strong>Not yet available:</strong> secure cloud uploads, AI lip-sync generation, voice recreation, rendered video export, and family media sharing. EVERMORE will not enable these until authorization, private storage, scanning, access control, deletion, and security testing are complete. No paid service is being started by this page.</section>
+</main>
+<footer class="footer"><div class="wrap">KAEVORYN STUDIOS · CREATE THE IMPOSSIBLE<br>EVERMORE — Love remembered. The truth respected.</div></footer>
+<script>
+(function(){
+ const photo=document.getElementById('portrait-file'),voice=document.getElementById('voice-file'),stage=document.getElementById('portrait-preview'),audio=document.getElementById('audio-preview');
+ const photoStatus=document.getElementById('photo-status'),audioStatus=document.getElementById('audio-status'),review=document.getElementById('review-status');
+ let photoUrl=null,audioUrl=null;
+ function revoke(url){if(url)URL.revokeObjectURL(url)}
+ photo.addEventListener('change',function(){
+  revoke(photoUrl);photoUrl=null;const f=photo.files&&photo.files[0];if(!f){photoStatus.textContent='Nothing selected. Your photo is not sent anywhere.';return}
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>20*1024*1024){photo.value='';photoStatus.textContent='Choose a JPG, PNG, or WebP image under 20 MB.';return}
+  photoUrl=URL.createObjectURL(f);const img=document.createElement('img');img.alt='Local portrait preview';img.src=photoUrl;stage.replaceChildren(img);photoStatus.textContent='Selected on this device only: '+f.name+' · '+(f.size/1048576).toFixed(1)+' MB. Not uploaded.';
+ });
+ voice.addEventListener('change',function(){
+  revoke(audioUrl);audioUrl=null;audio.pause();audio.removeAttribute('src');audio.hidden=true;const f=voice.files&&voice.files[0];if(!f){audioStatus.textContent='Nothing selected. Your audio is not sent anywhere.';return}
+  if(!f.type.startsWith('audio/')||f.size>30*1024*1024){voice.value='';audioStatus.textContent='Choose a supported audio recording under 30 MB.';return}
+  audioUrl=URL.createObjectURL(f);audio.src=audioUrl;audio.hidden=false;audioStatus.textContent='Selected on this device only: '+f.name+' · '+(f.size/1048576).toFixed(1)+' MB. Not uploaded.';
+ });
+ document.getElementById('review-button').addEventListener('click',function(){
+  const p=!!(photo.files&&photo.files[0]),v=!!(voice.files&&voice.files[0]),a=document.getElementById('authority-check').checked,d=document.getElementById('disclosure-check').checked;
+  review.textContent='Local preview review: '+(p?'photo selected':'no photo')+'; '+(v?'voice recording selected':'no voice recording')+'; '+(a?'authority reminder acknowledged':'authority reminder not checked')+'; '+(d?'AI disclosure acknowledged':'AI disclosure not checked')+'. No files were uploaded, submitted, or saved. Talking portrait generation is not connected.';
+ });
+ document.getElementById('clear-button').addEventListener('click',function(){
+  revoke(photoUrl);revoke(audioUrl);photoUrl=audioUrl=null;photo.value='';voice.value='';audio.pause();audio.removeAttribute('src');audio.hidden=true;stage.innerHTML='<div><div class="portrait-placeholder" aria-hidden="true">♡</div><strong>Your portrait preview will appear here</strong><p class="help">Select a photo above to preview it on this device.</p></div>';photoStatus.textContent='Nothing selected. Your photo is not sent anywhere.';audioStatus.textContent='Nothing selected. Your audio is not sent anywhere.';document.getElementById('authority-check').checked=false;document.getElementById('disclosure-check').checked=false;review.textContent='Local selections cleared. Nothing was uploaded or saved.';
+ });
+ window.addEventListener('pagehide',function(){revoke(photoUrl);revoke(audioUrl)});
+})();
+</script>
+</body></html>
