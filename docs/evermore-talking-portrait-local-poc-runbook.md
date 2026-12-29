@@ -81,7 +81,7 @@ This local test does not authorize or implement:
 - Supabase object writes, signed upload URLs, or public access;
 - family media retrieval or sharing;
 - voice cloning or generated dialogue;
-- automatic memory-film rendering/export.
+- server-side or AI-generated production memory-film rendering/export (the separate local browser-based WebM export is available in the studio).
 
 Before production media can be accepted, EVERMORE still needs independently reviewed authority and permission workflows, MFA/session/recovery and rate-limit controls, private quarantine storage, file-signature validation, malware scanning that fails closed, exact-object upload capabilities, fresh authorization on every read, short-lived retrieval links, revocation/withdrawal, verified deletion of originals and derivatives, retention/backup/incident processes, and cross-family security tests.
 
