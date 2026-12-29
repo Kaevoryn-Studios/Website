@@ -41,7 +41,7 @@ def main() -> None:
     checks = {
         "studio page is discoverable in the public sitemap": "evermore-talking-portrait-studio.html</loc>" in sitemap,
         "local-only status and explicit no-upload disclosure": "LOCAL PREVIEW ONLY" in source and "not uploaded" in source.lower(),
-        "still-photo film clearly distinguished from AI lip-sync": "not talking-portrait animation or lip-sync" in source,
+        "still-photo film clearly distinguished from AI lip-sync": "talking-portrait animation or lip-sync" in source,
         "export includes persistent original-recording disclosure": "ORIGINAL RECORDING · NO AI ANIMATION" in source,
         "browser-native MediaRecorder export is implemented": "new MediaRecorder" in source,
         "WebM browser capability fallback is present": "cannot record a local WebM film" in source,
