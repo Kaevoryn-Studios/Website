@@ -37,7 +37,9 @@ def make_wav(path: Path) -> None:
 def main() -> None:
     assert PAGE.is_file(), f"Missing studio page: {PAGE}"
     source = PAGE.read_text(encoding="utf-8")
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     checks = {
+        "studio page is discoverable in the public sitemap": "evermore-talking-portrait-studio.html</loc>" in sitemap,
         "local-only status and explicit no-upload disclosure": "LOCAL PREVIEW ONLY" in source and "not uploaded" in source.lower(),
         "still-photo film clearly distinguished from AI lip-sync": "not talking-portrait animation or lip-sync" in source,
         "export includes persistent original-recording disclosure": "ORIGINAL RECORDING · NO AI ANIMATION" in source,
