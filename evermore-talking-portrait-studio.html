@@ -48,7 +48,7 @@ a{color:var(--gold)}.wrap{width:min(1100px,92vw);margin:auto}.top{padding:22px 0
  const photoStatus=document.getElementById('photo-status'),audioStatus=document.getElementById('audio-status'),review=document.getElementById('review-status');
  let photoUrl=null,audioUrl=null,filmUrl=null,audioContext=null,audioSource=null,audioDestination=null,filmRecording=false,filmFrame=0;
  function revoke(url){if(url)URL.revokeObjectURL(url)}
-+ function invalidateFilm(){revoke(filmUrl);filmUrl=null;const link=document.getElementById('film-download');link.hidden=true;link.style.display='none';link.removeAttribute('href');setFilmStatus('Your selected files changed. Create a new film to generate an updated download.');}
+ function invalidateFilm(){revoke(filmUrl);filmUrl=null;const link=document.getElementById('film-download');link.hidden=true;link.style.display='none';link.removeAttribute('href');setFilmStatus('Your selected files changed. Create a new film to generate an updated download.');}
  photo.addEventListener('change',function(){
   invalidateFilm();revoke(photoUrl);photoUrl=null;const f=photo.files&&photo.files[0];if(!f){photoStatus.textContent='Nothing selected. Your photo is not sent anywhere.';updateFilmButton();return}
   if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>20*1024*1024){photo.value='';photoStatus.textContent='Choose a JPG, PNG, or WebP image under 20 MB.';return}
