@@ -62,6 +62,8 @@ jobs:
         run: python scripts/evermore_accessibility_smoke.py
       - name: Run EVERMORE voice memory preservation checks
         run: python scripts/evermore_voice_memory_smoke.py
+      - name: Run EVERMORE Talking Portrait Studio browser export checks
+        run: python scripts/evermore_talking_portrait_studio_test.py
       - name: Run My Infinity guest-data privilege checks
         run: python scripts/infinity_guest_data_privileges_smoke.py
       - name: Run public table DDL privilege checks
