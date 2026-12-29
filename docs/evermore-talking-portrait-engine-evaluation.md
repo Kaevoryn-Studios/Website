@@ -47,13 +47,19 @@ Official upstream sources:
 - Do not enable Supabase media uploads or object access. The existing media readiness gate remains closed until the secure intake, quarantine/scanning, authorization, controlled retrieval, deletion, and independent review requirements pass.
 - The initial proof-of-concept should run locally with fictional or explicitly licensed test media. If suitable GPU hardware is unavailable, stop and present the hardware/cost requirement rather than silently switching to a paid service.
 
+## Hardware constraint and practical fallback
+
+The user confirmed the available computer does not have an NVIDIA GPU. Do not attempt the documented MuseTalk GPU workflow on that machine, assume CPU inference will be practical, or move processing to a paid hosted GPU. The website prototype now provides a separate browser-based, local WebM memory-film export: a still photograph plus its authentic recording, with gentle camera movement and a permanent notice that there is no AI animation. This is useful as a no-cost first release of the memory-film experience, but it is not face animation or lip-sync.
+
+A true talking portrait remains an open engineering task. Any CPU- or browser-compatible candidate must be evaluated for actual hardware requirements, browser support, output quality, privacy, and model/dependency licensing before selection. Do not claim that an audio-reactive overlay or slideshow is AI lip-sync.
+
 ## Next proof-of-concept
 
 1. Check the local computer's operating system, NVIDIA GPU/VRAM, driver, CUDA compatibility, Python, FFmpeg, and available disk space.
 2. Pin a specific upstream MuseTalk commit/release and record its exact license and dependency versions.
 3. Audit every required checkpoint and third-party license, especially the HDTF-related terms.
 4. Prepare a fictional portrait and a separately recorded, rights-cleared sample voice clip.
-5. Run inference locally on compatible GPU hardware only.
+5. Run inference locally only on compatible hardware. The current user computer has no NVIDIA GPU, so this step is blocked there.
 6. Compare output against the original audio and image; document artifacts and failure cases.
 7. Keep the output labeled as AI animation and retain the original source files unchanged.
 8. Only after review, design a server-side job flow that keeps media private and enforces family authorization at every stage.
@@ -62,4 +68,4 @@ A step-by-step local preparation guide is in [evermore-talking-portrait-local-po
 
 ## Release gate
 
-This evaluation does not mean the animation engine is installed, operational, or ready for users. EVERMORE remains a local preview for this feature. No media upload, cloud processing, voice cloning, or automatic video export is enabled.
+This evaluation does not mean the animation engine is installed, operational, or ready for users. EVERMORE remains a local preview for this feature. No media upload, cloud processing, voice cloning, or AI talking-portrait export is enabled. A separate local browser-based still-photo-plus-original-audio WebM memory film is available in the studio; it is not AI animation.
