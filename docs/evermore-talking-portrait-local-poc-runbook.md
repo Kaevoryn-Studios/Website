@@ -67,7 +67,13 @@ For every test, record:
 
 A failed or low-quality result is a valid test outcome. Do not silently improve it by replacing the authentic voice with generated speech.
 
-## 6. EVERMORE production integration remains blocked
+## 6. No-NVIDIA path and local memory-film export
+
+The browser studio now includes a separate local-only memory-film export path. With a supported browser, a selected still image and an authentic audio recording can be rendered to a WebM video with gentle camera movement and a persistent disclosure that it contains an original recording and no AI animation. This does not require an NVIDIA GPU because it uses browser canvas and media recording APIs. It is a simple photo-and-audio film, not a talking portrait, face reenactment, or phoneme-accurate lip-sync. Browser codec support varies; the page reports when local recording is unavailable. The exported file is created in the browser and must be downloaded before leaving the page.
+
+Because the user's computer does not have an NVIDIA GPU, do not proceed with the MuseTalk GPU inference route on that machine. Do not assume CPU inference will be usable or move to a paid hosted GPU. The local WebM memory-film path is the no-cost fallback that can be completed without an AI model; true AI facial animation remains unimplemented and needs a separately evaluated CPU/browser-compatible model with verified licensing and realistic performance.
+
+## 7. EVERMORE production integration remains blocked
 
 This local test does not authorize or implement:
 - upload of family photos or recordings;
@@ -81,7 +87,7 @@ Before production media can be accepted, EVERMORE still needs independently revi
 
 The existing media-readiness gate remains closed. Passing website CI does not prove this media pipeline is safe.
 
-## 7. No-cost decision
+## 8. No-cost decision
 
 A local test can avoid inference-service fees only if suitable compatible hardware is already available. Model downloads consume disk space and bandwidth; electricity and hardware are not cost-free. If the computer lacks suitable hardware, stop and report the limitation. Do not move the job to a paid GPU or API without explicit approval.
 
