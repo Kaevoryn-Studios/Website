@@ -30,6 +30,14 @@ a{color:var(--gold)}.wrap{width:min(1100px,92vw);margin:auto}.top{padding:22px 0
 <label class="consent"><input type="checkbox" id="authority-check"> I understand that I must have appropriate authority and permissions for the photograph and recording. This checkbox is a personal reminder, not legal verification or a consent record.</label>
 <label class="consent"><input type="checkbox" id="disclosure-check"> I understand that any future AI animation must be clearly disclosed as a reconstruction and must never be presented as the person actually returning or speaking new words.</label>
 <div class="actions"><button id="review-button" type="button">REVIEW MY PREVIEW</button><button id="clear-button" class="secondary" type="button">CLEAR LOCAL PREVIEW</button></div><p id="review-status" class="help" role="status" aria-live="polite">Your selections stay in this browser tab only. Nothing is uploaded or saved by this page.</p></section>
+<section class="panel" style="margin-top:20px" aria-labelledby="local-film-title">
+<h2 id="local-film-title">04 · Create a simple memory film on this device</h2>
+<p class="muted">When both files are selected, you can create a short video containing the still photograph and its original recording. The photo receives a gentle camera movement; this is <strong>not</strong> talking-portrait animation or lip-sync.</p>
+<div class="notice"><strong>Local export only:</strong> the video is rendered in your browser and is not uploaded. Your original photo and audio are not modified. The exported video includes a permanent notice that it uses an original recording and no AI animation.</div>
+<div class="actions"><button id="film-button" type="button" disabled>CREATE LOCAL MEMORY FILM</button></div>
+<p id="film-status" class="help" role="status" aria-live="polite">Choose a photo and an audio recording above to enable local video creation. Browser support for WebM recording is required.</p>
+<a id="film-download" hidden download="evermore-memory-film.webm">DOWNLOAD YOUR MEMORY FILM</a>
+</section>
 <section style="margin-top:34px"><div class="eyebrow">THE ROAD TO A REAL REMEMBRANCE FILM</div><h2 style="font:500 2rem Georgia,serif">What the complete experience will do</h2><div class="steps"><article class="step"><b>01 · PRESERVE</b><h3>Protect the originals</h3><p class="muted">Secure private upload, permission checks, original-file preservation, and family controls.</p></article><article class="step"><b>02 · ANIMATE</b><h3>Synchronize respectfully</h3><p class="muted">A future animation engine will synchronize gentle facial motion to the authentic recording, with clear AI disclosure.</p></article><article class="step"><b>03 · KEEP</b><h3>Create a memory film</h3><p class="muted">Preview, approve, export, share only with authorized family, and retain deletion and withdrawal controls.</p></article></div></section>
 <section class="notice"><strong>Not yet available:</strong> secure cloud uploads, AI lip-sync generation, voice recreation, rendered video export, and family media sharing. EVERMORE will not enable these until authorization, private storage, scanning, access control, deletion, and security testing are complete. No paid service is being started by this page.</section>
 </main>
@@ -38,26 +46,54 @@ a{color:var(--gold)}.wrap{width:min(1100px,92vw);margin:auto}.top{padding:22px 0
 (function(){
  const photo=document.getElementById('portrait-file'),voice=document.getElementById('voice-file'),stage=document.getElementById('portrait-preview'),audio=document.getElementById('audio-preview');
  const photoStatus=document.getElementById('photo-status'),audioStatus=document.getElementById('audio-status'),review=document.getElementById('review-status');
- let photoUrl=null,audioUrl=null;
+ let photoUrl=null,audioUrl=null,filmUrl=null,audioContext=null,audioSource=null,audioDestination=null,filmRecording=false,filmFrame=0;
  function revoke(url){if(url)URL.revokeObjectURL(url)}
  photo.addEventListener('change',function(){
   revoke(photoUrl);photoUrl=null;const f=photo.files&&photo.files[0];if(!f){photoStatus.textContent='Nothing selected. Your photo is not sent anywhere.';return}
   if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>20*1024*1024){photo.value='';photoStatus.textContent='Choose a JPG, PNG, or WebP image under 20 MB.';return}
-  photoUrl=URL.createObjectURL(f);const img=document.createElement('img');img.alt='Local portrait preview';img.src=photoUrl;stage.replaceChildren(img);photoStatus.textContent='Selected on this device only: '+f.name+' · '+(f.size/1048576).toFixed(1)+' MB. Not uploaded.';
+  photoUrl=URL.createObjectURL(f);const img=document.createElement('img');img.alt='Local portrait preview';img.src=photoUrl;stage.replaceChildren(img);photoStatus.textContent='Selected on this device only: '+f.name+' · '+(f.size/1048576).toFixed(1)+' MB. Not uploaded.';updateFilmButton();
  });
  voice.addEventListener('change',function(){
   revoke(audioUrl);audioUrl=null;audio.pause();audio.removeAttribute('src');audio.hidden=true;const f=voice.files&&voice.files[0];if(!f){audioStatus.textContent='Nothing selected. Your audio is not sent anywhere.';return}
   if(!f.type.startsWith('audio/')||f.size>30*1024*1024){voice.value='';audioStatus.textContent='Choose a supported audio recording under 30 MB.';return}
-  audioUrl=URL.createObjectURL(f);audio.src=audioUrl;audio.hidden=false;audioStatus.textContent='Selected on this device only: '+f.name+' · '+(f.size/1048576).toFixed(1)+' MB. Not uploaded.';
+  audioUrl=URL.createObjectURL(f);audio.src=audioUrl;audio.hidden=false;audioStatus.textContent='Selected on this device only: '+f.name+' · '+(f.size/1048576).toFixed(1)+' MB. Not uploaded.';updateFilmButton();
  });
  document.getElementById('review-button').addEventListener('click',function(){
   const p=!!(photo.files&&photo.files[0]),v=!!(voice.files&&voice.files[0]),a=document.getElementById('authority-check').checked,d=document.getElementById('disclosure-check').checked;
   review.textContent='Local preview review: '+(p?'photo selected':'no photo')+'; '+(v?'voice recording selected':'no voice recording')+'; '+(a?'authority reminder acknowledged':'authority reminder not checked')+'; '+(d?'AI disclosure acknowledged':'AI disclosure not checked')+'. No files were uploaded, submitted, or saved. Talking portrait generation is not connected.';
  });
  document.getElementById('clear-button').addEventListener('click',function(){
-  revoke(photoUrl);revoke(audioUrl);photoUrl=audioUrl=null;photo.value='';voice.value='';audio.pause();audio.removeAttribute('src');audio.hidden=true;stage.innerHTML='<div><div class="portrait-placeholder" aria-hidden="true">♡</div><strong>Your portrait preview will appear here</strong><p class="help">Select a photo above to preview it on this device.</p></div>';photoStatus.textContent='Nothing selected. Your photo is not sent anywhere.';audioStatus.textContent='Nothing selected. Your audio is not sent anywhere.';document.getElementById('authority-check').checked=false;document.getElementById('disclosure-check').checked=false;review.textContent='Local selections cleared. Nothing was uploaded or saved.';
+  revoke(photoUrl);revoke(audioUrl);revoke(filmUrl);photoUrl=audioUrl=filmUrl=null;document.getElementById('film-download').hidden=true;document.getElementById('film-download').removeAttribute('href');setFilmStatus('Local selections cleared. No media was uploaded.');photo.value='';voice.value='';audio.pause();audio.removeAttribute('src');audio.hidden=true;stage.innerHTML='<div><div class="portrait-placeholder" aria-hidden="true">♡</div><strong>Your portrait preview will appear here</strong><p class="help">Select a photo above to preview it on this device.</p></div>';photoStatus.textContent='Nothing selected. Your photo is not sent anywhere.';audioStatus.textContent='Nothing selected. Your audio is not sent anywhere.';document.getElementById('authority-check').checked=false;document.getElementById('disclosure-check').checked=false;review.textContent='Local selections cleared. Nothing was uploaded or saved.';
  });
- window.addEventListener('pagehide',function(){revoke(photoUrl);revoke(audioUrl)});
+
+ function updateFilmButton(){const b=document.getElementById('film-button');if(b)b.disabled=!(photo.files&&photo.files[0]&&voice.files&&voice.files[0])||filmRecording;}
+ function setFilmStatus(message){document.getElementById('film-status').textContent=message;}
+ document.getElementById('film-button').addEventListener('click',async function(){
+  const button=this,photoFile=photo.files&&photo.files[0],voiceFile=voice.files&&voice.files[0],download=document.getElementById('film-download');
+  if(!photoFile||!voiceFile||filmRecording)return;
+  const supported=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  if(!supported||!HTMLCanvasElement.prototype.captureStream){setFilmStatus('This browser cannot record a local WebM film. Try a recent desktop Chrome or Edge browser. Your files remain local.');return}
+  const image=new Image();image.src=photoUrl;
+  try{await image.decode()}catch(e){setFilmStatus('The selected photo could not be decoded by this browser.');return}
+  const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;const ctx=canvas.getContext('2d');
+  if(!ctx){setFilmStatus('Canvas video rendering is unavailable in this browser.');return}
+  try{
+   if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Web Audio is not supported');audioContext=new AC();audioSource=audioContext.createMediaElementSource(audio);audioDestination=audioContext.createMediaStreamDestination();audioSource.connect(audioContext.destination);audioSource.connect(audioDestination)}
+   await audioContext.resume();
+  }catch(e){setFilmStatus('Audio could not be prepared for local export: '+e.message);return}
+  const title=(document.getElementById('portrait-name').value||'A memory to treasure').trim().slice(0,70);
+  const videoStream=canvas.captureStream(30),stream=new MediaStream([...videoStream.getVideoTracks(),...audioDestination.stream.getAudioTracks()]);
+  let recorder;try{recorder=new MediaRecorder(stream,{mimeType:supported,videoBitsPerSecond:4500000})}catch(e){setFilmStatus('This browser could not start video recording: '+e.message);stream.getTracks().forEach(t=>t.stop());return}
+  const chunks=[];filmRecording=true;updateFilmButton();button.textContent='CREATING MEMORY FILM…';download.hidden=true;revoke(filmUrl);filmUrl=null;
+  const draw=()=>{if(!filmRecording)return;const w=canvas.width,h=canvas.height,scale=Math.max(w/image.width,h/image.height)*(1.02+Math.min(audio.currentTime/Math.max(audio.duration||1,1),1)*.035),iw=image.width*scale,ih=image.height*scale;const progress=Math.min(audio.currentTime/Math.max(audio.duration||1,1),1);ctx.fillStyle='#11111d';ctx.fillRect(0,0,w,h);ctx.drawImage(image,(w-iw)/2,(h-ih)/2,iw,ih);ctx.fillStyle='rgba(10,10,18,.62)';ctx.fillRect(0,h-142,w,142);ctx.fillStyle='#f5f0e8';ctx.font='42px Georgia,serif';ctx.fillText(title,64,h-82,w-128);ctx.fillStyle='#d9bd83';ctx.font='18px Arial,sans-serif';ctx.fillText('EVERMORE · ORIGINAL RECORDING · NO AI ANIMATION',64,h-42,w-128);ctx.fillStyle='#d9bd83';ctx.fillRect(0,h-8,w*progress,8);filmFrame=requestAnimationFrame(draw)};
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  recorder.onerror=()=>{setFilmStatus('The browser encountered a recording error. No file was uploaded.');if(recorder.state!=='inactive')recorder.stop()};
+  recorder.onstop=()=>{filmRecording=false;cancelAnimationFrame(filmFrame);stream.getTracks().forEach(t=>t.stop());audio.pause();button.textContent='CREATE LOCAL MEMORY FILM';updateFilmButton();if(chunks.length){const blob=new Blob(chunks,{type:supported});filmUrl=URL.createObjectURL(blob);download.href=filmUrl;download.hidden=false;download.textContent='DOWNLOAD MEMORY FILM · '+(blob.size/1048576).toFixed(1)+' MB';download.style.display='inline-block';download.style.marginTop='12px';download.style.fontWeight='800';setFilmStatus('Your local memory film is ready. It contains the selected still photo and original audio; no face animation was generated. Download it before leaving this page.')}else setFilmStatus('No video data was produced. Try a different browser.');};
+  audio.currentTime=0;draw();recorder.start(1000);try{await audio.play()}catch(e){recorder.stop();setFilmStatus('Audio playback could not start. Tap play on the audio preview first, then try again.')}
+  audio.onended=()=>{if(recorder.state!=='inactive')recorder.stop()};
+ });
+
+ window.addEventListener('pagehide',function(){revoke(photoUrl);revoke(audioUrl);revoke(filmUrl);if(audioContext)audioContext.close()});
 })();
 </script>
 </body></html>
