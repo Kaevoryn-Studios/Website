@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDIO = ROOT / "evermore-memory-movie-studio.html"
 WORKFLOW = ROOT / "evermore-video-production-workflow.html"
 HUB = ROOT / "evermore.html"
+SITEMAP = ROOT / "sitemap.xml"
 
 
 def require(condition: bool, message: str) -> None:
@@ -17,11 +18,13 @@ def require(condition: bool, message: str) -> None:
 studio = STUDIO.read_text(encoding="utf-8")
 workflow = WORKFLOW.read_text(encoding="utf-8")
 hub = HUB.read_text(encoding="utf-8")
+sitemap = SITEMAP.read_text(encoding="utf-8")
 
 checks = {
     "storyboard studio exists": STUDIO.is_file(),
     "production workflow exists": WORKFLOW.is_file(),
     "EVERMORE hub links to both planning tools": "evermore-memory-movie-studio.html" in hub and "evermore-video-production-workflow.html" in hub,
+    "both planning tools are discoverable in the public sitemap": "evermore-memory-movie-studio.html</loc>" in sitemap and "evermore-video-production-workflow.html</loc>" in sitemap,
     "storyboard has editable scene prompts": 'id="sceneList"' in studio and "textarea" in studio,
     "storyboard can add, remove, and reset scenes": 'id="addScene"' in studio and "card.remove()" in studio and 'id="resetScenes"' in studio,
     "storyboard exports a structured JSON plan": "JSON.stringify(data(),null,2)" in studio and "evermore-memory-film-storyboard.json" in studio,
