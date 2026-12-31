@@ -28,7 +28,7 @@
 .hero-card:after{content:"✧";position:absolute;right:25px;top:8px;color:#f5dfac;font-size:82px;opacity:.45;text-shadow:0 0 28px #e8ce91}
 .hero-card .eyebrow{color:#f1dba9}.hero-card h2{max-width:290px;font:400 27px/1.12 Georgia,serif;margin:12px 0 8px}.hero-card p{max-width:310px;color:#d2d8e6;font-size:12px;line-height:1.6;margin:0 0 17px}
 .primary-btn,.secondary-btn{min-height:46px;border-radius:14px;padding:0 16px;border:1px solid #e8ce9177;background:linear-gradient(110deg,#e8ce91,#c9b77d);color:#1a1b27;font-size:11px;font-weight:850;letter-spacing:.7px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}.section-head h2{font:400 21px Georgia,serif;margin:0}.section-head a{color:var(--cyan);font-size:11px;text-decoration:none}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}.section-head h2{font:400 21px Georgia,serif;margin:0}.section-link{border:0;background:transparent;color:var(--cyan);font-size:11px;padding:8px 0;cursor:pointer}
 .quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .quick-card{min-height:116px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#17243a,#111a2c);padding:15px;text-align:left;text-decoration:none;color:var(--text);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .quick-card .glyph{font-size:21px;color:var(--gold)}.quick-card strong{display:block;font:400 16px Georgia,serif}.quick-card small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:4px}
@@ -61,7 +61,7 @@
 <section class="view active" id="view-home" aria-labelledby="home-title">
 <div class="greeting"><span class="eyebrow">YOUR FAMILY SPACE</span><h1 id="home-title">A place for what matters.</h1><p>Keep the people, stories and moments you love close.</p></div>
 <div class="hero-card"><span class="eyebrow">WELCOME TO EVERMORE</span><h2>Every life leaves a story worth keeping.</h2><p>A thoughtful space to preserve memories, celebrate family and care for the stories passed between generations.</p><button class="primary-btn" type="button" data-go="stories">EXPLORE YOUR STORIES&nbsp; →</button></div>
-<div class="section-head"><h2>Your space</h2><a href="#" data-go="family">Family space&nbsp; →</a></div>
+<div class="section-head"><h2>Your space</h2><button class="section-link" type="button" data-go="family">Family space&nbsp; →</button></div>
 <div class="quick-grid">
 <button class="quick-card" type="button" data-go="stories"><span class="glyph">✧</span><span><strong>Memory Journal</strong><small>Save a moment in your own words.</small></span></button>
 <button class="quick-card" type="button" data-go="family"><span class="glyph">⌂</span><span><strong>Family Circle</strong><small>A future home for your family.</small></span></button>
