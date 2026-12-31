@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Arrange, trim, preview, and export a private browser-local EVERMORE memory film.">
+<title>Movie Timeline Editor — EVERMORE</title>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:dark}body{background:#080b18;color:#f4f0ff}.editor{max-width:1180px;margin:auto;padding:28px 16px 76px}.hero{text-align:center;padding:40px 12px 28px}.eyebrow{font-size:11px;letter-spacing:3px;color:#e8c77d}.hero h1{font-size:clamp(36px,7vw,68px);letter-spacing:-.05em;margin:12px 0;background:linear-gradient(100deg,#fff0c1,#e8c77d,#c9baff,#a8eaff);background-clip:text;color:transparent}.hero p{max-width:760px;margin:0 auto;color:#b9c2d7}.privacy{max-width:960px;margin:14px auto 22px;padding:15px 18px;border:1px solid #62b9b766;border-radius:14px;background:#10252a;color:#d8ffff;font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}.panel{padding:20px;border:1px solid #a995ff3d;border-radius:18px;background:linear-gradient(145deg,#111a2c,#211b35);margin-bottom:16px}.panel h2{font-size:20px;margin:0 0 12px}.muted{font-size:12px;color:#aeb8cc;line-height:1.55}.field{display:grid;gap:6px}.field label{font-size:12px;color:#ded8f2}.field input,.field textarea{width:100%;box-sizing:border-box;background:#080e1c;color:#f5f4fb;border:1px solid #566078;border-radius:9px;padding:10px;font:inherit;font-size:13px}.field textarea{min-height:65px;resize:vertical}.btn{cursor:pointer;border:1px solid #d9b96d;border-radius:99px;padding:9px 14px;background:#d9b96d17;color:#ffe8ae;font-weight:700;font-size:11px;letter-spacing:.5px}.btn.secondary{border-color:#7886a5;color:#e4edff;background:#7185a51a}.btn:disabled{opacity:.4;cursor:not-allowed}.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8de5ff;outline-offset:2px}.timeline{display:grid;gap:12px;margin-top:16px}.clip{padding:14px;border:1px solid #6d65945c;border-radius:14px;background:#080e1c}.clip-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}.clip-title{font-size:13px;font-weight:700;color:#f3d99b;overflow-wrap:anywhere}.clip-meta{font-size:11px;color:#aeb8cc}.trim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trim-grid label{display:grid;gap:5px;font-size:11px;color:#d8d2e8}.trim-grid input{width:100%;box-sizing:border-box;background:#11182a;border:1px solid #4b506c;border-radius:8px;color:#fff;padding:8px}.clip-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.preview{background:#03050b;border-radius:14px;overflow:hidden;border:1px solid #4d4664}.preview canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.status{min-height:24px;color:#d6f8ff;margin-top:12px;font-size:12px}.progress{height:8px;background:#29243a;border-radius:99px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#78d9ff,#c4a7ff,#f1cb72);transition:width .15s}.field-stack{display:grid;gap:12px}.tag{display:inline-block;border:1px solid #70d8b65c;border-radius:99px;padding:5px 9px;color:#a7f0d4;font-size:10px;letter-spacing:1px}.roadmap{display:grid;gap:9px}.roadmap div{padding:11px;border:1px solid #5e587b55;border-radius:10px;background:#0b1020;font-size:12px}.roadmap strong{color:#f2d99b}.footer-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}.footer-actions a{color:#f1d99d;text-decoration:none;border:1px solid #d9b96d77;padding:10px 16px;border-radius:99px;font-size:11px}#renderVideo{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:560px){.panel{padding:15px}.clip-head{align-items:flex-start;flex-direction:column}.trim-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="editor">
+<header class="hero"><div class="eyebrow">KAEVORYN STUDIOS · EVERMORE</div><h1>Movie Timeline Editor</h1><p>Arrange your moments into a film. Set each clip's in and out points, change the order, preview the cut, and export a browser-rendered video.</p><p style="margin-top:14px"><span class="tag">PRIVATE · LOCAL BROWSER EDITOR</span></p></header>
+<div class="privacy"><strong>YOUR CLIPS STAY ON THIS DEVICE.</strong><br>This first version processes selected clips locally in your browser. It does not upload, store, or send them to EVERMORE. The exported video is silent: audio tracks, music, transitions between clips, and AI generation are not included yet. Keep original recordings unchanged and use media you have permission to use.</div>
+<div class="layout">
+<section>
+<div class="panel"><h2>1 · Add your video clips</h2><div class="field"><label for="clipFiles">Choose MP4 or WebM clips (you can select multiple)</label><input id="clipFiles" type="file" accept="video/mp4,video/webm,video/quicktime" multiple></div><p class="muted">Clips are added in their selected order. Use the arrow controls to rearrange them. Short clips are best for the first version.</p><div id="timeline" class="timeline" aria-live="polite"></div><div class="actions"><button class="btn secondary" id="clearTimeline" type="button">CLEAR TIMELINE</button></div></div>
+<div class="panel"><h2>2 · Opening and closing cards</h2><div class="field-stack"><div class="field"><label for="openingTitle">Opening title</label><input id="openingTitle" maxlength="90" value="One More Moment"></div><div class="field"><label for="closingTitle">Closing message</label><input id="closingTitle" maxlength="120" value="Forever in our hearts."></div><div class="field"><label for="disclosure">Film disclosure (always visible on title cards)</label><input id="disclosure" maxlength="150" value="EVERMORE · MEMORY FILM · IMAGINED SCENES ARE AI-CREATED"></div></div></div>
+<div class="panel"><h2>3 · Preview and export</h2><div class="preview"><canvas id="screen" width="1280" height="720" aria-label="Movie timeline preview"></canvas></div><div class="actions"><button class="btn" id="previewBtn" type="button" disabled>PREVIEW FIRST CLIP</button><button class="btn" id="exportBtn" type="button" disabled>EXPORT SILENT WEBM</button></div><div class="progress" aria-hidden="true"><span id="progress"></span></div><div id="status" class="status" role="status" aria-live="polite">Add a video clip to begin.</div><a id="download" class="btn" hidden download="evermore-timeline-film.webm">DOWNLOAD FINISHED FILM</a></div>
+</section>
+<aside>
+<div class="panel"><h2>Timeline summary</h2><p class="muted">Your edit is a sequence of clips with adjustable in and out points.</p><div class="roadmap"><div><strong>Track 01 · Video</strong><br>Reorder and trim your local clips.</div><div><strong>Track 02 · Titles</strong><br>Opening and closing title cards.</div><div><strong>Track 03 · Audio</strong><br>Not available in this first version.</div></div><p class="muted" id="summary" style="margin-top:14px">0 clips · 0 seconds</p></div>
+<div class="panel"><h2>Coming next</h2><div class="roadmap"><div><strong>Audio and music</strong><br>Mix original audio and licensed music.</div><div><strong>Transitions</strong><br>Crossfades and scene transitions.</div><div><strong>Scene generation</strong><br>Connect an approved AI video engine after licensing, privacy, and cost checks.</div></div><p class="muted">The current export is silent and uses a brief fade to black between clips. No AI footage is created here.</p></div>
+<div class="panel"><h2>Important</h2><p class="muted">A film assembled from real clips is different from an AI-created scene. Keep the source files, identify imagined scenes clearly, and never present generated dialogue as something a real person actually said.</p></div>
+</aside>
+</div>
+<video id="renderVideo" playsinline preload="metadata"></video>
+<div class="footer-actions"><a href="evermore-character-studio.html">CHARACTER STUDIO</a><a href="evermore-memory-movie-studio.html">STORYBOARD STUDIO</a><a href="evermore.html">BACK TO EVERMORE</a></div>
+</main>
+<script>
+(function(){
+const input=document.getElementById('clipFiles'),timeline=document.getElementById('timeline'),canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),video=document.getElementById('renderVideo'),status=document.getElementById('status'),progress=document.getElementById('progress'),summary=document.getElementById('summary'),previewBtn=document.getElementById('previewBtn'),exportBtn=document.getElementById('exportBtn'),download=document.getElementById('download');
+let clips=[],busy=false,mediaRecorder=null,raf=0;
+const say=m=>status.textContent=m;
+const format=s=>{if(!Number.isFinite(s))return '—';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+function duration(c){return Math.max(0,c.end-c.start)}
+function total(){return clips.reduce((n,c)=>n+duration(c),0)}
+function sync(){
+timeline.replaceChildren();
+clips.forEach((clip,index)=>{
+const card=document.createElement('article');card.className='clip';
+const head=document.createElement('div');head.className='clip-head';const left=document.createElement('div');const title=document.createElement('div');title.className='clip-title';title.textContent=(index+1)+'. '+clip.file.name;const meta=document.createElement('div');meta.className='clip-meta';meta.textContent=format(duration(clip))+' selected · '+format(clip.fileDuration)+' total';left.append(title,meta);head.append(left);
+const trims=document.createElement('div');trims.className='trim-grid';
+[['Start (seconds)','start',clip.start],['End (seconds)','end',clip.end]].forEach(([label,key,value])=>{const wrap=document.createElement('label');wrap.textContent=label;const field=document.createElement('input');field.type='number';field.min='0';field.max=String(clip.fileDuration);field.step='0.1';field.value=String(Number(value.toFixed(1)));field.setAttribute('aria-label',clip.file.name+' '+label);field.addEventListener('change',()=>{let n=Number(field.value);if(!Number.isFinite(n))n=key==='start'?0:clip.fileDuration;n=Math.max(0,Math.min(clip.fileDuration,n));if(key==='start')clip.start=Math.min(n,clip.end-.1);else clip.end=Math.max(n,clip.start+.1);clip.start=Math.max(0,clip.start);clip.end=Math.min(clip.fileDuration,clip.end);if(clip.end-clip.start<.1){clip.start=0;clip.end=clip.fileDuration}sync()});wrap.append(field);trims.append(wrap)});
+const actions=document.createElement('div');actions.className='clip-actions';
+[['↑ MOVE UP',()=>move(index,-1),index===0],['↓ MOVE DOWN',()=>move(index,1),index===clips.length-1],['REMOVE',()=>remove(index),false]].forEach(([label,fn,disabled])=>{const b=document.createElement('button');b.className='btn secondary';b.type='button';b.textContent=label;b.disabled=disabled;b.addEventListener('click',fn);actions.append(b)});
+card.append(head,trims,actions);timeline.append(card);
+});
+summary.textContent=clips.length+' clip'+(clips.length===1?'':'s')+' · '+total().toFixed(1)+' seconds selected';
+previewBtn.disabled=busy||clips.length===0;exportBtn.disabled=busy||clips.length===0||!window.MediaRecorder||!canvas.captureStream;
+}
+function move(i,delta){const j=i+delta;if(j<0||j>=clips.length)return;[clips[i],clips[j]]=[clips[j],clips[i]];sync();say('Timeline order updated.')}
+function remove(i){URL.revokeObjectURL(clips[i].url);clips.splice(i,1);sync();say('Clip removed from the timeline.')}
+function paintBackground(){ctx.fillStyle='#090c1b';ctx.fillRect(0,0,canvas.width,canvas.height)}
+function drawTitle(title){paintBackground();const glow=ctx.createRadialGradient(640,300,20,640,360,650);glow.addColorStop(0,'#403354');glow.addColorStop(1,'#090c1b');ctx.fillStyle=glow;ctx.fillRect(0,0,1280,720);ctx.textAlign='center';ctx.fillStyle='#f5d998';ctx.font='600 56px Georgia,serif';ctx.fillText(title||'One More Moment',640,335,1080);ctx.fillStyle='#d7d2e7';ctx.font='22px Arial,sans-serif';ctx.fillText(document.getElementById('disclosure').value||'EVERMORE · MEMORY FILM',640,640,1120)}
+function drawVideo(){
+paintBackground();if(video.videoWidth&&video.videoHeight){const scale=Math.min(1280/video.videoWidth,720/video.videoHeight),w=video.videoWidth*scale,h=video.videoHeight*scale;ctx.drawImage(video,(1280-w)/2,(720-h)/2,w,h)}
+ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,670,1280,50);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='18px Arial,sans-serif';ctx.fillText(document.getElementById('disclosure').value||'EVERMORE · MEMORY FILM',640,702,1200)}
+function waitEvent(target,event){return new Promise((resolve,reject)=>{const done=()=>{cleanup();resolve()},fail=()=>{cleanup();reject(new Error('The selected video could not be loaded or played.'))},cleanup=()=>{target.removeEventListener(event,done);target.removeEventListener('error',fail)};target.addEventListener(event,done,{once:true});target.addEventListener('error',fail,{once:true})})}
+async function loadClip(clip){video.pause();video.src=clip.url;video.load();await waitEvent(video,'loadedmetadata');if(!Number.isFinite(video.duration))throw new Error('This clip has no readable duration.')}
+async function previewFirst(){if(busy||!clips.length)return;try{await loadClip(clips[0]);video.currentTime=clips[0].start;await waitEvent(video,'seeked');drawVideo();say('Previewing the first clip frame. Use EXPORT SILENT WEBM to render the full timeline.')}catch(e){say(e.message)}}
+function frame(){drawVideo();raf=requestAnimationFrame(frame)}
+async function playRange(clip,recorder,totalBefore){
+await loadClip(clip);video.currentTime=clip.start;await waitEvent(video,'seeked');await video.play();
+const began=performance.now();
+await new Promise((resolve,reject)=>{
+let ended=false;const tick=()=>{if(ended)return;drawVideo();const elapsed=Math.min(duration(clip),Math.max(0,video.currentTime-clip.start));progress.style.width=Math.min(100,((totalBefore+elapsed)/total())*100)+'%';if(video.currentTime>=clip.end||video.ended){ended=true;video.pause();resolve();return}raf=requestAnimationFrame(tick)};
+video.addEventListener('error',()=>reject(new Error('A clip failed while rendering.')),{once:true});tick();
+});
+cancelAnimationFrame(raf);const fadeFrames=12;for(let i=0;i<fadeFrames;i++){drawVideo();ctx.fillStyle='rgba(0,0,0,'+((i+1)/fadeFrames)+')';ctx.fillRect(0,0,1280,720);await new Promise(r=>setTimeout(r,1000/24))}
+return totalBefore+duration(clip);
+}
+async function exportFilm(){
+if(busy||!clips.length)return;
+busy=true;sync();download.hidden=true;progress.style.width='0%';say('Preparing local video export…');
+let stream=null,stopped=null;
+try{
+const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+if(!mime)throw new Error('This browser does not support WebM video recording.');
+stream=canvas.captureStream(24);const chunks=[];mediaRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});stopped=new Promise((resolve,reject)=>{mediaRecorder.addEventListener('stop',resolve,{once:true});mediaRecorder.addEventListener('error',()=>reject(new Error('The browser could not finish recording the film.')),{once:true})});mediaRecorder.addEventListener('dataavailable',e=>{if(e.data&&e.data.size)chunks.push(e.data)});mediaRecorder.start(250);
+drawTitle(document.getElementById('openingTitle').value);await new Promise(r=>setTimeout(r,2200));
+let completed=0;for(const clip of clips){completed=await playRange(clip,mediaRecorder,completed)}
+drawTitle(document.getElementById('closingTitle').value);await new Promise(r=>setTimeout(r,2500));mediaRecorder.stop();await stopped;
+const blob=new Blob(chunks,{type:mime});if(blob.size<1000)throw new Error('The browser produced an empty film. Try shorter clips or another supported browser.');
+if(download.dataset.url)URL.revokeObjectURL(download.dataset.url);const url=URL.createObjectURL(blob);download.href=url;download.dataset.url=url;download.hidden=false;download.textContent='DOWNLOAD FINISHED FILM ('+(blob.size/1048576).toFixed(1)+' MB)';progress.style.width='100%';say('Finished. Your silent WebM film was rendered locally; no files were uploaded.');
+}catch(e){if(mediaRecorder&&mediaRecorder.state!=='inactive'){try{mediaRecorder.stop()}catch(_){}}say(e&&e.message?e.message:'The export could not be completed.')}
+finally{if(stream)stream.getTracks().forEach(t=>t.stop());video.pause();busy=false;mediaRecorder=null;sync()}
+}
+input.addEventListener('change',async()=>{
+const files=[...input.files];input.value='';for(const file of files){if(!file.type.startsWith('video/'))continue;const url=URL.createObjectURL(file),probe=document.createElement('video');probe.preload='metadata';probe.src=url;try{await new Promise((resolve,reject)=>{probe.addEventListener('loadedmetadata',resolve,{once:true});probe.addEventListener('error',reject,{once:true})});const length=probe.duration;if(!Number.isFinite(length)||length<=0)throw new Error();clips.push({file,url,fileDuration:length,start:0,end:length})}catch(e){URL.revokeObjectURL(url);say('Skipped '+file.name+': browser could not read its video metadata.')}finally{probe.removeAttribute('src');probe.load()}}sync();if(clips.length)say('Added '+files.length+' selected file(s). Clips are ready to arrange and trim.');
+});
+document.getElementById('clearTimeline').addEventListener('click',()=>{if(busy)return;clips.forEach(c=>URL.revokeObjectURL(c.url));clips=[];if(download.dataset.url)URL.revokeObjectURL(download.dataset.url);download.removeAttribute('href');delete download.dataset.url;download.hidden=true;sync();paintBackground();progress.style.width='0%';say('Timeline cleared. Your original files are unchanged.')});
+previewBtn.addEventListener('click',previewFirst);exportBtn.addEventListener('click',exportFilm);
+drawTitle('EVERMORE');sync();
+})();
+</script>
+</body></html>
