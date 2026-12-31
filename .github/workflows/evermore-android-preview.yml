@@ -27,7 +27,6 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20"
-          cache: "npm"
       - name: Set up Java
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4
         with:
@@ -61,7 +60,7 @@ jobs:
       - name: Build debug APK
         run: npm run android:debug
       - name: Upload preview APK
-        uses: actions/upload-artifact@ea8e9a1b2487e4e9e9e5e8c0e2a3d4b1c5d6e7f8 # v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: evermore-android-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
