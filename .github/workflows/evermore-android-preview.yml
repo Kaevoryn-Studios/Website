@@ -1,0 +1,68 @@
+name: EVERMORE Android preview APK
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "capacitor.config.json"
+      - "evermore-companion-preview.html"
+      - "evermore-companion-sw.js"
+      - "evermore-companion.webmanifest"
+      - "evermore-app-icon.svg"
+      - ".github/workflows/evermore-android-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    name: Build installable Android preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Set up Java
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Prepare complete offline website bundle
+        run: |
+          mkdir -p www
+          rsync -a --exclude='.git' --exclude='node_modules' --exclude='www' --exclude='android' ./ www/
+          cat > www/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+            <meta name="theme-color" content="#090d1b">
+            <title>EVERMORE</title>
+          </head>
+          <body style="margin:0;background:#090d1b;color:#f8f3e9;font-family:system-ui,sans-serif">
+            <p style="padding:24px">Opening EVERMORE…</p>
+            <script>location.replace('./evermore-companion-preview.html');</script>
+          </body>
+          </html>
+          EOF
+      - name: Generate Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Build debug APK
+        run: npm run android:debug
+      - name: Upload preview APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: evermore-android-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
