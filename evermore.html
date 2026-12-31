@@ -43,11 +43,19 @@
 .evermore-memory p{position:relative;font-size:12px;margin:0}
 .evermore-preview-note{margin:15px 0 0;font-size:12px!important}
 .evermore-roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 42px}
+.evermore-showcase{margin:0 0 42px;padding:clamp(20px,4vw,34px);border:1px solid rgba(241,203,114,.32);border-radius:22px;background:radial-gradient(ellipse at 50% 0,rgba(241,203,114,.12),transparent 58%),linear-gradient(145deg,rgba(12,18,36,.96),rgba(34,22,55,.86));box-shadow:0 18px 70px rgba(0,0,0,.2)}
+.evermore-showcase h2{font-size:clamp(28px,5vw,42px);margin:0 0 12px;color:#f5d998}
+.evermore-showcase-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:24px 0}
+.evermore-showcase-story article{padding:18px;border:1px solid rgba(168,149,255,.22);border-radius:15px;background:rgba(8,15,32,.62)}
+.evermore-showcase-story small{color:#f1cb72;letter-spacing:1px;font-size:10px}
+.evermore-showcase-story h3{margin:10px 0 6px;font-size:18px}
+.evermore-showcase-story p{margin:0;color:var(--muted);font-size:13px}
+.evermore-showcase-line{margin:20px 0 8px;color:#f5d998;font-size:clamp(19px,3vw,26px);font-style:italic;text-align:center}
 .evermore-stage{padding:18px 17px;border-left:2px solid rgba(241,203,114,.65);background:rgba(10,17,34,.55);border-radius:0 13px 13px 0}
 .evermore-stage small{color:#f1cb72;letter-spacing:1.2px;font-size:10px}
 .evermore-stage h3{font-size:16px;margin:9px 0}
 .evermore-stage p{font-size:13px;color:var(--muted);margin:0}
-@media(max-width:700px){.evermore-vault,.evermore-roadmap{grid-template-columns:1fr}.evermore-memory{min-height:125px}}
+@media(max-width:700px){.evermore-vault,.evermore-roadmap,.evermore-showcase-story{grid-template-columns:1fr}.evermore-memory{min-height:125px}}
 \n
 /* Evermore Living Memories: clearly visible drifting lights, no ghost silhouettes */
 main{position:relative;isolation:isolate;min-height:100vh}
@@ -467,10 +475,24 @@ filter:blur(15px);mix-blend-mode:screen;animation:nebula-breathe 9s ease-in-out 
   <p class="kicker">A CAREFUL JOURNEY</p>
   <h2 id="evermore-roadmap-title">One meaningful step at a time.</h2>
   <div class="evermore-roadmap">
-    <article class="evermore-stage"><small>STAGE 01</small><h3>Keep the memories</h3><p>Plan the private vault, memory collections, captions, dates, and export or delete controls.</p></article>
-    <article class="evermore-stage"><small>STAGE 02</small><h3>Tell the story</h3><p>Shape personal tributes and family timelines, with sharing controlled by the owner.</p></article>
-    <article class="evermore-stage"><small>STAGE 03</small><h3>Bring moments to life</h3><p>Explore optional photo animation and clearly labeled generated experiences only after consent, privacy, and costs are addressed.</p></article>
+    <article class="evermore-stage"><small>STAGE 01</small><h3>Preserve their memories</h3><p>Build a private collection of photographs, original recordings, written stories, dates, and family moments—with owner-controlled export and deletion.</p></article>
+    <article class="evermore-stage"><small>STAGE 02</small><h3>Bring a photograph to life</h3><p>Develop optional, natural facial animation from an authorized photograph, with clear AI labeling and family review before anything is shared.</p></article>
+    <article class="evermore-stage"><small>STAGE 03</small><h3>Create a living memory film</h3><p>Explore carefully authorized lip-sync, original audio preservation, and meaningful cinematic scenes such as a family dance or milestone tribute.</p></article>
+    <article class="evermore-stage"><small>STAGE 04</small><h3>Revisit meaningful moments</h3><p>Consider immersive and interactive remembrance experiences only after privacy, consent, safety, technology, and costs are ready.</p></article>
   </div>
+</section>
+<section class="evermore-showcase" aria-labelledby="evermore-showcase-title">
+  <p class="kicker">THE FIRST EVERMORE SHOWCASE · CONCEPT FILM</p>
+  <h2 id="evermore-showcase-title">ONE MORE MOMENT</h2>
+  <p class="evermore-lead">A fictional father-and-daughter memory, imagined as a gentle demonstration of how an authorized AI memorial film could feel.</p>
+  <div class="evermore-showcase-story">
+    <article><small>SCENE 01 · THE PHOTOGRAPH</small><h3>A treasured picture</h3><p>A daughter opens a favorite family photograph. The film begins quietly, with the original image and a date or caption.</p></article>
+    <article><small>SCENE 02 · THE MEMORY</small><h3>A familiar smile</h3><p>The still image transitions into a subtle, clearly AI-animated portrait: a natural blink, a gentle smile, and a small movement—never presented as real footage.</p></article>
+    <article><small>SCENE 03 · THE MOMENT</small><h3>One more dance</h3><p>A symbolic father-and-daughter dance unfolds in warm evening light, created with authorized likeness material or fictional demonstration characters.</p></article>
+    <article><small>SCENE 04 · THE PROMISE</small><h3>Love stays with us</h3><p>The film closes with a quiet dedication and the disclosure: “AI-created memorial scene · A fictional demonstration.”</p></article>
+  </div>
+  <p class="evermore-showcase-line">“Some moments last a lifetime. Some memories deserve to live on.”</p>
+  <p class="evermore-preview-note"><strong>Concept only:</strong> This is a film plan, not a finished video. No real person is depicted or recreated, and this page does not generate animation, synthesize voices, or accept media uploads.</p>
 </section>
 \n
 <section class="evermore-intake" id="living-memories-request" aria-labelledby="evermore-intake-title">
