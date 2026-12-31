@@ -60,6 +60,8 @@ jobs:
         run: python scripts/404_recovery_smoke.py
       - name: Run EVERMORE accessibility checks
         run: python scripts/evermore_accessibility_smoke.py
+      - name: Run EVERMORE movie planner regression checks
+        run: python scripts/evermore_movie_planner_smoke.py
       - name: Run EVERMORE voice memory preservation checks
         run: python scripts/evermore_voice_memory_smoke.py
       - name: Run My Infinity guest-data privilege checks
