@@ -1,0 +1,17 @@
+{
+  "name": "evermore-android-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor Android preview shell for the EVERMORE family companion.",
+  "scripts": {
+    "android:sync": "cap sync android",
+    "android:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
