@@ -17,7 +17,7 @@ def main() -> None:
             page = browser.new_page(accept_downloads=True)
             page.goto(PAGE.as_uri())
             cards = page.locator(".character")
-            assert cards.count() == 1, "Expected one starter character"
+            assert cards.count() == 1, f"Expected one starter character; found {cards.count()}"
             assert cards.nth(0).locator('[data-field="name"]').input_value() == "Maya"
             page.locator("#buildPrompt").click()
             prompt = page.locator("#promptOutput").input_value()
