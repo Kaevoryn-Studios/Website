@@ -1,10 +1,10 @@
 "use strict";
-const CACHE_NAME = "evermore-companion-shell-v1";
+const CACHE_NAME = "evermore-companion-shell-v2";
 const SHELL_URL = new URL("evermore-companion-preview.html", self.registration.scope).href;
 const STYLE_URL = new URL("site.css", self.registration.scope).href;
 const ICON_URL = new URL("evermore-app-icon.svg", self.registration.scope).href;
 
-// This worker caches only public presentation assets. It must never cache
+// Cache only the public app shell and shared visual assets. Never cache
 // authenticated pages, family records, uploads, API responses, or credentials.
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll([SHELL_URL, STYLE_URL, ICON_URL])));
