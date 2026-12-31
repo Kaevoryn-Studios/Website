@@ -19,16 +19,20 @@ def find_ffmpeg() -> str:
     raise RuntimeError("FFmpeg is needed to create a deterministic test video.")
 
 def make_clip(folder: Path) -> Path:
+    # Use raw RGB frames rather than an image sequence: Playwright's tiny
+    # bundled FFmpeg omits the image2 sequence demuxer on some runners.
+    raw_frames = bytearray()
     for frame in range(18):
-        pixels = bytearray()
         for y in range(90):
             for x in range(160):
-                pixels.extend(((x + frame * 11) % 256, (y * 2 + frame * 7) % 256, (x + y + frame * 13) % 256))
-        (folder / f"frame{frame:03d}.ppm").write_bytes(b"P6\n160 90\n255\n" + pixels)
+                raw_frames.extend(((x + frame * 11) % 256, (y * 2 + frame * 7) % 256, (x + y + frame * 13) % 256))
+    raw_path = folder / "frames.rgb"
+    raw_path.write_bytes(raw_frames)
     output = folder / "evermore-synthetic-test.webm"
     subprocess.run([
         find_ffmpeg(), "-hide_banner", "-loglevel", "error", "-y",
-        "-framerate", "12", "-i", str(folder / "frame%03d.ppm"),
+        "-f", "rawvideo", "-pixel_format", "rgb24", "-video_size", "160x90",
+        "-framerate", "12", "-i", str(raw_path),
         "-frames:v", "18", "-an", "-c:v", "libvpx", "-deadline", "realtime",
         "-cpu-used", "8", str(output),
     ], check=True, timeout=30)
@@ -43,6 +47,7 @@ def main() -> None:
             browser = playwright.chromium.launch()
             page = browser.new_page(accept_downloads=True)
             page.on("pageerror", lambda error: print("BROWSER PAGE ERROR:", error))
+            page.on("console", lambda message: print("BROWSER CONSOLE:", message.text) if message.type == "error" else None)
             page.goto(PAGE.as_uri())
             page.locator("#clipFiles").set_input_files(str(clip_path))
             page.wait_for_function("document.querySelectorAll('.clip').length === 1", timeout=20_000)
