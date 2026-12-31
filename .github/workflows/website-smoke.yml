@@ -104,6 +104,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Run EVERMORE Talking Portrait Studio browser export checks
         run: python scripts/evermore_talking_portrait_studio_test.py
+      - name: Run EVERMORE Character Studio browser interaction checks
+        run: python scripts/evermore_character_studio_test.py
       - name: Run EVERMORE Family Story Studio checks
         run: python scripts/evermore_family_story_smoke.py
       - name: Run EVERMORE TIMELESS checks
