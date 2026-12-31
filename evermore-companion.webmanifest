@@ -1,7 +1,7 @@
 {
-  "name": "EVERMORE Companion Preview",
+  "name": "EVERMORE — Family Companion",
   "short_name": "EVERMORE",
-  "description": "An installable preview of the EVERMORE family companion experience.",
+  "description": "Your mobile companion for family stories, memory tools, and privacy controls.",
   "start_url": "./evermore-companion-preview.html",
   "scope": "./",
   "display": "standalone",
@@ -11,5 +11,13 @@
   "categories": [
     "lifestyle",
     "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./evermore-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
