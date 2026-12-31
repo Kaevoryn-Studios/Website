@@ -70,12 +70,14 @@ def main() -> None:
             page.locator("#clear-memories").click()
             assert page.locator("#memory-list .memory-entry").count() == 0
             page.locator("#import-memory-file").set_input_files(str(backup_path))
+            page.wait_for_function("document.querySelector('#memory-status').textContent.includes('2 memories restored')")
             assert page.locator("#memory-list .memory-entry").count() == 2
             assert "2 memories restored" in page.locator("#memory-status").inner_text()
             assert "We made pancakes and laughed together." in page.locator("#memory-list").inner_text()
             print("PASS restore backup and preserve edited story content")
 
             page.locator("#import-memory-file").set_input_files(str(backup_path))
+            page.wait_for_function("document.querySelector('#memory-status').textContent.includes('No new memories found')")
             assert page.locator("#memory-list .memory-entry").count() == 2
             assert "No new memories found" in page.locator("#memory-status").inner_text()
             print("PASS repeated restore skips duplicate memory IDs")
