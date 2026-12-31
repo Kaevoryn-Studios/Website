@@ -1,0 +1,10 @@
+{
+  "appId": "com.kaevorystudios.evermore",
+  "appName": "EVERMORE",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#090d1b",
+  "android": {
+    "allowMixedContent": false
+  }
+}
