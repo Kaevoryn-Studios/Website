@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "evermore-companion-shell-v2";
+const CACHE_NAME = "evermore-companion-shell-v3";
 const SHELL_URL = new URL("evermore-companion-preview.html", self.registration.scope).href;
 const STYLE_URL = new URL("site.css", self.registration.scope).href;
 const ICON_URL = new URL("evermore-app-icon.svg", self.registration.scope).href;
