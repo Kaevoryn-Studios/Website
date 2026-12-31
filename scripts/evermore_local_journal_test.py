@@ -30,7 +30,7 @@ def main() -> None:
             page = browser.new_page(accept_downloads=True)
             page.on("dialog", lambda dialog: dialog.accept())
             page.goto(PAGE.as_uri())
-            page.locator('[data-go="stories"]').click()
+            page.locator('.nav-item[data-go="stories"]').click()
 
             page.locator("#memory-title").fill("Sunday at Grandma's")
             page.locator("#memory-date").fill("1998-06-14")
