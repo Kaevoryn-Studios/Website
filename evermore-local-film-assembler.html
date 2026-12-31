@@ -42,7 +42,7 @@
 <script>
 (function(){
 const input=document.getElementById('clips'),list=document.getElementById('clipList'),canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),video=document.getElementById('sourceVideo'),status=document.getElementById('status'),progress=document.getElementById('progress'),assemble=document.getElementById('assembleBtn'),download=document.getElementById('download'),preview=document.getElementById('previewBtn');
-let files=[],urls=[],busy=false,raf=0;
+let files=[],urls=[],busy=false,raf=0,audioContext=null,audioSource=null;
 const opening=document.getElementById('opening'),closing=document.getElementById('closing'),disclosure=document.getElementById('aiDisclosure');
 function say(s){status.textContent=s}
 function paint(title,sub){
@@ -59,8 +59,8 @@ function drawVideo(){
  if(disclosure.checked){ctx.fillStyle='rgba(4,7,17,.76)';ctx.fillRect(0,660,1280,60);ctx.fillStyle='#fff0c8';ctx.font='20px Arial';ctx.textAlign='center';ctx.fillText('EVERMORE · MEMORY FILM · IMAGINED SCENES ARE AI-CREATED',640,698)}
  }raf=requestAnimationFrame(drawVideo)
 }
-function refresh(){list.replaceChildren();files.forEach((f,i)=>{const row=document.createElement('div');row.className='clip';const label=document.createElement('span');label.textContent=(i+1)+'. '+f.name;row.append(label);[['↑',-1],['↓',1],['Remove',0]].forEach(([txt,delta])=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.disabled=(delta===-1&&i===0)||(delta===1&&i===files.length-1);b.addEventListener('click',()=>{if(delta===0)files.splice(i,1);else{const j=i+delta;[files[i],files[j]]=[files[j],files[i]]}refresh()});row.append(b)});list.append(row)});assemble.disabled=!files.length||busy;say(files.length?files.length+' clip(s) ready. Selected order is film order.':'Choose at least one video clip to begin.')}
-input.addEventListener('change',()=>{files=Array.from(input.files||[]);urls.forEach(URL.revokeObjectURL);urls=files.map(f=>URL.createObjectURL(f));download.hidden=true;refresh()});
+function refresh(){urls.forEach(URL.revokeObjectURL);urls=files.map(f=>URL.createObjectURL(f));list.replaceChildren();files.forEach((f,i)=>{const row=document.createElement('div');row.className='clip';const label=document.createElement('span');label.textContent=(i+1)+'. '+f.name;row.append(label);[['↑',-1],['↓',1],['Remove',0]].forEach(([txt,delta])=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.disabled=(delta===-1&&i===0)||(delta===1&&i===files.length-1);b.addEventListener('click',()=>{if(delta===0)files.splice(i,1);else{const j=i+delta;[files[i],files[j]]=[files[j],files[i]]}refresh()});row.append(b)});list.append(row)});assemble.disabled=!files.length||busy;say(files.length?files.length+' clip(s) ready. Selected order is film order.':'Choose at least one video clip to begin.')}
+input.addEventListener('change',()=>{files=Array.from(input.files||[]);download.hidden=true;refresh()});
 preview.addEventListener('click',()=>{paint(opening.value||'One More Moment','A story held close.');say('Previewing the opening title card. The export includes an opening and closing card.')});
 function wait(ms){return new Promise(r=>setTimeout(r,ms))}
 function ended(){return new Promise((resolve,reject)=>{const done=()=>{cleanup();resolve()};const fail=()=>{cleanup();reject(new Error('A selected clip could not be played by this browser.'))};const cleanup=()=>{video.removeEventListener('ended',done);video.removeEventListener('error',fail)};video.addEventListener('ended',done,{once:true});video.addEventListener('error',fail,{once:true})})}
@@ -71,13 +71,13 @@ assemble.addEventListener('click',async()=>{
  if(!mime){say('This browser does not offer a supported WebM recording format. Your original clips are unchanged.');return}
  busy=true;refresh();download.hidden=true;progress.style.width='0%';let recorder,parts=[];
  try{
-  const stream=canvas.captureStream(30);const audio=new AudioContext();const destination=audio.createMediaStreamDestination();const source=audio.createMediaElementSource(video);source.connect(destination);source.connect(audio.destination);destination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const stream=canvas.captureStream(30);audioContext=audioContext||new AudioContext();const audio=audioContext;const destination=audio.createMediaStreamDestination();audioSource=audioSource||audio.createMediaElementSource(video);audioSource.connect(destination);audioSource.connect(audio.destination);destination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
   recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
   const stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error('The browser stopped the recording unexpectedly.'))});
   await audio.resume();paint(opening.value||'One More Moment','A story held close.');recorder.start(1000);await wait(3000);
   for(let i=0;i<urls.length;i++){
    say('Recording clip '+(i+1)+' of '+urls.length+'…');progress.style.width=(i/urls.length*90)+'%';video.src=urls[i];video.currentTime=0;await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error('Could not load '+files[i].name))});video.muted=false;
-   if(raf)cancelAnimationFrame(raf);drawVideo();await video.play();await ended();if(raf)cancelAnimationFrame(raf);raf=0;
+   if(raf)cancelAnimationFrame(raf);drawVideo();const finished=ended();await video.play();await finished;if(raf)cancelAnimationFrame(raf);raf=0;
   }
   paint(closing.value||'Forever in our hearts.','Love remembered. Moments treasured.');await wait(4000);recorder.stop();await stopped;stream.getTracks().forEach(t=>t.stop());await audio.close();
   const blob=new Blob(parts,{type:mime});if(!blob.size)throw new Error('The browser did not produce a video file.');
