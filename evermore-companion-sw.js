@@ -2,11 +2,12 @@
 const CACHE_NAME = "evermore-companion-shell-v1";
 const SHELL_URL = new URL("evermore-companion-preview.html", self.registration.scope).href;
 const STYLE_URL = new URL("site.css", self.registration.scope).href;
+const ICON_URL = new URL("evermore-app-icon.svg", self.registration.scope).href;
 
 // This worker caches only public presentation assets. It must never cache
 // authenticated pages, family records, uploads, API responses, or credentials.
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll([SHELL_URL, STYLE_URL])));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll([SHELL_URL, STYLE_URL, ICON_URL])));
   self.skipWaiting();
 });
 
@@ -22,7 +23,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.href !== SHELL_URL && url.href !== STYLE_URL) return;
+  if (url.href !== SHELL_URL && url.href !== STYLE_URL && url.href !== ICON_URL) return;
   if (url.href === SHELL_URL) {
     event.respondWith(fetch(request).then(response => {
       if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));

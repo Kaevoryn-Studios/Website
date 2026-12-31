@@ -46,6 +46,7 @@ require("owner_id = (select auth.uid())" in sql, "collection and memory RLS rema
 require("enable row level security" in sql, "both private text tables retain RLS")
 require("authenticated" in sql and "to anon" not in sql, "Vault grants remain limited to authenticated accounts")
 require("authenticated pages" in worker and "family records" in worker and "api responses" in worker, "companion service worker explicitly excludes private records and API responses")
-require("cache.addall([shell_url, style_url])" in worker, "offline cache remains limited to the public shell and stylesheet")
+require("cache.addall([shell_url, style_url, icon_url])" in worker, "offline cache remains limited to the public shell, stylesheet, and app icon")
+require("url.href !== icon_url" in worker, "offline fetch handler only admits the explicit public app icon")
 
 print("EVERMORE Connected Memory Vault sync safety contract passed.")
