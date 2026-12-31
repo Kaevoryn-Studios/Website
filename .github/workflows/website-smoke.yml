@@ -98,12 +98,20 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.x"
+      - name: Install system FFmpeg for deterministic local video fixtures
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
       - name: Install Playwright and Chromium
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
       - name: Run EVERMORE Talking Portrait Studio browser export checks
         run: python scripts/evermore_talking_portrait_studio_test.py
+      - name: Run EVERMORE Character Studio browser interaction checks
+        run: python scripts/evermore_character_studio_test.py
+      - name: Run EVERMORE Movie Timeline Editor browser checks
+        run: python scripts/evermore_movie_timeline_editor_test.py
       - name: Run EVERMORE Family Story Studio checks
         run: python scripts/evermore_family_story_smoke.py
       - name: Run EVERMORE TIMELESS checks
