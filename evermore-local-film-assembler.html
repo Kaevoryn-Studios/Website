@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Assemble a personal memory film from video clips entirely in your browser. No uploads.">
+<title>EVERMORE · Local Film Assembler</title>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:dark}body{background:#080b18;color:#f4f0ff}.assembler{max-width:1050px;margin:auto;padding:34px 18px 70px}.eyebrow{letter-spacing:2px;color:#f1cb72;font-size:11px}.hero{text-align:center;padding:30px 0}.hero h1{font-size:clamp(34px,7vw,62px);margin:10px 0;background:linear-gradient(100deg,#fff0c1,#f1cb72,#c8baff);background-clip:text;color:transparent}.hero p{max-width:720px;margin:12px auto;color:#b8b6ca}.privacy{border:1px solid #5c9a9a;border-radius:14px;padding:15px 18px;background:#10252a;color:#d8ffff;margin:20px 0}.panel{border:1px solid #393454;background:linear-gradient(145deg,#11182a,#20172e);border-radius:18px;padding:20px;margin:18px 0}.panel h2{margin:0 0 12px;font-size:21px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field label{color:#ded8f2;font-size:13px}.field input,.field textarea{width:100%;border:1px solid #51496b;border-radius:9px;padding:11px;background:#0b1020;color:#fff}.field textarea{min-height:75px;resize:vertical}.muted{color:#a9a5bc;font-size:13px}.clip-list{display:grid;gap:8px;margin-top:14px}.clip{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #3a3550;border-radius:10px;background:#0b1020}.clip span{flex:1;overflow-wrap:anywhere;font-size:13px}.clip button,.action{border:1px solid #b69a59;border-radius:999px;background:#2b2418;color:#ffe7ae;padding:9px 14px;cursor:pointer}.clip button{padding:6px 10px}.action.primary{background:#f1cb72;color:#191323;font-weight:800}.action:disabled{opacity:.45;cursor:not-allowed}.preview{background:#03050b;border-radius:14px;overflow:hidden;border:1px solid #4d4664}.preview canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.status{min-height:24px;color:#d6f8ff;margin-top:12px;font-size:13px}.progress{height:8px;background:#29243a;border-radius:99px;overflow:hidden;margin-top:12px}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#78d9ff,#c4a7ff,#f1cb72);transition:width .2s}.disclosure{display:flex;gap:10px;align-items:flex-start;color:#eee3c6;font-size:13px;margin-top:14px}.disclosure input{margin-top:3px}@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}.clip{flex-wrap:wrap}.clip span{min-width:60%}}
+</style>
+</head>
+<body>
+<main class="assembler">
+<header class="hero"><div class="eyebrow">EVERMORE · CREATE A MEMORY FILM</div><h1>Local Film Assembler</h1><p>Bring your own video clips together into one simple, personal film—with an opening title, a closing message, and a visible disclosure when scenes are imagined or AI-created.</p></header>
+<div class="privacy"><strong>PRIVATE BY DESIGN · YOUR FILES STAY ON THIS DEVICE.</strong><br>Clips are read locally in this browser and recorded into a WebM file. Nothing is uploaded to EVERMORE. Keep original recordings unchanged and only use media you have permission to use.</div>
+<section class="panel">
+<h2>1 · Choose your clips</h2>
+<div class="field"><label for="clips">Select video clips (MP4 or WebM). Their selected order is the film order.</label><input id="clips" type="file" accept="video/mp4,video/webm,video/quicktime" multiple></div>
+<p class="muted">For best results, use a few short clips with a similar orientation. This first version joins complete clips; it does not trim, rearrange by dragging, add music, or generate AI footage.</p>
+<div id="clipList" class="clip-list" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>2 · Give the film its words</h2>
+<div class="grid">
+<div class="field"><label for="opening">Opening title</label><input id="opening" maxlength="90" value="One More Moment"></div>
+<div class="field"><label for="closing">Closing message</label><input id="closing" maxlength="120" value="Forever in our hearts."></div>
+</div>
+<label class="disclosure"><input id="aiDisclosure" type="checkbox" checked><span>Keep a visible disclosure on the finished film: “EVERMORE · MEMORY FILM · IMAGINED SCENES ARE AI-CREATED”. Keep this on if any scene is generated or depicts a moment that was not actually recorded.</span></label>
+</section>
+<section class="panel">
+<h2>3 · Preview and assemble</h2>
+<div class="preview"><canvas id="screen" width="1280" height="720" aria-label="Memory film preview canvas"></canvas></div>
+<div class="actions"><button class="action" id="previewBtn" type="button">PREVIEW TITLE CARDS</button><button class="action primary" id="assembleBtn" type="button" disabled>ASSEMBLE & EXPORT WEBM</button></div>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div><div id="status" class="status" role="status" aria-live="polite">Choose at least one video clip to begin.</div>
+<a id="download" class="action primary" hidden download="evermore-memory-film.webm">DOWNLOAD YOUR MEMORY FILM</a>
+</section>
+<section class="panel"><h2>What this version does—and does not do</h2><ul class="muted"><li>Combines selected local video clips in order, with an opening and closing title card.</li><li>Records a 720p WebM in the browser when supported. The browser and device determine performance and compatibility.</li><li>Does not upload, store, or transmit media; does not clone voices, animate photographs, or create AI scenes.</li><li>Does not replace your original files. Save the exported film separately and keep original recordings safe.</li></ul></section>
+<div class="actions"><a class="action" href="evermore.html">BACK TO EVERMORE</a><a class="action" href="evermore-memory-movie-studio.html">OPEN STORYBOARD STUDIO</a></div>
+</main>
+<video id="sourceVideo" playsinline preload="auto" style="position:fixed;width:1px;height:1px;opacity:.001;pointer-events:none" aria-hidden="true"></video>
+<script>
+(function(){
+const input=document.getElementById('clips'),list=document.getElementById('clipList'),canvas=document.getElementById('screen'),ctx=canvas.getContext('2d'),video=document.getElementById('sourceVideo'),status=document.getElementById('status'),progress=document.getElementById('progress'),assemble=document.getElementById('assembleBtn'),download=document.getElementById('download'),preview=document.getElementById('previewBtn');
+let files=[],urls=[],busy=false,raf=0,audioContext=null,audioSource=null;
+const opening=document.getElementById('opening'),closing=document.getElementById('closing'),disclosure=document.getElementById('aiDisclosure');
+function say(s){status.textContent=s}
+function paint(title,sub){
+ ctx.fillStyle='#080b18';ctx.fillRect(0,0,1280,720);
+ const g=ctx.createRadialGradient(640,280,30,640,360,680);g.addColorStop(0,'#3b315f');g.addColorStop(.55,'#171a36');g.addColorStop(1,'#050711');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
+ ctx.textAlign='center';ctx.fillStyle='#f4d994';ctx.font='600 24px Georgia';ctx.fillText('KAEVORYN STUDIOS  ·  EVERMORE',640,210);
+ ctx.fillStyle='#fff0c8';ctx.font='56px Georgia';wrapText(title,640,340,1050,70);
+ ctx.fillStyle='#d8d2ec';ctx.font='25px Arial';wrapText(sub,640,440,1050,38);
+ if(disclosure.checked){ctx.fillStyle='rgba(4,7,17,.78)';ctx.fillRect(0,650,1280,70);ctx.fillStyle='#f5e6c0';ctx.font='20px Arial';ctx.fillText('EVERMORE · MEMORY FILM · IMAGINED SCENES ARE AI-CREATED',640,693)}
+}
+function wrapText(t,x,y,max,line){const words=(t||'').split(' ');let row='',yy=y;for(const w of words){const test=row?row+' '+w:w;if(ctx.measureText(test).width>max&&row){ctx.fillText(row,x,yy);row=w;yy+=line}else row=test}if(row)ctx.fillText(row,x,yy)}
+function drawVideo(){
+ if(video.readyState>=2){ctx.fillStyle='#000';ctx.fillRect(0,0,1280,720);const scale=Math.min(1280/video.videoWidth,720/video.videoHeight),w=video.videoWidth*scale,h=video.videoHeight*scale;ctx.drawImage(video,(1280-w)/2,(720-h)/2,w,h);
+ if(disclosure.checked){ctx.fillStyle='rgba(4,7,17,.76)';ctx.fillRect(0,660,1280,60);ctx.fillStyle='#fff0c8';ctx.font='20px Arial';ctx.textAlign='center';ctx.fillText('EVERMORE · MEMORY FILM · IMAGINED SCENES ARE AI-CREATED',640,698)}
+ }raf=requestAnimationFrame(drawVideo)
+}
+function refresh(){urls.forEach(URL.revokeObjectURL);urls=files.map(f=>URL.createObjectURL(f));list.replaceChildren();files.forEach((f,i)=>{const row=document.createElement('div');row.className='clip';const label=document.createElement('span');label.textContent=(i+1)+'. '+f.name;row.append(label);[['↑',-1],['↓',1],['Remove',0]].forEach(([txt,delta])=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.disabled=(delta===-1&&i===0)||(delta===1&&i===files.length-1);b.addEventListener('click',()=>{if(delta===0)files.splice(i,1);else{const j=i+delta;[files[i],files[j]]=[files[j],files[i]]}refresh()});row.append(b)});list.append(row)});assemble.disabled=!files.length||busy;say(files.length?files.length+' clip(s) ready. Selected order is film order.':'Choose at least one video clip to begin.')}
+input.addEventListener('change',()=>{files=Array.from(input.files||[]);download.hidden=true;refresh()});
+preview.addEventListener('click',()=>{paint(opening.value||'One More Moment','A story held close.');say('Previewing the opening title card. The export includes an opening and closing card.')});
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+function ended(){return new Promise((resolve,reject)=>{const done=()=>{cleanup();resolve()};const fail=()=>{cleanup();reject(new Error('A selected clip could not be played by this browser.'))};const cleanup=()=>{video.removeEventListener('ended',done);video.removeEventListener('error',fail)};video.addEventListener('ended',done,{once:true});video.addEventListener('error',fail,{once:true})})}
+assemble.addEventListener('click',async()=>{
+ if(busy||!files.length)return;
+ if(!canvas.captureStream||!window.MediaRecorder){say('This browser does not support local WebM recording. Try a current desktop Chrome or Edge browser.');return}
+ const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime){say('This browser does not offer a supported WebM recording format. Your original clips are unchanged.');return}
+ busy=true;refresh();download.hidden=true;progress.style.width='0%';let recorder,parts=[];
+ try{
+  const stream=canvas.captureStream(30);audioContext=audioContext||new AudioContext();const audio=audioContext;const destination=audio.createMediaStreamDestination();audioSource=audioSource||audio.createMediaElementSource(video);audioSource.connect(destination);audioSource.connect(audio.destination);destination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  const stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error('The browser stopped the recording unexpectedly.'))});
+  await audio.resume();paint(opening.value||'One More Moment','A story held close.');recorder.start(1000);await wait(3000);
+  for(let i=0;i<urls.length;i++){
+   say('Recording clip '+(i+1)+' of '+urls.length+'…');progress.style.width=(i/urls.length*90)+'%';video.src=urls[i];video.currentTime=0;await new Promise((resolve,reject)=>{video.onloadedmetadata=resolve;video.onerror=()=>reject(new Error('Could not load '+files[i].name))});video.muted=false;
+   if(raf)cancelAnimationFrame(raf);drawVideo();const finished=ended();await video.play();await finished;if(raf)cancelAnimationFrame(raf);raf=0;
+  }
+  paint(closing.value||'Forever in our hearts.','Love remembered. Moments treasured.');await wait(4000);recorder.stop();await stopped;stream.getTracks().forEach(t=>t.stop());await audio.close();
+  const blob=new Blob(parts,{type:mime});if(!blob.size)throw new Error('The browser did not produce a video file.');
+  const out=URL.createObjectURL(blob);download.href=out;download.hidden=false;download.textContent='DOWNLOAD MEMORY FILM ('+(blob.size/1024/1024).toFixed(1)+' MB)';progress.style.width='100%';say('Your film is ready. Download it now. Your source clips stayed on this device.');download.focus();
+ }catch(e){if(recorder&&recorder.state!=='inactive')recorder.stop();if(raf)cancelAnimationFrame(raf);say(e.message||'Could not assemble the film. Your original clips remain unchanged.')}
+ finally{busy=false;assemble.disabled=!files.length;assemble.textContent='ASSEMBLE & EXPORT WEBM'}
+});
+paint('One More Moment','A story held close.');
+})();
+</script>
+</body></html>
