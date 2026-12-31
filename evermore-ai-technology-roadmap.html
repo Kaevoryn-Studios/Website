@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b19">
+<meta name="description" content="EVERMORE's local-first AI technology roadmap, open-source model candidates, cost controls, and responsible release gates.">
+<title>EVERMORE AI Technology Roadmap — Kaevoryn Studios</title>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:dark;--gold:#f1d58e;--muted:#b9bdd3;--line:rgba(169,151,255,.22)}
+body{background:#080b19}.wrap{width:min(1040px,calc(100% - 32px));margin:auto;padding:26px 0 70px}
+.hero{text-align:center;padding:48px 0 30px}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:900}.hero h1{font-size:clamp(34px,7vw,62px);line-height:1;margin:13px 0;color:var(--gold)}.lead{max-width:790px;margin:14px auto;color:#c6c6dd;font-size:14px;line-height:1.8}
+.panel{padding:clamp(17px,3vw,26px);margin:15px 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(14,24,46,.96),rgba(29,21,53,.86))}
+.panel h2{margin:0 0 10px;font-size:21px;color:#f5e4b7}.muted{color:var(--muted);font-size:13px;line-height:1.75}
+.notice{padding:15px 17px;border-left:3px solid #e7c66e;border-radius:0 12px 12px 0;background:#5f4a1f29;color:#eadfca;font-size:13px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:16px;border:1px solid #7ed2ff2b;border-radius:13px;background:#080f20}.tile h3{margin:0 0 7px;color:var(--gold);font-size:15px}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.tag{display:inline-block;margin:0 0 9px;padding:5px 9px;border:1px solid #7ed2ff55;border-radius:99px;color:#c8f1ff;font-size:9px;font-weight:900;letter-spacing:.7px}.tag.hold{border-color:#e7c66e77;color:#ffe4a2}
+.steps{padding-left:20px;color:#d7d9e8;font-size:13px;line-height:1.8}.steps li{padding:4px 0}
+.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 13px;border:1px solid rgba(241,203,114,.55);border-radius:999px;background:rgba(241,203,114,.08);color:#ffedbd;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:.6px}
+table{width:100%;border-collapse:collapse;font-size:12px;color:#d7d9e8}th,td{text-align:left;vertical-align:top;padding:11px 9px;border-bottom:1px solid #ffffff18;line-height:1.65}th{color:var(--gold)}td a{color:#c8f1ff}
+.formula{padding:14px;border:1px solid #7ed2ff2b;border-radius:12px;background:#080f20;color:#dff7ff;font:13px/1.8 ui-monospace,monospace;overflow-wrap:anywhere}
+.footer{text-align:center;padding:25px 0 45px;color:#9da6c0;font-size:11px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.table-wrap{overflow-x:auto}table{min-width:660px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="evermore.html">EVERMORE</a><a href="evermore-talking-portrait-studio.html">TALKING PORTRAIT</a><a href="evermore-private-media-security.html">MEDIA SECURITY</a></nav></div></header>
+<main id="main" class="wrap">
+<header class="hero"><p class="eyebrow">EVERMORE · ENGINEERING PLAN</p><h1>AI Technology Roadmap</h1><p class="lead">A local-first plan for evaluating open-source tools, preserving family privacy, and building a memory-film workflow without locking Kaevoryn Studios into paid AI subscriptions.</p></header>
+<section class="panel"><div class="notice"><strong>Current status: research and planning only.</strong><br>No AI model has been installed or connected by this page. No media is uploaded, no voice is cloned, no AI video is generated, and no paid provider is activated. The private media pipeline remains NO-GO until its security and permission gates pass.</div></section>
+<section class="panel"><h2>Our technology strategy</h2><div class="grid">
+<article class="tile"><span class="tag">FIRST · LOCAL</span><h3>Run on hardware we control</h3><p>Start with open-source code and local inference on a suitable computer. This avoids per-generation provider fees, but it still requires compatible hardware, storage, electricity, setup, and maintenance.</p></article>
+<article class="tile"><span class="tag">ALWAYS · PROVIDER-INDEPENDENT</span><h3>Keep AI engines replaceable</h3><p>EVERMORE should call a private model adapter, not hard-code one vendor. Each engine can be disabled or replaced without rebuilding the family experience.</p></article>
+<article class="tile"><span class="tag">ALWAYS · ORIGINALS SAFE</span><h3>Never overwrite family media</h3><p>Keep original files unchanged. Generate separate derivatives, record their source and model version, and require a human preview before a family can approve an export.</p></article>
+<article class="tile"><span class="tag hold">NOT YET</span><h3>No cloud generation by default</h3><p>Hosted GPUs and paid APIs stay off. We will not add a subscription, buy credits, or send family media to an outside provider without your explicit approval.</p></article>
+</div></section>
+<section class="panel"><h2>Open-source candidates to evaluate</h2><p class="muted">These are candidates, not a promise that every model will work on the available computer or be suitable for commercial deployment. Source-code licenses, model-weight licenses, dependencies, datasets, and any face-recognition components must each be reviewed separately.</p>
+<div class="table-wrap"><table><thead><tr><th>Job</th><th>Candidate</th><th>What it may do</th><th>Decision before use</th></tr></thead><tbody>
+<tr><td>Photo restoration</td><td><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a></td><td>Upscaling and restoration of damaged or low-resolution images.</td><td>Good first technical test. Audit the exact model weights and dependencies; restoration can invent visual detail, so label it as enhanced.</td></tr>
+<tr><td>Portrait motion</td><td><a href="https://github.com/KlingAIResearch/LivePortrait">LivePortrait</a></td><td>Transfer facial expressions and head motion from a driving source to a portrait.</td><td>Evaluate only with synthetic test images first. Check repository availability, model-weight terms, face-detector terms, and commercial permissions.</td></tr>
+<tr><td>Voice preservation / optional recreation</td><td><a href="https://github.com/myshell-ai/OpenVoice">OpenVoice V2</a></td><td>Research candidate for voice-style transfer and speech generation.</td><td>Repository reports MIT licensing, but audit every checkpoint and dependency. Require documented authority and specific permission before any voice recreation.</td></tr>
+<tr><td>Workflow orchestration</td><td><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a></td><td>Connect compatible image and video models in inspectable workflows.</td><td>Optional local workflow layer. Review its current license, each custom node, model license, and security exposure before installing.</td></tr>
+</tbody></table></div>
+<div class="notice" style="margin-top:15px"><strong>Important:</strong> “Open source” does not automatically mean every model weight is free for commercial use. A repository license does not grant rights to a person's face, voice, recordings, or likeness. EVERMORE must check all of these independently.</div></section>
+<section class="panel"><h2>Build order · no paid services</h2><ol class="steps">
+<li><strong>Hardware and compatibility check.</strong> Confirm the computer's operating system, RAM, available storage, and GPU/VRAM before downloading large models. Do not buy hardware yet.</li>
+<li><strong>Isolated synthetic-data lab.</strong> Set up a separate local test environment and use only licensed synthetic/sample assets. No family photos or recordings.</li>
+<li><strong>Photo restoration proof of concept.</strong> Compare original and restored samples; preserve the original and disclose that details may be AI-generated.</li>
+<li><strong>Portrait-motion proof of concept.</strong> Test short, non-identifiable synthetic portraits; inspect artifacts, identity drift, and output quality.</li>
+<li><strong>Voice research and permission design.</strong> Start by cataloguing and preserving authentic recordings. Do not create new speech in a loved one's voice until rights, consent, safeguards, and model terms are reviewed.</li>
+<li><strong>Movie assembly integration.</strong> Connect only approved outputs to the existing local timeline editor. Keep a human approval step and an obvious AI-reconstruction disclosure.</li>
+<li><strong>Security and launch review.</strong> Only after the private upload, quarantine, scanning, authorization, retrieval, deletion, and independent testing gates pass may real family media be considered.</li>
+</ol></section>
+<section class="panel"><h2>How we keep software costs under control</h2><div class="grid">
+<article class="tile"><h3>Free-first policy</h3><p>Prefer local open-source software. No paid plans, hosted GPU, API key, or model marketplace purchase without your approval.</p></article>
+<article class="tile"><h3>Measure before pricing</h3><p>Test runtime, memory use, failure rate, and output quality on the target hardware before deciding whether any operation has a real cost.</p></article>
+<article class="tile"><h3>Credits are not invented prices</h3><p>Do not sell or deduct credits based on guesses. Keep the wallet disabled until real unit costs, refunds, and customer disclosures are established.</p></article>
+<article class="tile"><h3>Never charge for preservation</h3><p>Viewing, organizing, and preserving existing family memories should not consume AI-generation credits. Any future credit charge must be shown before generation.</p></article>
+</div><p class="muted" style="margin-top:15px">Future cost formula (planning only):</p><div class="formula">Measured compute + storage + delivery + support + safety review = actual unit cost<br>Customer credit price is set only after the unit cost is measured and approved.</div></section>
+<section class="panel"><h2>Release gates that stay closed</h2><div class="grid">
+<article class="tile"><span class="tag hold">BLOCKED</span><h3>Real family media uploads</h3><p>Private storage is not a complete upload pipeline. Quarantine, signature checks, malware scanning, human review, signed retrieval, retention, and deletion still need implementation and testing.</p></article>
+<article class="tile"><span class="tag hold">BLOCKED</span><h3>Voice and likeness generation</h3><p>Require documented rights, purpose-specific permission, provenance, revocation, abuse prevention, and clear AI labels. AI output must not be presented as authentic new speech.</p></article>
+<article class="tile"><span class="tag hold">BLOCKED</span><h3>Public credit purchases</h3><p>No payment processing or credit deductions until provider costs and customer protections are verified. The current proposal is not a live price list.</p></article>
+<article class="tile"><span class="tag hold">BLOCKED</span><h3>Public launch</h3><p>Independent security review, accessibility testing, support procedures, legal review, and launch-readiness approval are still required.</p></article>
+</div><div class="links"><a class="btn" href="evermore-private-media-security.html">PRIVATE MEDIA SECURITY</a><a class="btn" href="evermore-launch-readiness.html">LAUNCH READINESS</a><a class="btn" href="evermore-talking-portrait-studio.html">TALKING PORTRAIT STUDIO</a><a class="btn" href="evermore-movie-timeline-editor.html">MOVIE TIMELINE EDITOR</a></div></section>
+<section class="panel"><h2>Next engineering task</h2><p class="muted">The next safe implementation step is a hardware compatibility checklist and an isolated local test harness that uses only synthetic sample media. We will not download models, change account settings, connect a paid provider, or enable family uploads until the hardware and licensing checks are complete.</p><div class="links"><a class="btn" href="evermore.html">BACK TO EVERMORE</a><a class="btn" href="https://github.com/Kaevoryn-Studios/Website">VIEW KAEVORYN REPOSITORY</a></div></section>
+</main><footer class="footer">KAEVORYN STUDIOS · EVERMORE · LOCAL-FIRST, PRIVACY-FIRST, FREE-FIRST</footer>
+</body></html>
