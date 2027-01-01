@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b1b">
+<meta name="description" content="Get a first look inside Kaevoryn Studios: imaginative parks, games, technology, stories, EVERMORE and community projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inside Kaevoryn Studios — Sneak Peek">
+<meta property="og:description" content="A first look at the worlds, stories and ideas taking shape at Kaevoryn Studios.">
+<title>Inside Kaevoryn Studios — Sneak Peek</title>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:dark}
+.peek-main{overflow:hidden}
+.peek-hero{position:relative;isolation:isolate;min-height:560px;display:grid;place-items:center;text-align:center;padding:5rem 1.25rem 4rem;background:radial-gradient(ellipse at 50% 35%,rgba(94,77,190,.35),transparent 48%),radial-gradient(ellipse at 15% 80%,rgba(20,139,174,.16),transparent 40%),linear-gradient(145deg,#080b1b,#11152d 55%,#080b1b)}
+.peek-hero:before,.peek-hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(151,193,255,.18);border-radius:50%;width:min(72vw,650px);aspect-ratio:1;box-shadow:0 0 90px rgba(104,104,255,.12),inset 0 0 80px rgba(104,104,255,.08)}
+.peek-hero:after{width:min(48vw,420px);border-color:rgba(143,226,255,.2);transform:rotateX(68deg) rotateZ(-20deg)}
+.peek-hero-inner{max-width:900px}
+.peek-eyebrow{letter-spacing:.24em;font-size:.75rem;color:#9eeaff;font-weight:800}
+.peek-hero h1{font-size:clamp(2.8rem,9vw,6.6rem);line-height:.98;letter-spacing:-.055em;margin:1rem 0;background:linear-gradient(110deg,#fff 15%,#b9c8ff 48%,#8deaff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.peek-hero h2{font-size:clamp(1rem,3vw,1.45rem);letter-spacing:.22em;color:#d8d9ff}
+.peek-hero p{max-width:680px;margin:1.2rem auto;color:#c4cbe2;line-height:1.8}
+.peek-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:2rem}
+.peek-button{display:inline-flex;align-items:center;justify-content:center;padding:.9rem 1.2rem;border-radius:999px;text-decoration:none;font-weight:800;letter-spacing:.05em;border:1px solid rgba(151,226,255,.45);background:linear-gradient(120deg,rgba(62,84,157,.65),rgba(92,53,150,.55));color:#fff}
+.peek-button.secondary{background:rgba(9,16,35,.7);border-color:rgba(203,214,255,.25)}
+.peek-wrap{max-width:1180px;margin:auto;padding:4rem 1.2rem}
+.peek-section-head{text-align:center;max-width:760px;margin:0 auto 2rem}
+.peek-section-head .eyebrow{color:#8fe8ff;letter-spacing:.2em;font-size:.72rem;font-weight:800}
+.peek-section-head h2{font-size:clamp(1.9rem,5vw,3.2rem);margin:.5rem 0}
+.peek-section-head p{color:#bfc8dc;line-height:1.7}
+.peek-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem}
+.peek-card{position:relative;display:flex;flex-direction:column;min-height:245px;padding:1.35rem;border-radius:20px;text-decoration:none;color:#f5f7ff;border:1px solid rgba(146,185,255,.2);background:linear-gradient(150deg,rgba(26,37,69,.9),rgba(10,15,31,.96));box-shadow:0 16px 40px rgba(0,0,0,.16);transition:transform .2s,border-color .2s,box-shadow .2s}
+.peek-card:hover,.peek-card:focus-visible{transform:translateY(-4px);border-color:rgba(135,226,255,.7);box-shadow:0 18px 45px rgba(30,100,150,.15)}
+.peek-card:focus-visible,.peek-button:focus-visible{outline:3px solid #9cecff;outline-offset:4px}
+.peek-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;margin-bottom:1rem;font-size:1.45rem;background:linear-gradient(145deg,rgba(124,113,255,.25),rgba(81,208,235,.13));border:1px solid rgba(157,208,255,.2)}
+.peek-card .peek-label{font-size:.68rem;letter-spacing:.16em;color:#9cecff;font-weight:800}
+.peek-card h3{font-size:1.35rem;margin:.45rem 0}
+.peek-card p{color:#bbc5dc;line-height:1.6;margin:0 0 1.2rem}
+.peek-card .peek-link{margin-top:auto;color:#a8edff;font-size:.78rem;font-weight:800;letter-spacing:.1em}
+.peek-note{max-width:850px;margin:2rem auto 0;padding:1rem 1.2rem;border:1px solid rgba(146,185,255,.18);border-radius:14px;background:rgba(12,19,39,.72);color:#bac7df;line-height:1.65;text-align:center}
+.peek-bottom{padding:4rem 1.2rem;text-align:center;background:radial-gradient(ellipse at center,rgba(75,69,160,.2),transparent 65%),#080b1b}
+.peek-bottom h2{font-size:clamp(1.8rem,5vw,3rem)}
+.peek-bottom p{max-width:650px;margin:1rem auto;color:#c1c9dd;line-height:1.7}
+.peek-bottom .peek-actions{margin-top:1.5rem}
+@media(max-width:600px){.peek-hero{min-height:510px}.peek-wrap{padding:3rem 1rem}.peek-card{min-height:215px}}
+@media(prefers-reduced-motion:reduce){.peek-card{transition:none}.peek-card:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#peek-content">Skip to sneak peek</a>
+<header class="site-header"><div class="nav-wrap">
+<a class="brand" href="index.html" aria-label="Kaevoryn Studios home"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">KAEVORYN STUDIOS<span class="brand-tag">CREATE THE IMPOSSIBLE</span></span></a>
+<nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">HOME</a><a href="sneak-peek.html" aria-current="page">SNEAK PEEK</a><a href="everything.html">EVERYTHING</a><a href="projects.html">PROJECTS</a><a href="vision.html">VISION</a><a href="contact.html">CONNECT</a></nav>
+</div></header>
+<main id="peek-content" class="peek-main">
+<section class="peek-hero"><div class="peek-hero-inner">
+<p class="peek-eyebrow">A FIRST LOOK BEHIND THE PORTAL</p>
+<h1>INSIDE<br>KAEVORYN</h1>
+<h2>CREATE THE IMPOSSIBLE</h2>
+<p>A universe of imagination is taking shape. Explore the parks, experiences, games, technology, stories and ideas we're bringing to life — and follow along as the journey unfolds.</p>
+<div class="peek-actions"><a class="peek-button" href="everything.html">EXPLORE EVERYTHING ↗</a><a class="peek-button secondary" href="vision.html">DISCOVER OUR VISION</a></div>
+</div></section>
+<section class="peek-wrap" aria-labelledby="worlds-title">
+<div class="peek-section-head"><p class="eyebrow">CHOOSE YOUR PORTAL</p><h2 id="worlds-title">A universe of worlds</h2><p>Start with a world that catches your imagination. Each portal leads to the real destination on our website.</p></div>
+<div class="peek-grid">
+<a class="peek-card" href="parks.html"><span class="peek-icon" aria-hidden="true">✧</span><span class="peek-label">IMMERSIVE DESTINATIONS</span><h3>Kaevoryn Parks & Infinity</h3><p>Discover themed destinations, attractions, walkable worlds, park maps and experiences imagined for guests.</p><span class="peek-link">EXPLORE THE PARKS ↗</span></a>
+<a class="peek-card" href="infinity-park-explorer.html"><span class="peek-icon" aria-hidden="true">🥽</span><span class="peek-label">INTERACTIVE EXPERIENCES</span><h3>Walkable Worlds & VR</h3><p>Step into connected 3D park spaces and explore the future of interactive, immersive experiences.</p><span class="peek-link">ENTER THE EXPLORER ↗</span></a>
+<a class="peek-card" href="games.html"><span class="peek-icon" aria-hidden="true">🎮</span><span class="peek-label">GAMES & ADVENTURES</span><h3>Games & Interactive Worlds</h3><p>Find original game ideas, interactive prototypes and adventures being shaped inside the studio.</p><span class="peek-link">DISCOVER THE GAMES ↗</span></a>
+<a class="peek-card" href="shows.html"><span class="peek-icon" aria-hidden="true">🎭</span><span class="peek-label">ORIGINAL ENTERTAINMENT</span><h3>Shows, Films & Spectacles</h3><p>Explore original stories, series, films, music, live entertainment and spectacular experiences.</p><span class="peek-link">EXPLORE ENTERTAINMENT ↗</span></a>
+<a class="peek-card" href="software.html"><span class="peek-icon" aria-hidden="true">⚙</span><span class="peek-label">TOOLS & TECHNOLOGY</span><h3>Apps & Creative Technology</h3><p>Discover software, creative tools and technology concepts designed to turn ambitious ideas into experiences.</p><span class="peek-link">EXPLORE SOFTWARE ↗</span></a>
+<a class="peek-card" href="evermore.html"><span class="peek-icon" aria-hidden="true">💜</span><span class="peek-label">MEMORIES & LEGACY</span><h3>EVERMORE</h3><p>A thoughtful place for family stories, treasured memories and the moments people want to preserve.</p><span class="peek-link">DISCOVER EVERMORE ↗</span></a>
+<a class="peek-card" href="projects.html"><span class="peek-icon" aria-hidden="true">🚀</span><span class="peek-label">WHAT WE'RE CREATING</span><h3>Studio Projects</h3><p>Browse the wider project catalogue, from concepts and prototypes to experiences already taking shape.</p><span class="peek-link">VIEW ALL PROJECTS ↗</span></a>
+<a class="peek-card" href="https://goofytechwiz.github.io/TikNation/" target="_blank" rel="noopener noreferrer"><span class="peek-icon" aria-hidden="true">🌐</span><span class="peek-label">CREATOR COMMUNITY</span><h3>TikNation & Kaevoryn Academy</h3><p>Explore the creator community and its free learning direction, including technology, AI, online safety and creative skills.</p><span class="peek-link">VISIT TIKNATION ↗</span></a>
+<a class="peek-card" href="vision.html"><span class="peek-icon" aria-hidden="true">✨</span><span class="peek-label">THE STORY BEHIND IT ALL</span><h3>Our Vision</h3><p>Learn about the imagination, curiosity and creative ambition behind Kaevoryn Studios.</p><span class="peek-link">DISCOVER OUR VISION ↗</span></a>
+</div>
+<p class="peek-note"><strong>A work in progress, by design.</strong> Some destinations are ready to explore, while others are previews or works in development. We'll label them honestly and keep adding new discoveries as they become ready.</p>
+</section>
+<section class="peek-bottom"><p class="peek-eyebrow">THE JOURNEY IS JUST BEGINNING</p><h2>There's more beyond this first look.</h2><p>Take a deeper tour through the full website, discover a project, or follow the studio as new worlds come to life.</p><div class="peek-actions"><a class="peek-button" href="everything.html">BROWSE THE FULL WEBSITE ↗</a><a class="peek-button secondary" href="contact.html">CONNECT WITH THE STUDIO</a></div></section>
+</main>
+<footer class="site-footer"><div class="footer-brand">KAEVORYN STUDIOS</div><div class="footer-mantra">CREATE THE IMPOSSIBLE</div><nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="everything.html">Everything</a><a href="projects.html">Projects</a><a href="parks.html">Parks</a><a href="shows.html">Shows</a><a href="evermore.html">EVERMORE</a><a href="contact.html">Connect</a></nav><p>Imagination Made Possible.</p></footer>
+<script src="living-world.js"></script>
+</body>
+</html>
