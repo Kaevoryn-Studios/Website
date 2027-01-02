@@ -58,6 +58,32 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid white
 @media(max-width:760px){.app-shell{padding-inline:17px}.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.park-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-kicker{display:none}}
 @media(max-width:430px){.site-header .nav-wrap{padding:10px 15px}.primary-nav{width:100%;overflow:hidden;flex-wrap:nowrap;overflow-x:auto}.primary-nav a{white-space:nowrap}.app-shell{padding-inline:14px}.app-hero{padding-top:27px}.welcome-panel{padding:18px}.profile-row input{flex:1;min-width:120px}.tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:155px;padding:12px}.tile h3{font-size:11px}.notice-center{align-items:flex-start;flex-direction:column}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:20px}}
 @media(min-width:900px){.my-infinity-tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 32px));border:1px solid #8cecff35;border-bottom:0;border-radius:18px 18px 0 0}}
+
+/* MY INFINITY — keep the companion canvas full-width on narrow screens */
+.infinity-app > .app-shell{
+  display:block;
+  width:100%;
+  max-width:1120px;
+  min-width:0;
+  margin-inline:auto;
+  padding-inline:clamp(14px,2.5vw,22px);
+}
+.infinity-app .app-shell > *{min-width:0;}
+.infinity-app .hero-row,
+.infinity-app .welcome-top,
+.infinity-app .notice-center{min-width:0;}
+.infinity-app .quick-grid,
+.infinity-app .dashboard-grid,
+.infinity-app .park-strip,
+.infinity-app .tile-grid{width:100%;min-width:0;}
+@media(max-width:520px){
+  .infinity-app > .app-shell{width:100%;max-width:100%;padding-inline:14px;}
+  .infinity-app .hero-row{align-items:flex-start;}
+  .infinity-app .quick-link{min-width:0;overflow-wrap:anywhere;}
+  .infinity-app .park,
+  .infinity-app .tile,
+  .infinity-app .panel{min-width:0;}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
